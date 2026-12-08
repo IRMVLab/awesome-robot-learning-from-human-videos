@@ -131,6 +131,7 @@ We sincerely appreciate these blogs for helping _distill_ and _promote_ our work
 
 #### 2026
 
+
 - 🤖 [[arXiv 2026.10](https://arxiv.org/abs/2610.37666)] ThinkWorld: World Imagination Reinforces Chain-of-Dynamics Reasoning [Code] [[Page](<https://thinkworld-project.github.io/>)]
 - 🤖 [[arXiv 2026.10](https://arxiv.org/abs/2610.37509)] Ego-CEVR: Learning Cross-Embodiment Visual Representations from Human Egocentric Videos [Code] [Page]
 - [[arXiv 2026.10](https://arxiv.org/abs/2610.37381)] PDRVLA: A Vision-Language-Action Model with Physical Dynamics Representations [Code] [Page]
@@ -152,6 +153,8 @@ We sincerely appreciate these blogs for helping _distill_ and _promote_ our work
 - 🌟🤖 [[arXiv 2026.10](https://arxiv.org/abs/2610.20320)] TacClaw-Infinity: A Large-Scale Vision-Tactile-Language-Action Dataset for Dexterous Manipulation [[Code](<https://github.com/daimon-robotics/TacClaw-Infinity>)] [[Page](<https://daimon-robotics.github.io/tacclaw-infinity-page/>)]
 - 🤖 [[arXiv 2026.10](https://arxiv.org/abs/2610.19839)] FOMI: A Force-Feedback Manipulation Interface for Teaching Contact-Rich Manipulation [Code] [[Page](<https://robbyant-research.github.io/FOMI/>)]
 - 🤖 [[arXiv 2026.10](https://arxiv.org/abs/2610.19746)] One-shot Human Video-Guided Adaptation for Vision-Language-Action Models [Code] [[Page](<https://chenqi20020226.github.io/cappro-project/>)]
+- 🌟🤖 [[arXiv 2026.11](https://arxiv.org/abs/2611.04391)] Human-to-Robot Transfer via Bridging Representation and Action Space in VLAs [[Code](https://github.com/jun-brro/h2rb-code)] [[Page](https://junhyeong-park.me/h2rb/)]
+- 🤖 [[arXiv 2026.09](https://arxiv.org/abs/2609.13851)] ReWeight: Leveraging Human Data for VLA Post-Training via Demonstration Retrieval and Sample Weighting [Code] [[Page](https://reweight-vla.github.io/)]
 - 🤖 [[arXiv 2026.08](https://arxiv.org/abs/2608.05215)] VLAff: Vision-Language-Affordance Model for Unified Actionable Affordances [Code] [[Page](https://ojh6404.github.io/vlaff/)]
 - 🤖 [[arXiv 2026.07](https://arxiv.org/abs/2607.09701)] EgoSteer: A Full-Stack System Towards Steerable Dexterous Manipulation from Egocentric Videos [Code] [[Page](https://egosteer.github.io/)]
 - [[arXiv 2026.06](https://arxiv.org/abs/2606.32009)] Human-as-Humanoid: Enabling Zero-Shot Humanoid Learning from Ego-Exo Human Videos with Human-Aligned Embodiments [Code] [[Page](https://zgc-embodyai.github.io/Human-as-Humanoid/)]
@@ -363,6 +366,8 @@ This section includes methods that transfer actionable motion knowledge from hum
 - 🌟🤖 [[ICRA](https://arxiv.org/abs/2506.20668)] DemoDiffusion: One-Shot Human Imitation Using Pre-Trained Diffusion Policy [[Code](https://github.com/demodiffusion/demodiffusion)] [[Page](https://demodiffusion.github.io/)] [`Affordances`]
 - 🌟🤖 [[ICRA](https://arxiv.org/abs/2510.08568)] NovaFlow: Zero-Shot Manipulation via Actionable Flow from Generated Videos [[Code](https://github.com/rai-opensource/NovaFlow/)] [[Page](https://novaflow.lhy.xyz/)] [`Affordances`]
 - 🌟🤖 [[ICRA](https://arxiv.org/abs/2510.12971)] Actron3D: Learning Actionable Neural Functions from Videos for Transferable Robotic Manipulation [[Code](https://github.com/ethz-mrl/Actron3D)] [[Page](https://dipan-zhang.github.io/Actron3D-project/)] [`Affordances`]
+- 🌟🤖 [[arXiv 2026.11](https://arxiv.org/abs/2611.04391)] Human-to-Robot Transfer via Bridging Representation and Action Space in VLAs [[Code](https://github.com/jun-brro/h2rb-code)] [[Page](https://junhyeong-park.me/h2rb/)] [`VLA`]
+- 🤖 [[arXiv 2026.09](https://arxiv.org/abs/2609.13851)] ReWeight: Leveraging Human Data for VLA Post-Training via Demonstration Retrieval and Sample Weighting [Code] [[Page](https://reweight-vla.github.io/)] [`VLA`]
 - 🤖 [[arXiv 2026.06](https://arxiv.org/abs/2606.17385)] EgoInfinity: A Web-Scale 4D Hand-Object Interaction Data Engine for Any-View Robot Retargeting and Video-to-Action Robot Learning [Code] [[Page](https://huggingface.co/spaces/Rice-RobotPI-Lab/EgoInfinity)] [`Affordances`]
 - 🌟🤖 [[arXiv 2026.06](https://arxiv.org/pdf/2606.17200)] Unifying Egocentric Human and Robotic Data for VLA Pretraining [[Code](https://github.com/ACERobotics-VLA/ACE-Ego-0)] [[Page](https://acerobotics-vla.github.io/ACE-Ego/)] [`VLA`]
 - 🤖 [[arXiv 2026.06](https://arxiv.org/abs/2606.17054)] Human Universal Grasping [Code] [[Page](https://grasping.io/)] [`Affordances`]
@@ -512,6 +517,7 @@ This section collects open-source human video datasets.
 
 | Dataset | Year | Venue | Website | Viewpoint | Organization (first author) |
 |---|---:|---|---|---|---|
+| [Talos Electrician Tactile Glove Sample](https://huggingface.co/datasets/talosdataworks/electrician-conduit-subpanel-two-hand-tactile-glove-sample) | 2026 | - | [Code] [[Page](https://talosdataworks.com/datasets)] | Ego | Talos Dataworks |
 | [EgoSuite-Open100K](https://huggingface.co/collections/LightwheelAI/egosuite-open100k) | 2026 | - | [Code] [[Page](https://huggingface.co/collections/LightwheelAI/egosuite-open100k)] | Ego | Lightwheel AI |
 | [HumanTouch](https://xsparkai.com/sparklab/humantouch/) | 2026 | - | [Code] [[Page](https://xsparkai.com/sparklab/humantouch/)] | Ego | Xspark AI |
 | [RekaDaily-10k](https://huggingface.co/datasets/RekaAI/RekaDaily-10k-raw) | 2026 | - | [Code] [[Page](https://huggingface.co/datasets/RekaAI/RekaDaily-10k-raw)] | Ego | Reka AI |
