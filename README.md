@@ -98,6 +98,7 @@ We sincerely appreciate these blogs for helping _distill_ and _promote_ our work
 
 #### 2026
 
+- 🤖 [[arXiv 2026.10](https://arxiv.org/abs/2610.40748)] WorldBridge: Bridging Video and Action for Task Generalization in World Action Models [Code] [[Page](<https://worldbridge-jd.github.io/>)]
 - 🤖 [[arXiv 2026.10](https://arxiv.org/abs/2610.37666)] ThinkWorld: World Imagination Reinforces Chain-of-Dynamics Reasoning [Code] [[Page](<https://thinkworld-project.github.io/>)]
 - 🤖 [[arXiv 2026.10](https://arxiv.org/abs/2610.36823)] TAPESTRY: A Single Backbone for Video Generation and Robot Control [Code] [[Page](<https://tapestry-wam.github.io/>)]
 - 🌟🤖 [[arXiv 2026.10](https://arxiv.org/abs/2610.36791)] RynnWorld-Latent: A Cross-Embodiment World Model Conditioned on Universal Latent Actions [[Code](<https://github.com/alibaba-damo-academy/RynnWorld-Latent>)] [[Page](<https://alibaba-damo-academy.github.io/RynnWorld-Latent.github.io>)]
@@ -132,6 +133,8 @@ We sincerely appreciate these blogs for helping _distill_ and _promote_ our work
 #### 2026
 
 
+- [[arXiv 2026.10](https://arxiv.org/abs/2610.41877)] Movens-Zero: Scaling Humanoid Motion Foundation Models with Large-Scale Human Videos [Code] [[Page](<https://movens-zero.github.io/>)]
+- 🤖 [[arXiv 2026.10](https://arxiv.org/abs/2610.40349)] TouchBridge: Tactile-Conditioned Human-to-Robot Transfer for Dexterous Manipulation [Code] [[Page](<https://touchbridge2026.github.io/>)]
 - 🤖 [[arXiv 2026.10](https://arxiv.org/abs/2610.37666)] ThinkWorld: World Imagination Reinforces Chain-of-Dynamics Reasoning [Code] [[Page](<https://thinkworld-project.github.io/>)]
 - 🤖 [[arXiv 2026.10](https://arxiv.org/abs/2610.37509)] Ego-CEVR: Learning Cross-Embodiment Visual Representations from Human Egocentric Videos [Code] [Page]
 - [[arXiv 2026.10](https://arxiv.org/abs/2610.37381)] PDRVLA: A Vision-Language-Action Model with Physical Dynamics Representations [Code] [Page]
@@ -169,6 +172,8 @@ We sincerely appreciate these blogs for helping _distill_ and _promote_ our work
 
 #### 2026
 
+- [[arXiv 2026.10](https://arxiv.org/abs/2610.41877)] Movens-Zero: Scaling Humanoid Motion Foundation Models with Large-Scale Human Videos [Code] [[Page](<https://movens-zero.github.io/>)]
+- 🤖 [[arXiv 2026.10](https://arxiv.org/abs/2610.41336)] HandMimicX: Learning Human-Like Dexterous Manipulation via an Object-Centric Policy from Egocentric Videos [Code] [[Page](<https://anonymous.4open.science/w/handmimicx/index.html>)]
 - 🤖 [[arXiv 2026.10](https://arxiv.org/abs/2610.37509)] Ego-CEVR: Learning Cross-Embodiment Visual Representations from Human Egocentric Videos [Code] [Page]
 - 🤖 [[arXiv 2026.10](https://arxiv.org/abs/2610.36539)] CARD: Contact-Anchored Retargeting for Dexterous Manipulation [Code] [[Page](<https://card-retargeting.github.io/>)]
 - 🤖 [[arXiv 2026.10](https://arxiv.org/abs/2610.32094)] TTT in VLA Models: Exploring Training with Human Demonstrations [Code] [Page]
