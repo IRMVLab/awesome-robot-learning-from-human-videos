@@ -98,6 +98,9 @@ We sincerely appreciate these blogs for helping _distill_ and _promote_ our work
 
 #### 2026
 
+- 🤖 [[arXiv 2026.11](https://arxiv.org/abs/2611.06817)] Open-HumanWAM: An Open Recipe for Scaling Human and Robot Experience for Embodied Foundation Models [[Code](<https://github.com/DAGroup-PKU/HumanNet/tree/Open-HumanWAM>)] [[Page](<https://dagroup-pku.github.io/open-humanwam/>)]
+- 🤖 [[arXiv 2026.11](https://arxiv.org/abs/2611.05571)] ELA: End-to-End Latent Action Policy Learning from Video Demonstrations [Code] [[Page](<https://end2end-latent-action.github.io/>)]
+- 🤖 [[arXiv 2026.11](https://arxiv.org/abs/2611.05062)] FloMo: 3D Scene Flow as a World Action Model Intermediate for Learning from Human Video [Code] [[Page](<https://flomo-wam.github.io/>)]
 - 🤖 [[arXiv 2026.10](https://arxiv.org/abs/2610.40748)] WorldBridge: Bridging Video and Action for Task Generalization in World Action Models [Code] [[Page](<https://worldbridge-jd.github.io/>)]
 - 🤖 [[arXiv 2026.10](https://arxiv.org/abs/2610.37666)] ThinkWorld: World Imagination Reinforces Chain-of-Dynamics Reasoning [Code] [[Page](<https://thinkworld-project.github.io/>)]
 - 🤖 [[arXiv 2026.10](https://arxiv.org/abs/2610.36823)] TAPESTRY: A Single Backbone for Video Generation and Robot Control [Code] [[Page](<https://tapestry-wam.github.io/>)]
@@ -133,6 +136,8 @@ We sincerely appreciate these blogs for helping _distill_ and _promote_ our work
 #### 2026
 
 
+- 🤖 [[arXiv 2026.11](https://arxiv.org/abs/2611.05163)] Synthesizing Dexterous Robot Demonstrations from Human Videos via Virtual Try-On [Code] [[Page](<https://ryan-seungyong-lee.github.io/RoboTryOn>)]
+- 🤖 [[arXiv 2026.11](https://arxiv.org/abs/2611.05062)] FloMo: 3D Scene Flow as a World Action Model Intermediate for Learning from Human Video [Code] [[Page](<https://flomo-wam.github.io/>)]
 - [[arXiv 2026.10](https://arxiv.org/abs/2610.41877)] Movens-Zero: Scaling Humanoid Motion Foundation Models with Large-Scale Human Videos [Code] [[Page](<https://movens-zero.github.io/>)]
 - 🤖 [[arXiv 2026.10](https://arxiv.org/abs/2610.40349)] TouchBridge: Tactile-Conditioned Human-to-Robot Transfer for Dexterous Manipulation [Code] [[Page](<https://touchbridge2026.github.io/>)]
 - 🤖 [[arXiv 2026.10](https://arxiv.org/abs/2610.37666)] ThinkWorld: World Imagination Reinforces Chain-of-Dynamics Reasoning [Code] [[Page](<https://thinkworld-project.github.io/>)]
@@ -172,6 +177,7 @@ We sincerely appreciate these blogs for helping _distill_ and _promote_ our work
 
 #### 2026
 
+- 🤖 [[arXiv 2026.11](https://arxiv.org/abs/2611.06817)] Open-HumanWAM: An Open Recipe for Scaling Human and Robot Experience for Embodied Foundation Models [[Code](<https://github.com/DAGroup-PKU/HumanNet/tree/Open-HumanWAM>)] [[Page](<https://dagroup-pku.github.io/open-humanwam/>)]
 - [[arXiv 2026.10](https://arxiv.org/abs/2610.41877)] Movens-Zero: Scaling Humanoid Motion Foundation Models with Large-Scale Human Videos [Code] [[Page](<https://movens-zero.github.io/>)]
 - 🤖 [[arXiv 2026.10](https://arxiv.org/abs/2610.41336)] HandMimicX: Learning Human-Like Dexterous Manipulation via an Object-Centric Policy from Egocentric Videos [Code] [[Page](<https://anonymous.4open.science/w/handmimicx/index.html>)]
 - 🤖 [[arXiv 2026.10](https://arxiv.org/abs/2610.37509)] Ego-CEVR: Learning Cross-Embodiment Visual Representations from Human Egocentric Videos [Code] [Page]
