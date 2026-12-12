@@ -1,5 +1,5 @@
 {
-  "last_search_date": "2026-12-11",
+  "last_search_date": "2026-12-12",
   "papers": {
     "2610.19330": {
       "assessment": {
@@ -5237,7 +5237,12 @@
       "truncated": false
     },
     "2611.07673": {
-      "attempts": 0,
+      "assessment": {
+        "categories": [],
+        "decision": "exclude",
+        "reason": "论文仅研究人类第一视角视频中的动作识别，未提供与机器人学习或控制的连接；文中明确称其为“a method for egocentric action recognition”，且实验数据是“20 egocentric videos of people assembling a toy motorbike”。"
+      },
+      "attempts": 1,
       "first_seen": "2026-12-08",
       "paper": {
         "abstract": "Action recognition, and more specifically egocentric action recognition, is a core task in computer vision, with applications such as monitoring the daily life activities of elderly people and task assistance. Recent methods rely on visual modalities such as RGB video or depth. However, in egocentric video, an action is largely defined by its objects, which these methods rarely model. We propose a method that combines a frozen SlowFast video expert with an attention-based object expert by late fusion. Each object is represented with its affordances, that is, what can be done with it, generated zero-shot by a vision-language model. Since datasets such as MECCANO annotate only the objects involved in each action, evaluating with these boxes tells the model which objects are active. We therefore train on annotated boxes and evaluate the method with detections from the official active-object detector, and with annotated boxes as an upper bound. Without affordances, our fusion reaches 68.4% Top-1 with annotated boxes but 49.0% with detections. About half of this drop comes from non-active detections. To remove them, the same vision-language model generates an interaction affordance that decides whether a hand is manipulating each detected object. On MECCANO, objects raise the Top-1 of the video expert from 44.9% to 49.0%, and the two affordances raise it to 49.9%, above SlowFast and object-aware RGB baselines. Code will be released upon acceptance.",
@@ -5258,10 +5263,18 @@
         "url": "https://arxiv.org/abs/2611.07673",
         "version": 1
       },
-      "status": "pending"
+      "rules": "e66506b30f22bcdecc6908b76c3bcd2fca5464fa5a41550ce260f6cb13e0a0bb",
+      "source_url": "https://arxiv.org/html/2611.07673v1",
+      "status": "rejected",
+      "truncated": false
     },
     "2611.08056": {
-      "attempts": 0,
+      "assessment": {
+        "categories": [],
+        "decision": "review",
+        "reason": "论文明确使用人类示范并将其连接到机器人技能学习，但未明确说明这些示范是人类视频或其他人类视觉演示；因此无法满足人类视觉数据的必要条件，需人工核查数据形式。"
+      },
+      "attempts": 1,
       "first_seen": "2026-12-08",
       "paper": {
         "abstract": "We present a progressive imitation framework that learns terrain-appropriate humanoid parkour skills and subsequently adapts their hand--knee support. Human demonstrations provide traversal behaviors, but their contact patterns need not suit a robot's proportions or the available support surfaces. Our framework changes the role of demonstrations across three stages: privileged imitation produces physically executable robot references; terrain-indexed adversarial motion priors guide skill acquisition; and geometric support guidance with a reduced motion-prior weight enables contact adaptation. Candidate-based precontact attraction and actual-contact evaluation guide support without prescribing a contact sequence. The deployed policy selects behaviors from onboard depth, proprioception, and velocity commands without an external skill label. On the Noetix E1, the policy achieves 96.34\\% hybrid success in simulation and transfers without real-world policy fine-tuning, completing 29 of 30 individual obstacle trials and four of five hybrid courses. Support-adaptation ablations show higher traversal success for the complete adaptation stage on the tested terrains, while qualitative observations show changes in contact placement. These results support acquiring skills from demonstrations before relaxing their influence to accommodate robot-specific support configurations.",
@@ -5284,10 +5297,18 @@
         "url": "https://arxiv.org/abs/2611.08056",
         "version": 1
       },
-      "status": "pending"
+      "rules": "e66506b30f22bcdecc6908b76c3bcd2fca5464fa5a41550ce260f6cb13e0a0bb",
+      "source_url": "https://arxiv.org/html/2611.08056v1",
+      "status": "review",
+      "truncated": false
     },
     "2611.08477": {
-      "attempts": 0,
+      "assessment": {
+        "categories": [],
+        "decision": "exclude",
+        "reason": "方法使用了人类第一视角视频并生成/恢复人类动作，但证据未显示其用于机器人学习、机器人控制或实体机器人实验；其“world-action policy”是人类动作的目标到达评估，不足以满足机器人学习范围。"
+      },
+      "attempts": 1,
       "first_seen": "2026-12-08",
       "paper": {
         "abstract": "Modern video models possess strong visual priors, yet do not natively represent human action in metric 3D space. We present EgoGeneralist, which adapts pretrained video generators to unify action-conditioned video generation, pose estimation, and joint action-video generation for egocentric manipulation. Our role-adaptive action renderer provides video-native representations for multidirectional action-video learning, making metric motion usable as both a spatial control signal and a recoverable generation target. Cross-stream action-video coupling establishes close correspondence between metric motion and visual dynamics through lightweight adaptation while preserving the pretrained visual prior. Together, these designs establish a generalist framework spanning six action-video tasks. With only narrow-domain data, EgoGeneralist generalizes to diverse unseen scenes and interactions with effective action control and visual quality, bridging pretrained visual knowledge and metric 3D human motion.",
@@ -5311,10 +5332,18 @@
         "url": "https://arxiv.org/abs/2611.08477",
         "version": 3
       },
-      "status": "pending"
+      "rules": "e66506b30f22bcdecc6908b76c3bcd2fca5464fa5a41550ce260f6cb13e0a0bb",
+      "source_url": "https://arxiv.org/html/2611.08477v3",
+      "status": "rejected",
+      "truncated": true
     },
     "2611.08664": {
-      "attempts": 0,
+      "assessment": {
+        "categories": [],
+        "decision": "exclude",
+        "reason": "排除：论文明确声明其方法“不依赖人类演示”，未提供人类视频或人类视觉示范与机器人学习/控制的连接证据。"
+      },
+      "attempts": 1,
       "first_seen": "2026-12-08",
       "paper": {
         "abstract": "Humanoid robots are expected to take over strenuous material handling in manufacturing, logistics, and healthcare, where operating existing wheeled carts would let them move heavy loads without modifying the workplace. However, humanoid cart pushing remains challenging because the bimanual grasp closes a force-coupled loop in which the contact wrenches that drive the cart also disturb the robot's balance, and payload changes alter the coupled dynamics. We propose ForPC, a force-aware whole-body control framework that regulates cart velocity through two-stage reinforcement learning. A locomotion prior is first trained under varied hand loads and upper-body postures to provide balance support. A force latent and a state latent are then inferred from onboard observations, without external force sensors, and fed to a residual policy that coordinates bounded arm, waist, and leg adjustments with base-velocity commands. Multi-objective rewards penalize bimanual internal opposition, grasp slip, and actuator saturation, encouraging the policy to apply contact force on demand without human demonstrations. Sim-to-sim experiments show that ForPC reduces cart-velocity RMSE by up to 68.2% relative to a locomotion-only baseline (Loco-only) and cross-track RMSE by up to 74.2% on the multi-bend route. Trained solely in simulation, the policy also transfers to a physical Unitree G1 without real-world training or fine-tuning and, with no payload-specific adjustment, pushes a cart carrying up to 30 kg at 0.5 m/s. These results suggest that humanoid robots could eventually replace humans for efficient material handling in daily life.",
@@ -5339,10 +5368,33 @@
         "url": "https://arxiv.org/abs/2611.08664",
         "version": 1
       },
-      "status": "pending"
+      "rules": "e66506b30f22bcdecc6908b76c3bcd2fca5464fa5a41550ce260f6cb13e0a0bb",
+      "source_url": "https://arxiv.org/html/2611.08664v1",
+      "status": "rejected",
+      "truncated": true
     },
     "2611.08920": {
-      "attempts": 0,
+      "assessment": {
+        "categories": [
+          {
+            "confidence": 0.93,
+            "id": "icl_vcl",
+            "quote": "Robot evaluation workflow illustrated on the pen-motion demonstration. HOC2R extracts two image contacts (a), whose midpoint forms a 2D trajectory (b). Aligned depth and camera calibration map the trajectory into the robot base frame (c). Shared filtering and waypoint resampling are applied before inverse-kinematics execution (d).",
+            "reason": "属于视频条件化：具体演示中的视觉接触轨迹提供任务特定的机器人运动条件，经几何转换后执行；不是严格ICL，也不将离线接触定位训练称为测试时权重更新适应。"
+          }
+        ],
+        "code_quote": "Code and trained checkpoints are publicly available. 1 1 1 Project repository: https://github.com/liszzzzt/HOC2R .",
+        "code_url": "https://github.com/liszzzzt/HOC2R",
+        "decision": "include",
+        "human_data_quote": "HOC2R instead extracts visible contact locations from human demonstrations without paired robot actions.",
+        "project_quote": "Project repository: https://github.com/liszzzzt/HOC2R .",
+        "project_url": "https://github.com/liszzzzt/HOC2R",
+        "public_code": true,
+        "real_robot_quote": "Robot evaluation uses six evaluation sequences in a cluttered lab: two grasp-and-place sequences, two pushing sequences, and two pen-motion sequences with two visible hands. Each sequence starts from established gripper contact, so it evaluates post-contact motion rather than autonomous grasp acquisition.",
+        "reason": "方法从人类视觉演示提取任务特定的接触轨迹，经深度提升与几何过滤转为机器人执行轨迹，符合视频条件化运动迁移；贡献限于已建立夹爪接触后的运动，不是端到端模仿学习或自主抓取。",
+        "robot_learning_quote": "HOC2R instead learns visible 2D contact points from limited point supervision and lifts their midpoint trajectory into robot-frame 3D for post-contact motion."
+      },
+      "attempts": 1,
       "first_seen": "2026-12-08",
       "paper": {
         "abstract": "Human videos contain abundant object-manipulation demonstrations, but they do not directly provide motion cues that a robot can follow. We present HOC2R, a Hand-Object Contact trajectory extractor for Robot motion that combines frozen DINOv3 and SAM 2.1 features with learned heads for hand-object association and contact localization. HOC2R supports two modes: count-aware automation that detects, counts, and localizes visible contacts in untrimmed videos, and fixed-two localization for two-finger grippers when contact frames are known. On a 30-task point-annotated benchmark, count-aware automation improves contact-count accuracy from 58.1% to 71.4% and reduces mean localization distance from 19.81 to 10.46 pixels relative to an adapted VRB2 baseline. On seven unseen RGB-D rollouts, a five-task fixed-two checkpoint reduces mean localization distance from 67.67 to 27.02 pixels. Across six robot evaluation sequences, the 30-task fixed-two checkpoint produces four feasible trajectories and succeeds on three tasks, compared with two feasible trajectories and one successful task for each adapted baseline. HOC2R is competitive in the evaluated single-hand scenes, robust to the hand-color shift, and strongest in the evaluated multi-hand scenes. These results support HOC2R as a practical pseudo-labeling method for extracting robot-usable contact trajectories from human demonstrations.",
@@ -5362,10 +5414,18 @@
         "url": "https://arxiv.org/abs/2611.08920",
         "version": 1
       },
-      "status": "pending"
+      "rules": "e66506b30f22bcdecc6908b76c3bcd2fca5464fa5a41550ce260f6cb13e0a0bb",
+      "source_url": "https://arxiv.org/html/2611.08920v1",
+      "status": "accepted",
+      "truncated": false
     },
     "2611.09036": {
-      "attempts": 0,
+      "assessment": {
+        "categories": [],
+        "decision": "review",
+        "reason": "正文明确将人类视觉示范用于机器人策略迁移与学习，但现有证据不足以确认至少一个指定类别：VLM轨迹规划评测未明确接入机器人控制，策略迁移部分未证明视频条件化、测试时适应、VLA或世界模型。文本在机器人学习流程附录之前截断，需补充方法细节再判定；亦未找到明确的实体机器人实验依据。"
+      },
+      "attempts": 1,
       "first_seen": "2026-12-08",
       "paper": {
         "abstract": "Creative tool use is a fundamental human capability and an important step toward general-purpose embodied intelligence. It requires agents to reason about object affordances, physical constraints, and manipulation strategies, especially when standard tools are unavailable. However, progress in this area is limited by the lack of real-world datasets that capture human tool-use behavior with sufficient scale, fidelity, and diversity. Existing benchmarks are often simulation-based, focus on simplified interactions, or lack detailed observations and annotations. We introduce ToolDex, a large-scale egocentric-exocentric (ego-exo) human demonstration dataset for creative physical tool use. ToolDex captures scenarios in which humans select, adapt, and repurpose available objects as tools. Using synchronized egocentric cameras and eight exocentric cameras, the dataset provides high-fidelity multi-view observations and rich annotations for hands, tools, target objects, and their deformable interactions. Beyond data collection, we establish a benchmark suite characterizing three core capabilities: physical tool-use reasoning, sparse-view 3D and 4D reconstruction, and robot policy learning. ToolDex provides a foundation for studying human tool-use behavior and developing embodied agents that can adaptively use tools in complex real-world environments. Dataset visualizations and benchmarking results are available at https://tooluse-dataset.github.io/.",
@@ -5396,10 +5456,18 @@
         "url": "https://arxiv.org/abs/2611.09036",
         "version": 1
       },
-      "status": "pending"
+      "rules": "e66506b30f22bcdecc6908b76c3bcd2fca5464fa5a41550ce260f6cb13e0a0bb",
+      "source_url": "https://arxiv.org/html/2611.09036v1",
+      "status": "review",
+      "truncated": true
     },
     "2611.09041": {
-      "attempts": 0,
+      "assessment": {
+        "categories": [],
+        "decision": "exclude",
+        "reason": "排除：论文使用的是机器人跟随真人目标的观测数据，而不是人类执行任务的视觉示范；且数据中的机器人运动由“human teleoperation and an expert model”生成，属于机器人遥操作/跟随数据，不符合人类视觉示范学习范围。"
+      },
+      "attempts": 1,
       "first_seen": "2026-12-08",
       "paper": {
         "abstract": "Language-guided embodied person tracking requires a mobile agent to identify a target from a referring description and consistently follow the target under egocentric observations. We present DobotTrack, a target-grounded vision-language-action (VLA) framework that integrates auxiliary grounding supervision with efficient temporal modeling. We systematically investigate five auxiliary tasks---person segmentation, bounding-box grounding, visual-spatial classification (VSC), future DINO feature prediction, and future-frame prediction---and adopt complementary mask and bounding-box supervision to enhance target delineation and localization. We introduce Q-identity, a target-conditioned historical visual compression module that leverages target-grounding predictions to selectively preserve identity-discriminative appearance features and spatial cues in compact historical tokens. On EVT-Bench, our 0.8B-parameter model achieves an average success rate of 77.9%, exceeding OmTrackVLA by 16.9 percentage points across the three tasks. We further construct a real-world person-tracking dataset collected using a quadruped robot, comprising 126 episodes and 596,323 mask-annotated frames. The target masks enable automatic derivation of bounding boxes and visual-spatial labels encoding horizontal position and apparent image scale, providing additional grounding supervision without separate manual annotation of these labels. Together, our framework and annotation pipeline support learning target-grounded tracking policies from simulated and real-world data. Code is available at https://github.com/Dobot-Team/dobot_track.",
@@ -5427,10 +5495,18 @@
         "url": "https://arxiv.org/abs/2611.09041",
         "version": 1
       },
-      "status": "pending"
+      "rules": "e66506b30f22bcdecc6908b76c3bcd2fca5464fa5a41550ce260f6cb13e0a0bb",
+      "source_url": "https://arxiv.org/html/2611.09041v1",
+      "status": "rejected",
+      "truncated": true
     },
     "2611.09089": {
-      "attempts": 0,
+      "assessment": {
+        "categories": [],
+        "decision": "exclude",
+        "reason": "排除：论文使用人类第一视角视频进行手物交互日志记录，但没有将这些数据用于机器人学习、规划或控制；其目标是可穿戴设备上的HOI识别与记忆辅助，而非机器人技能学习。"
+      },
+      "attempts": 1,
       "first_seen": "2026-12-08",
       "paper": {
         "abstract": "Hand-object interactions (HOIs) can be captured by smartglasses to learn how people manipulate objects in daily life. Automatic logging of these interactions from an egocentric perspective provides time-stamped evidence of daily actions for applications like memory assistance. However, continuous RGB capture and wireless transmission exceed the energy and bandwidth budgets of smartglasses. We present EventHOI, an event-driven sensing and compression system that couples selective RGB capture with HOI-aware encoding to enable egocentric logging over Bluetooth Low Energy (BLE) while preserving downstream HOI logging performance. Our key insight is to use low-power event sensing both to determine when RGB capture is needed and to identify where visual detail must be preserved. A lightweight IMU-based egomotion cancellation pipeline suppresses egomotion-induced events so that residual HOI motion can guide RGB triggering and spatial compression. We build a smartglasses prototype and conduct an end-to-end evaluation of EventHOI on a 50-hour egocentric benchmark with 97 subjects and a 20-hour real-world dataset we collect from 10 participants, together covering a broad range of daily-life scenarios and environments. Compared to RGB-only baselines, EventHOI reduces always-on backend power consumption by 5.8-10.4x and uplink bandwidth by 2.9x, with minimal HOI recognition accuracy loss. The resulting RGB uplink of less than 130 kbps fits within commodity BLE bandwidth budgets, making stable BLE video streaming feasible for egocentric HOI logging. Demo video and project website: https://eventhoi.github.io",
@@ -5455,10 +5531,18 @@
         "url": "https://arxiv.org/abs/2611.09089",
         "version": 1
       },
-      "status": "pending"
+      "rules": "e66506b30f22bcdecc6908b76c3bcd2fca5464fa5a41550ce260f6cb13e0a0bb",
+      "source_url": "https://arxiv.org/html/2611.09089v1",
+      "status": "rejected",
+      "truncated": true
     },
     "2611.09129": {
-      "attempts": 0,
+      "assessment": {
+        "categories": [],
+        "decision": "exclude",
+        "reason": "论文确实使用人类第一视角视频，但方法仅进行触觉标注/预测，不学习、规划或控制机器人技能；文中明确写道“downstream control remains outside our evaluation”，且结论称“Evaluating whether the resulting tactile annotations improve downstream policy or representation learning is an important next step”。因此不满足人类视觉数据与机器人学习或控制的必要连接。"
+      },
+      "attempts": 1,
       "first_seen": "2026-12-08",
       "paper": {
         "abstract": "Egocentric video captures human-object interaction at scale but rarely includes tactile labels for hidden contact and pressure. We introduce TouchAnnotator, an ego-only bimanual tactile annotator trained with multi-source tactile supervision and privileged-view distillation. A canonical hand field unifies glove pressure, geometry-derived human contact, and robot fingertip deformation from six datasets and three embodiments, while source-aware masks preserve valid targets. During training, an EMA teacher observes synchronized ego and wrist views and distills hand-local representations and tactile predictions into a student that uses only ego video and estimated pose at inference. Compact past-clip memory supplies temporal context. We evaluate on EgoTouch, zero-shot FPHA transfer, and 860 synchronized glove recordings. The model transfers to bare-hand contact and produces qualitatively coherent tactile responses across bare-hand, gloved-hand, and robot embodiments. On measured recordings, it improves temporal accuracy by 5.38 points and Volumetric IoU by 5.02 points under a shared protocol. These results show that heterogeneous human--robot supervision and privileged training views can turn egocentric video into dense tactile annotations.",
@@ -5484,10 +5568,39 @@
         "url": "https://arxiv.org/abs/2611.09129",
         "version": 1
       },
-      "status": "pending"
+      "rules": "e66506b30f22bcdecc6908b76c3bcd2fca5464fa5a41550ce260f6cb13e0a0bb",
+      "source_url": "https://arxiv.org/html/2611.09129v1",
+      "status": "rejected",
+      "truncated": true
     },
     "2611.10148": {
-      "attempts": 0,
+      "assessment": {
+        "categories": [
+          {
+            "confidence": 0.98,
+            "id": "wam",
+            "quote": "Our model (shown in Figure 2 B) builds on a video action diffusion transformer ( Ye et al., 2026 ) that jointly predicts future visual observations and chunks of robot actions.",
+            "reason": "模型联合预测未来视觉状态与机器人动作，且人类数据被用于跨具身视频-动作模型训练，符合世界/动作模型类别。"
+          },
+          {
+            "confidence": 0.86,
+            "id": "icl_vcl",
+            "quote": "The second fine-tuning objective explicitly couples the aligned streams by predicting the robot future video from the corresponding human video clip.",
+            "reason": "这是视频条件化：对齐的人类视频在训练时作为条件预测机器人未来视频；不是严格 ICL，也不是部署时无权重更新的测试时适应。"
+          }
+        ],
+        "code_quote": "",
+        "code_url": null,
+        "decision": "include",
+        "human_data_quote": "Following EgoVerse ( Punamiya et al., 2026 ) , human demonstrations are collected using Aria glasses, while robot demonstrations are collected through teleoperation (see Appendix Appendix A for data collection details).",
+        "project_quote": "Author comments: Project website: https://batch-embodiment.github.io/",
+        "project_url": "https://batch-embodiment.github.io/",
+        "public_code": false,
+        "real_robot_quote": "To evaluate the effectiveness of behavior-aligned human-robot demonstrations and our cross-embodiment training objectives, we test policy on two real-world manipulation tasks.",
+        "reason": "纳入：论文明确使用由 Aria 眼镜采集的人类视频，并将其与机器人轨迹对齐后训练视频-动作模型和机器人策略；文中称“human demonstrations are collected using Aria glasses”，且“train a cross-embodiment video action model aiming to transfer task-relevant visual knowledge from human demonstrations to the robot domain.”",
+        "robot_learning_quote": "Given the aligned human and robot trajectories, we train a cross-embodiment video action model aiming to transfer task-relevant visual knowledge from human demonstrations to the robot domain."
+      },
+      "attempts": 1,
       "first_seen": "2026-12-08",
       "paper": {
         "abstract": "Human demonstrations provide a scalable source of diverse manipulation data, but leveraging them for robot learning remains challenging due to differences in embodiment, viewpoint, action spaces, and temporal structure. We introduce BATCH, a cross-embodiment learning framework that explicitly aligns human and robot behaviors. BATCH learns self-supervised temporal representations with a cycle-consistency objective to establish cross-embodiment correspondences without manual annotation. We further introduce two complementary training objectives that leverage these correspondences within an autoregressive videoaction diffusion model: behavior-aligned co-training and human-to-robot style transfer. On real-world manipulation tasks, BATCH improves generalization to unseen task configurations compared with training on unaligned data and prior cross-embodiment baselines, with additional gains from the style-transfer objective. Our results demonstrate that explicit behavior alignment enables more effective transfer from human demonstrations to robot policies.",
@@ -5506,10 +5619,18 @@
         "url": "https://arxiv.org/abs/2611.10148",
         "version": 1
       },
-      "status": "pending"
+      "rules": "e66506b30f22bcdecc6908b76c3bcd2fca5464fa5a41550ce260f6cb13e0a0bb",
+      "source_url": "https://arxiv.org/html/2611.10148v1",
+      "status": "accepted",
+      "truncated": true
     },
     "2611.10490": {
-      "attempts": 0,
+      "assessment": {
+        "categories": [],
+        "decision": "exclude",
+        "reason": "排除：论文使用的是机器人平台上采集的示范数据和触觉输入，没有明确的人类视觉视频或人类视觉示范，因此不满足范围要求。"
+      },
+      "attempts": 1,
       "first_seen": "2026-12-08",
       "paper": {
         "abstract": "Learned manipulation policies often rely on wrist-mounted cameras for close-range visual feedback that complements external views of the workspace. However, contact-rich manipulation requires establishing and maintaining contacts that can remain hidden even from wrist cameras. Tactile sensors mounted on fingers can reliably and directly measure contact, without needing visual access. In this work, we show that this feedback enables policies to recover the performance advantage of wrist cameras using scene and egocentric vision together with touch. Our approach incorporates two low-cost tactile arrays into a visuotactile ACT policy, without wrist images during training or deployment. We evaluate six real-world task families spanning placement, insertion, occluded retrieval, and sustained-contact tool use. On three contact-rich tasks, we independently vary wrist-camera and tactile availability while keeping the demonstrations, policy architecture, and optimization settings fixed. Adding wrist cameras improves success by 18.3-28.3 percentage points over vision without wrist images. Adding tactile sensing instead improves success by 31.7-60.0 percentage points and yields higher observed success than vision-only policies with wrist cameras on all three tasks, with significant advantages on two under Holm-corrected tests. These results support finger-mounted tactile sensing as an effective alternative to wrist cameras in the evaluated contact-rich settings.",
@@ -5530,10 +5651,18 @@
         "url": "https://arxiv.org/abs/2611.10490",
         "version": 1
       },
-      "status": "pending"
+      "rules": "e66506b30f22bcdecc6908b76c3bcd2fca5464fa5a41550ce260f6cb13e0a0bb",
+      "source_url": "https://arxiv.org/html/2611.10490v1",
+      "status": "rejected",
+      "truncated": false
     },
     "2611.10635": {
-      "attempts": 0,
+      "assessment": {
+        "categories": [],
+        "decision": "exclude",
+        "reason": "文中所谓人类示范明确指遥操作机器人轨迹，而非人类视频或人类视觉动作示范；因此不满足人类视觉数据来源要求，不纳入任何类别。"
+      },
+      "attempts": 1,
       "first_seen": "2026-12-08",
       "paper": {
         "abstract": "Reliable navigation with a single monocular limited field-of-view camera is challenging because the lack of depth measurements and limited spatial awareness complicate collision checking. Existing approaches to tackle these challenges fall into two categories. Model-based planners can incorporate explicit collision-avoidance guidance which leads to better generalization but are often computationally expensive and require manual tuning of the algorithmic parameters. In contrast, end-to-end approaches trained by imitation learning can be flexible but typically encode safety only implicitly and thus can suffer from high collision rates in novel scenarios. In this paper, we present a middle ground through model-based imitation learning. The model-based part is a learned collision model that can map a sequence of past images and a candidate control sequence to a distribution of worst-case obstacle clearance. This predictive distribution in turn is used to define a collision-risk cost in a trajectory optimization formulation. The imitation component uses human demonstrations to learn scene-dependent balancing of collision risk with other task costs such as goal progress. We also use it to learn the algorithmic parameters (e.g., a warm start) of our optimizer to accelerate the solution process. We show that our approach can demonstrate highly reliable navigation in cluttered environments on robots with different embodiments. We also demonstrate a substantial reduction in collision rate over recent end-to-end and model-based baselines.",
@@ -5554,7 +5683,10 @@
         "url": "https://arxiv.org/abs/2611.10635",
         "version": 1
       },
-      "status": "pending"
+      "rules": "e66506b30f22bcdecc6908b76c3bcd2fca5464fa5a41550ce260f6cb13e0a0bb",
+      "source_url": "https://arxiv.org/html/2611.10635v1",
+      "status": "rejected",
+      "truncated": true
     },
     "2611.10994": {
       "attempts": 0,
