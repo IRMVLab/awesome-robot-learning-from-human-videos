@@ -98,6 +98,8 @@ We sincerely appreciate these blogs for helping _distill_ and _promote_ our work
 
 #### 2026
 
+- 🤖 [[arXiv 2026.11](https://arxiv.org/abs/2611.13685)] Ego Guidance: Enhancing Robot Policy Learning with Action-Free Human Egocentric Videos [Code] [[Page](<https://llong-cs.github.io/EgoGuidance>)]
+- 🌟🤖 [[arXiv 2026.11](https://arxiv.org/abs/2611.12870)] SWAM: Scaling World Action Models with Cross-Modal Alignment [[Code](<https://github.com/shaaaaron/SWAM>)] [[Page](<https://char-lotte-xia.github.io/swam-official/>)]
 - 🤖 [[arXiv 2026.11](https://arxiv.org/abs/2611.10148)] BATCH: Behavior Alignment for Cross-Embodiment Learning from Humans [Code] [[Page](<https://batch-embodiment.github.io/>)]
 - 🤖 [[arXiv 2026.11](https://arxiv.org/abs/2611.06817)] Open-HumanWAM: An Open Recipe for Scaling Human and Robot Experience for Embodied Foundation Models [[Code](<https://github.com/DAGroup-PKU/HumanNet/tree/Open-HumanWAM>)] [[Page](<https://dagroup-pku.github.io/open-humanwam/>)]
 - 🤖 [[arXiv 2026.11](https://arxiv.org/abs/2611.05571)] ELA: End-to-End Latent Action Policy Learning from Video Demonstrations [Code] [[Page](<https://end2end-latent-action.github.io/>)]
@@ -137,6 +139,7 @@ We sincerely appreciate these blogs for helping _distill_ and _promote_ our work
 #### 2026
 
 
+- 🤖 [[arXiv 2026.11](https://arxiv.org/abs/2611.13685)] Ego Guidance: Enhancing Robot Policy Learning with Action-Free Human Egocentric Videos [Code] [[Page](<https://llong-cs.github.io/EgoGuidance>)]
 - 🤖 [[arXiv 2026.11](https://arxiv.org/abs/2611.05163)] Synthesizing Dexterous Robot Demonstrations from Human Videos via Virtual Try-On [Code] [[Page](<https://ryan-seungyong-lee.github.io/RoboTryOn>)]
 - 🤖 [[arXiv 2026.11](https://arxiv.org/abs/2611.05062)] FloMo: 3D Scene Flow as a World Action Model Intermediate for Learning from Human Video [Code] [[Page](<https://flomo-wam.github.io/>)]
 - [[arXiv 2026.10](https://arxiv.org/abs/2610.41877)] Movens-Zero: Scaling Humanoid Motion Foundation Models with Large-Scale Human Videos [Code] [[Page](<https://movens-zero.github.io/>)]
@@ -178,6 +181,7 @@ We sincerely appreciate these blogs for helping _distill_ and _promote_ our work
 
 #### 2026
 
+- [[arXiv 2026.11](https://arxiv.org/abs/2611.12879)] Grasping the Future: Joint 3D Hand-Object Forecasting From Internet Videos [Code] [[Page](<https://grasping-the-future.github.io/>)]
 - 🤖 [[arXiv 2026.11](https://arxiv.org/abs/2611.10148)] BATCH: Behavior Alignment for Cross-Embodiment Learning from Humans [Code] [[Page](<https://batch-embodiment.github.io/>)]
 - 🌟🤖 [[arXiv 2026.11](https://arxiv.org/abs/2611.08920)] HOC2R: Hand-Object Contact Trajectories for Human-to-Robot Motion Transfer [[Code](<https://github.com/liszzzzt/HOC2R>)] [[Page](<https://github.com/liszzzzt/HOC2R>)]
 - 🤖 [[arXiv 2026.11](https://arxiv.org/abs/2611.06817)] Open-HumanWAM: An Open Recipe for Scaling Human and Robot Experience for Embodied Foundation Models [[Code](<https://github.com/DAGroup-PKU/HumanNet/tree/Open-HumanWAM>)] [[Page](<https://dagroup-pku.github.io/open-humanwam/>)]

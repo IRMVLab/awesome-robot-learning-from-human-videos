@@ -1,5 +1,5 @@
 {
-  "last_search_date": "2026-12-12",
+  "last_search_date": "2026-12-13",
   "papers": {
     "2610.19330": {
       "assessment": {
@@ -5689,7 +5689,12 @@
       "truncated": true
     },
     "2611.10994": {
-      "attempts": 0,
+      "assessment": {
+        "categories": [],
+        "decision": "exclude",
+        "reason": "本文贡献为多模态数据集及已有方法的评测：“Our benchmarks provide reference evaluations for egocentric full-body motion reconstruction, foot contact and placement estimation, and human-to-humanoid retargeting.” 虽包含人类视觉数据，但未证明将其用于符合范围的机器人学习或控制方法；重定向评测使用动捕运动，未建立视觉示范到机器人策略的联系，也无四类方法的充分证据。下游机器人执行仍属未来工作：“Extending RoboMoCap to more diverse environments and validating its utility through downstream humanoid execution are promising directions for future work.”"
+      },
+      "attempts": 1,
       "first_seen": "2026-12-08",
       "paper": {
         "abstract": "Humanoid robots must coordinate locomotion and manipulation to navigate complex environments and perform everyday tasks. Learning such behaviours from human demonstrations requires accurate whole-body motion paired with egocentric vision, particularly for lower-body movements and foot placements that are frequently invisible from a first-person perspective. However, existing egocentric datasets often lack high-fidelity optical motion capture or systematic coverage of diverse loco-manipulation behaviours. To address this gap, we introduce RoboMoCap, a large-scale multimodal dataset combining egocentric vision with marker-based optical motion capture, specifically designed for locomotion-centric humanoid learning. RoboMoCap comprises over 200 hours of recordings from 14 participants, featuring six head-mounted cameras, wrist-mounted visual and inertial sensing, and optical full-body motion capture at 120 Hz. The dataset systematically covers diverse locomotion primitives, dynamic whole-body movements, and loco-manipulation tasks, including variable-speed walking, turning, constrained navigation, terrain traversal, object transportation, and manipulation during locomotion. It provides temporally aligned multimodal observations and metric whole-body motion representations, enabling the study of human movement beyond directly observable body regions. We systematically evaluate existing methods on three benchmark tasks: egocentric full-body motion reconstruction, foot contact and placement estimation, and human-to-humanoid motion retargeting. By pairing egocentric vision with high-fidelity human motion across diverse locomotion and interaction scenarios, RoboMoCap provides a foundation for egocentric motion understanding and humanoid learning from human demonstrations.",
@@ -5714,10 +5719,18 @@
         "url": "https://arxiv.org/abs/2611.10994",
         "version": 1
       },
-      "status": "pending"
+      "rules": "e66506b30f22bcdecc6908b76c3bcd2fca5464fa5a41550ce260f6cb13e0a0bb",
+      "source_url": "https://arxiv.org/html/2611.10994v1",
+      "status": "rejected",
+      "truncated": true
     },
     "2611.12676": {
-      "attempts": 0,
+      "assessment": {
+        "categories": [],
+        "decision": "exclude",
+        "reason": "本文使用遥操作机器人示范和随机脚本专家生成的仿真示范微调VLA，并开展实机评估；这些不是人类自身执行任务的视觉示范。没有证据表明方法实际使用人类视频学习或控制机器人，因此不符合收录范围。"
+      },
+      "attempts": 1,
       "first_seen": "2026-12-08",
       "paper": {
         "abstract": "Vision-language-action (VLA) models are trained as general-purpose foundation models for robot learning, and require fine-tuning for each downstream task and robot. This raises practical questions such as how much data and training updates are needed, how checkpoints should be selected, and whether simulation can be leveraged to alleviate the cost of real data collection. We study these questions on a task that requires both precise manipulation and spatial understanding of the scene. In this task, an SO-101 arm moves a chess king between two squares that are given only by their names, such as e4 and a5. We fine-tune $π_{0.5}$ with various dataset sizes and update budgets, using teleoperated demonstrations as well as simulated demonstrations from a randomized scripted expert that imitates the variability of human demonstrations. In simulation, the success rate scales with both data and updates. Importantly, we find that a short learning-rate cool-down adds up to 31 points and is necessary for comparing checkpoints, and that validation loss and action error are unreliable for model selection. On the real arm, we fine-tune on up to 256 teleoperated demonstrations and evaluate ten policies in 25 trials each. Partial results indicate that pretraining on the simulated demonstrations helps substantially, most clearly when real data is scarce. We also present a negative result, in which training on the policy's own rollouts with filtered behavior cloning, RECAP-style advantage conditioning, corrections from an automatic coach, or residual reinforcement learning did not yield a measurable improvement over plain behavior cloning in our setting. We release the simulator, the expert and the real demonstrations.",
@@ -5736,10 +5749,33 @@
         "url": "https://arxiv.org/abs/2611.12676",
         "version": 1
       },
-      "status": "pending"
+      "rules": "e66506b30f22bcdecc6908b76c3bcd2fca5464fa5a41550ce260f6cb13e0a0bb",
+      "source_url": "https://arxiv.org/html/2611.12676v1",
+      "status": "rejected",
+      "truncated": false
     },
     "2611.12870": {
-      "attempts": 0,
+      "assessment": {
+        "categories": [
+          {
+            "confidence": 0.99,
+            "id": "wam",
+            "quote": "Starting from a pretrained video model, we train a unified WAM end to end with a joint prediction objective. The action branch uses visual dynamics and language conditioning information supplied by the video branch. Training retains the video prediction objective while introducing action supervision, aiming to continue using existing language–video modeling capabilities and to learn correspondences between manipulation processes in video and executed actions. Multisource experience supplies different parts of the supervision for joint prediction. General and egocentric videos provide language–video correspondences for learning language-conditioned visual dynamics. UMI and robot demonstrations additionally provide actions temporally associated with video, enabling action prediction alongside video learning.",
+            "reason": "人类第一视角视频和UMI视觉示范参与统一世界动作模型训练，模型联合预测视觉变化与动作，并通过动作分支将视觉动态用于机器人控制。"
+          }
+        ],
+        "code_quote": "Code (https://github.com/shaaaaron/SWAM).",
+        "code_url": "https://github.com/shaaaaron/SWAM",
+        "decision": "include",
+        "human_data_quote": "General and egocentric videos primarily provide language–video supervision, covering general visual dynamics and human interactions, respectively. UMI demonstrations record video and action trajectories of humans manipulating objects with handheld grippers, while robot demonstrations provide observations, states, and actions during robot task execution.",
+        "project_quote": "Author comments: Project page (https://char-lotte-xia.github.io/swam-official/).",
+        "project_url": "https://char-lotte-xia.github.io/swam-official/",
+        "public_code": true,
+        "real_robot_quote": "Real-world results. We evaluate cup stacking, towel folding, and gift-in-box on a bimanual Flexiv platform. All three tasks start from the same pretrained checkpoint and undergo 50k steps of task-specific post-training. Each task-specific model is evaluated under both Easy (C2C) and Hard (C2R) settings.",
+        "reason": "本文实际使用人类第一视角视频及手持夹爪操作的视觉示范进行预训练，并将视频与动作联合建模用于机器人控制，符合WAM类别；不是仅使用机器人遥操作示范。",
+        "robot_learning_quote": "To examine the contribution of UMI action supervision, we retain all UMI videos and vary only the proportion of trajectories providing action labels during pretraining. Videos without action labels continue to participate in video learning. At each coverage level, the subset of trajectories providing action supervision remains fixed. All settings use the same pretraining budget, followed by 20k steps of downstream post-training. From Table 6 , we observe that as action-label coverage increases from 0% to 100%, the Hard success rate increases across all five coverage levels, rising from 46.72% to 51.28%, a gain of 4.56 percentage points. These results indicate that paired actions from human manipulation experience provide effective supervision for robot control, although UMI data differ visually from robot execution."
+      },
+      "attempts": 1,
       "first_seen": "2026-12-08",
       "paper": {
         "abstract": "World action models jointly predict video and actions conditioned on language. Existing studies focus primarily on architectures and training mechanisms, typically treating language-video alignment acquired through video pretraining as an established foundation. However, introducing action learning may impair this alignment. Principled guidance on data and supervision design for maintaining language-video alignment during action learning remains limited. To investigate this, we curate a pool of approximately 47,000 hours of general videos, egocentric videos, UMI demonstrations, and robot demonstrations. Building on this, we systematically study how language-video supervision, language-video-action supervision, and the joint use of these two forms affect WAM performance. In particular, we examine how language annotation quality affects pretrained language-video capabilities, and how action supervision from UMI and robot demonstrations extends these capabilities to language-video-action modeling. To better scale the model, we further conduct detailed studies on joint training recipe and model architecture. Under a fixed training budget, mixing egocentric videos and UMI demonstrations improves control generalization. Model architecture affects how effectively these experiences are used, while scaling pretraining under the selected configuration brings further gains. The resulting recipe, post-trained on RoboTwin Clean demonstrations only, achieves success rates of 88.10% and 61.56% under Easy (Clean-to-Clean) and Hard (Clean-to-Random) conditions, respectively. Our model achieves 40.00% SR across three real-world tasks, compared with 23.33% for the strongest baseline, indicating better generalization under unseen conditions. We release the curated data, training code, and model weights.",
@@ -5767,10 +5803,33 @@
         "url": "https://arxiv.org/abs/2611.12870",
         "version": 2
       },
-      "status": "pending"
+      "rules": "e66506b30f22bcdecc6908b76c3bcd2fca5464fa5a41550ce260f6cb13e0a0bb",
+      "source_url": "https://arxiv.org/html/2611.12870v2",
+      "status": "accepted",
+      "truncated": true
     },
     "2611.12879": {
-      "attempts": 0,
+      "assessment": {
+        "categories": [
+          {
+            "confidence": 0.91,
+            "id": "icl_vcl",
+            "quote": "The same model forecasts an interaction from a short observed context, predicts hand trajectories given object motion or object trajectories given hand motion, generates motion toward a desired object pose, and fills gaps between observed poses (Figure 1 ).",
+            "reason": "属于视频条件化（video conditioning）：以人类交互视频中观察到的运动作为当前任务上下文，生成后续轨迹，再通过所引机器人重定向实验连接到操作执行；不是仅使用视频预训练。这里不将轨迹条件化称为严格ICL，也没有证据表明采用测试时模型权重更新。"
+          }
+        ],
+        "code_quote": "",
+        "code_url": null,
+        "decision": "include",
+        "human_data_quote": "We propose a scalable pipeline for reconstructing temporally aligned hand-object trajectories from internet videos and using them as supervision for learning future interactions.",
+        "project_quote": "Videos are available at https://grasping-the-future.github.io.",
+        "project_url": "https://grasping-the-future.github.io/",
+        "public_code": false,
+        "real_robot_quote": "",
+        "reason": "论文实际利用人类视频学习手—物体运动预测，并将基于短时观察生成的预测轨迹重定向为仿真机器人操作，符合视频条件化机器人技能执行范围。机器人验证仅在仿真中进行，不能视为真机实验。",
+        "robot_learning_quote": "We also demonstrated that our forecasts could guide object manipulation after retargeting to simulated robot hands, connecting prediction from human videos to robot execution."
+      },
+      "attempts": 1,
       "first_seen": "2026-12-08",
       "paper": {
         "abstract": "To interact with an object, we need to anticipate both how it will move and how our hands should move with it. Human videos capture these relationships across everyday activities, offering a natural source for learning to predict future interactions. Learning from them requires recovering motion from completed interactions and using it to anticipate what could happen next. We present $\\textit{Grasping-the-Future}$, a unified generative model of joint 3D hand-object motion, including wrist motion, finger articulation, and object position and orientation. Through masked spatiotemporal completion and flow matching, we train a single model for several prediction tasks: forecasting future interactions, predicting hand motion given object motion or vice versa, generating both trajectories toward a desired final object pose, and completing partially observed interactions. We explicitly model hand-object relations and incorporate contact constraints to help preserve grasp relationships during motion. To obtain 3D supervision from internet videos, we develop a scalable pipeline that combines pretrained perception models with joint geometric optimization to reconstruct completed interactions. We combine these recovered trajectories with annotated interaction datasets as training data for all tasks. We demonstrate strong performance across all tasks, outperforming released forecasters on datasets with 3D annotations. Moreover, we show geometric and physical plausibility of the predicted trajectories by retargeting them to a robotic embodiment. Videos are available at https://grasping-the-future.github.io.",
@@ -5795,10 +5854,18 @@
         "url": "https://arxiv.org/abs/2611.12879",
         "version": 1
       },
-      "status": "pending"
+      "rules": "e66506b30f22bcdecc6908b76c3bcd2fca5464fa5a41550ce260f6cb13e0a0bb",
+      "source_url": "https://arxiv.org/html/2611.12879v1",
+      "status": "accepted",
+      "truncated": true
     },
     "2611.13610": {
-      "attempts": 0,
+      "assessment": {
+        "categories": [],
+        "decision": "exclude",
+        "reason": "本文是综述，不是实际提出并验证人类视频驱动机器人学习方法的研究。原文明确写道：“Our review examines how EHV observation conditions affect robot manipulation through Ego2Robot learning.” 文中各方法及实验属于被综述工作，不能归为本文贡献；按范围要求排除综述。"
+      },
+      "attempts": 1,
       "first_seen": "2026-12-08",
       "paper": {
         "abstract": "Egocentric human video (EHV) records close-range hand-object interaction (HOI) and the temporal structure of everyday activities, offering a potentially scalable source of experience for robot manipulation. Using this experience for robot control requires recovering useful supervision without recorded robot actions and accounting for differences in morphology, viewpoint, and action space. We define Ego2Robot learning as the process of learning or adapting robot manipulation policies from EHV, organized into four learning paradigms: explicit embodiment transfer, explicit action and task supervision, egocentric video representation pretraining, and latent action and dynamics modeling. The four paradigms differ in what they derive from human video: robot-format demonstrations, interpretable supervision, visual representations, or predictive models of actions and dynamics. For each paradigm, we trace what EHV information is extracted, how robot policies use it, and when the additional data is required. Besides, we review the benchmark datasets that cover EHV, robot demonstrations, and synthetic and simulated resources. This paper links EHV data's contribution to the task information preserved and the robot-specific grounding used during training or deployment. Finally, we identify challenges in physical feasibility, agent coordination, in-context adaptation, controlled evaluation, and predictive control.",
@@ -5825,10 +5892,39 @@
         "url": "https://arxiv.org/abs/2611.13610",
         "version": 1
       },
-      "status": "pending"
+      "rules": "e66506b30f22bcdecc6908b76c3bcd2fca5464fa5a41550ce260f6cb13e0a0bb",
+      "source_url": "https://arxiv.org/html/2611.13610v1",
+      "status": "rejected",
+      "truncated": true
     },
     "2611.13685": {
-      "attempts": 0,
+      "assessment": {
+        "categories": [
+          {
+            "confidence": 0.99,
+            "id": "vla",
+            "quote": "Starting from a common VLA [ 8 , 9 ] , SPAR extends it with a generation expert that mirrors the action expert design, and predicts the representation of the future visual state simultaneously. Robot data supervises both experts, while the egocentric videos supervise only the generation expert. The VLM backbone can therefore be optimized with heterogeneous data composition. The generation expert is removed at inference.",
+            "reason": "人类第一视角视频通过生成专家监督共享VLM骨干，从而训练VLA动作策略；并非仅将VLM用于感知或高层规划。"
+          },
+          {
+            "confidence": 0.92,
+            "id": "wam",
+            "quote": "We adopt an MoT architecture [ 10 , 11 ] that leverages a pretrained VLM [ 12 ] to jointly model robot actions and future world states. As shown in Fig. 1 , two independently parameterized transformer stacks, i.e., an action expert and a generation expert are extended on the shared VLM backbone.",
+            "reason": "符合所给WAM定义中联合建模机器人动作与未来状态的分支，人类视频参与未来视觉状态监督。这里是共享骨干上的双专家联合训练，不应解释为动作条件动力学或推理时利用世界模型进行规划。"
+          }
+        ],
+        "code_quote": "",
+        "code_url": null,
+        "decision": "include",
+        "human_data_quote": "As shown in Fig. 4a , In-domain LIBERO success changes little across these settings, as expected because the added human videos do not depict the downstream tasks. By contrast, LIBERO-Plus success rises steadily as video hours increase. Since these videos provide no action labels, the OOD trend is consistent with their visual prediction objective improving the shared VLM backbone and, in turn, the generalization of the downstream policy.",
+        "project_quote": "Author comments: Project Page: https://llong-cs.github.io/EgoGuidance",
+        "project_url": "https://llong-cs.github.io/EgoGuidance",
+        "public_code": false,
+        "real_robot_quote": "We evaluate our model on a physical bimanual platform and verify: (1) Can egocentric pretraining enable our model to perform comparably to a strong VLA baseline on real-world manipulation tasks? (2) Does it retain this performance under visual perturbations unseen during fine-tuning?",
+        "reason": "本文实际使用无动作标注的人类第一视角视频，通过未来视觉状态预测优化共享骨干，并将其用于输出机器人动作的策略学习；符合VLA及联合建模动作与未来状态的WAM范围，且有实体机器人实验。",
+        "robot_learning_quote": "Each training step combines a robot and an egocentric mini-batch. Both losses back-propagate through the cross-attention into the LLM, while the action expert is updated only by robot data. The effect of egocentric videos on the policy is therefore entirely mediated by the backbone representation they help shape."
+      },
+      "attempts": 1,
       "first_seen": "2026-12-08",
       "paper": {
         "abstract": "In this paper, we investigate how human egocentric videos can benefit robot policy learning without action supervision. Building on a pretrained VLM, we propose Shared Prediction on Action and Representation (SPAR), an MoT architecture in which future visual state prediction can provide independent and complementary learning signals alongside action prediction. We find that representations learned from egocentric videos improve downstream performance on out-of-distribution robot tasks, with further gains as video data scales. We also study the effects of objective choices and data curation, providing insights into how to leverage action-free videos for scalable robot learning.",
@@ -5852,10 +5948,18 @@
         "url": "https://arxiv.org/abs/2611.13685",
         "version": 2
       },
-      "status": "pending"
+      "rules": "e66506b30f22bcdecc6908b76c3bcd2fca5464fa5a41550ce260f6cb13e0a0bb",
+      "source_url": "https://arxiv.org/html/2611.13685v2",
+      "status": "accepted",
+      "truncated": false
     },
     "2611.15082": {
-      "attempts": 0,
+      "assessment": {
+        "categories": [],
+        "decision": "exclude",
+        "reason": "本文仅评估被动视频中的预测表征，没有将人类视觉示范用于机器人技能学习、规划或控制，不满足范围及任何类别的要求。原文明示：“Our probe uses passive video with no robot in the loop: it concerns what the score measures, not control.”"
+      },
+      "attempts": 1,
       "first_seen": "2026-12-08",
       "paper": {
         "abstract": "Pretrained video world models are compared and chosen as components for robot learning largely by future-prediction scores. On its own, such a score cannot be read as evidence of prediction, because it mixes encoder quality, the near future's resemblance to the recent past, and the predictor's own contribution. We separate the three with a matched control. On 27,000 future-retrieval trials from household egocentric video, a model must pick the true continuation of a clip among eleven candidates from the same video (chance 0.091), ranked zero-shot by its own training criterion. Each model is paired with a persistence control, an identical copy whose predictor is never invoked, so the paired difference isolates the predictor. Score and contribution dissociate within the native-video V-JEPA family alone: the predictor adds +0.291 top-1 for V-JEPA 2.1 but +0.03 to +0.04 for V-JEPA 2 on the identical trials. Across five models the contribution ranges from +0.291 to negative, and it is negative only for the two action-conditioned models, which we evaluate outside their training regime. Persistence alone recovers the encoder ordering expected from pretraining, a sign that the probe tracks real signal. We suggest reporting each future-prediction score together with its persistence baseline. The gap between them, not the score, is what makes the number interpretable: a necessary check costing one forward pass. Establishing downstream usefulness is a separate matter, for a planning or control evaluation.",
@@ -5873,10 +5977,18 @@
         "url": "https://arxiv.org/abs/2611.15082",
         "version": 1
       },
-      "status": "pending"
+      "rules": "e66506b30f22bcdecc6908b76c3bcd2fca5464fa5a41550ce260f6cb13e0a0bb",
+      "source_url": "https://arxiv.org/html/2611.15082v1",
+      "status": "rejected",
+      "truncated": false
     },
     "2611.15280": {
-      "attempts": 0,
+      "assessment": {
+        "categories": [],
+        "decision": "review",
+        "reason": "已提供的方法部分明确描述在仿真中收集交互数据进行强化学习，但未提供使用人类视频或人类视觉示范学习机器人技能的证据。不能将环境影像、人工标注或相关工作中的人类示范视为本文使用人类示范；目前也无证据支持任何目标类别。全文已截断，需复核缺失的数据集与实验部分。"
+      },
+      "attempts": 1,
       "first_seen": "2026-12-08",
       "paper": {
         "abstract": "Navigating off-road trails on a mountain bike requires diverse locomotion skills, including aerial maneuvers, cornering, and slip recovery, paired with sophisticated perception for scene understanding. Translating these capabilities to autonomous, two-wheeled robots remains a formidable challenge. We show that autonomous, high-speed trail navigation can be achieved through a single idea: encoding the trail as a semantic layer of the terrain. In simulation, this layer embeds the navigation task into the training environment; during deployment, it is reconstructed onboard from camera and LiDAR data. First, we introduce a unified learning framework that treats local navigation and locomotion as a joint optimization problem, bypassing the twist or pose command interface of classical control hierarchies. With fixed reward weights, the same framework produces both trail racing and agile parkour, shaped only through terrain semantics and episode length. Second, our perception pipeline combines a frozen vision foundation model with a lightweight dual-head decoder that predicts per-pixel terrain semantics and confidence scores, which are fused with LiDAR range measurements into an egocentric semantic elevation map at 30 Hz onboard an NVIDIA AGX Orin. We validate our framework on the Ultra Mobility Vehicle (UMV), a bicycle robot that autonomously raced across all sections of a kilometer-long, unstructured mountain bike trail at speeds exceeding 5 m/s and averaging 3.26 m/s. In simulation, our policy fails up to an order of magnitude less often than hierarchical baselines while driving faster.",
@@ -5906,10 +6018,18 @@
         "url": "https://arxiv.org/abs/2611.15280",
         "version": 1
       },
-      "status": "pending"
+      "rules": "e66506b30f22bcdecc6908b76c3bcd2fca5464fa5a41550ce260f6cb13e0a0bb",
+      "source_url": "https://arxiv.org/html/2611.15280v1",
+      "status": "review",
+      "truncated": true
     },
     "2611.16056": {
-      "attempts": 0,
+      "assessment": {
+        "categories": [],
+        "decision": "exclude",
+        "reason": "本文贡献是第一人称视频中的子动作识别与字幕生成，而非机器人技能学习或控制。原文明确说明：“We present BiScopeNet, a framework for sub-action detection in egocentric video captioning.” 所供方法与实验未建立人类视频到机器人规划、动作输出或控制的实际联系，不符合范围及任一类别。"
+      },
+      "attempts": 1,
       "first_seen": "2026-12-08",
       "paper": {
         "abstract": "Our objective is to enhance VLMs ability to distinguish the roles of the left and right hands in egocentric actions. We introduce sub-action detection, a task that requires models to explicitly recognise the left- and right-hand roles and their manipulated objects within an ongoing high-level action. To address this challenge, we propose BiScopeNet, a framework that augments existing video-LLMs without modifying their vision encoders or language models. BiScopeNet incorporates two components: FocusAlign, a gated text-guided attention-based module that selectively aligns video features with textual context to emphasise action-relevant cues, and MetaLoss, a masked, object-weighted loss that prioritises visually grounded terms. To supervise sub-action detection, we introduce BiScopeCap-100K, a large-scale video-level dataset curated from existing egocentric datasets, providing dense captions that jointly describe high-level actions, left/right-hand roles, and manipulated objects, enriched with spatial metadata for grounding. Across the evaluated Video-LLM backbones, BiScopeNet improves action, hand-role, and object recognition over the corresponding supervised baselines, achieving the strongest aggregate performance among the evaluated configurations on BiScopeCap.",
@@ -5931,10 +6051,18 @@
         "url": "https://arxiv.org/abs/2611.16056",
         "version": 1
       },
-      "status": "pending"
+      "rules": "e66506b30f22bcdecc6908b76c3bcd2fca5464fa5a41550ce260f6cb13e0a0bb",
+      "source_url": "https://arxiv.org/html/2611.16056v1",
+      "status": "rejected",
+      "truncated": true
     },
     "2611.16221": {
-      "attempts": 0,
+      "assessment": {
+        "categories": [],
+        "decision": "exclude",
+        "reason": "方法虽使用人类演示视频，但贡献是机器人动画与可控视频生成，未建立人类视觉数据与机器人技能学习或实际控制的联系。原文明确目标为“Our goal is to generate high-fidelity videos of a specified robot performing a given task based on robot assets, a task description, and mode-dependent conditioning data.” 下游训练仅表述为“These videos provide potential training material for embodied video generation and world modeling.” 因此不满足范围，也不能仅凭多智能体或运动动画归入 agent、wam 或视频条件机器人学习。"
+      },
+      "attempts": 1,
       "first_seen": "2026-12-08",
       "paper": {
         "abstract": "Generating diverse robot videos requires control over scene geometry, robot motion, and viewpoints. End-to-end video generation offers limited direct access to these variables, making targeted edits and reuse across tasks difficult. We present BWM-Forge, a code-driven framework for controllable video generation in robotics. Given robot assets and a task description, the framework accepts an initial image, an image with motion data, or a human demonstration video. A coding agent constructs editable Blender scene programs that specify objects, robot motion, and cameras. The resulting proxy videos provide structural and motion references for a video generation model, which adds visual detail. A multi-agent harness coordinates input processing, scene construction, review, and rendering. Automated evaluation and user feedback support iterative refinement, while an experience repository stores and retrieves reusable modeling and rendering rules. This design supports multiple robot embodiments, synchronized viewpoints, and appearance variation from a shared scene program. We evaluate the framework on 15 tasks covering five robot types. Compared with LingBot-World Base Cam on these tasks, BWM-Forge achieves higher aesthetic quality, imaging quality, subject and background consistency, motion smoothness, and RoboJudge-9B physical adherence and instruction alignment scores. The baseline scores higher in dynamic degree. Qualitative cases illustrate viewpoint control, scene variation, feedback-driven edits, and experience reuse across scenes. These results demonstrate a practical approach to generating controllable robot videos through editable, executable scene representations.",
@@ -5952,10 +6080,18 @@
         "url": "https://arxiv.org/abs/2611.16221",
         "version": 1
       },
-      "status": "pending"
+      "rules": "e66506b30f22bcdecc6908b76c3bcd2fca5464fa5a41550ce260f6cb13e0a0bb",
+      "source_url": "https://arxiv.org/html/2611.16221v1",
+      "status": "rejected",
+      "truncated": true
     },
     "2611.16282": {
-      "attempts": 0,
+      "assessment": {
+        "categories": [],
+        "decision": "exclude",
+        "reason": "本文使用外部摄像头图像估计障碍地图，并连接导航控制器，但没有使用人类视频或人类视觉示范学习机器人技能的证据。外部视角观测不等于人类示范，不满足收录范围，也无符合所列类别的贡献。"
+      },
+      "attempts": 1,
       "first_seen": "2026-12-08",
       "paper": {
         "abstract": "We study robot navigation in indoor environments from fixed exocentric cameras (infrastructure-mounted, external to the robot). We show that standard Proximal Policy Optimization (PPO), which succeeds with onboard cameras, fails to learn this navigation end-to-end in our setup. This failure results from the perspective mismatch between exocentric observations and egocentric action and goal formulations, which is too complex to resolve from the reward signal alone. To address this, we propose Viewpoint-Invariant Navigation from Exocentric Cameras (VINE). VINE uses an obstacle map estimation network, trained with supervised learning, that takes exocentric images, camera pose, robot pose, and room dimensions as input and produces a viewpoint-invariant obstacle map. This map can be used either by a PPO policy or by a planner such as A*. VINE's map estimation performs better than perspective mapping approaches, handles cameras placed across a wide range of positions and orientations without view-specific tuning, requires only approximate camera pose estimates (noise with a standard deviation of 30cm per axis in x, y, and z and about 20° of rotation error on average), is robust to intrinsic variation, and extends to two-camera setups with partial coverage. Despite operating from cameras randomized in position during evaluation, VINE surpasses the navigation success rate of PPO with an onboard camera in simulated environments.",
@@ -5976,7 +6112,10 @@
         "url": "https://arxiv.org/abs/2611.16282",
         "version": 1
       },
-      "status": "pending"
+      "rules": "e66506b30f22bcdecc6908b76c3bcd2fca5464fa5a41550ce260f6cb13e0a0bb",
+      "source_url": "https://arxiv.org/html/2611.16282v1",
+      "status": "rejected",
+      "truncated": false
     },
     "2611.16424": {
       "attempts": 0,
@@ -6232,7 +6371,12 @@
       "status": "pending"
     },
     "2611.18734": {
-      "attempts": 0,
+      "assessment": {
+        "categories": [],
+        "decision": "exclude",
+        "reason": "本文贡献是场景变化检测，原文明确说明：“We propose STILL, which reformulates change detection as object verification at a registered place.” 所供方法与实验未提供利用人类视觉示范学习、适应、规划或执行机器人技能的证据，也未建立视频数据与机器人动作学习或控制的联系；不满足范围及任何类别要求。"
+      },
+      "attempts": 1,
       "first_seen": "2026-12-08",
       "paper": {
         "abstract": "A robot that returns to a space must tell which objects were added, removed or moved since its last visit, while its trajectory, viewpoints and lighting differ between the two visits. We find that multi-image vision-language models (VLMs) fail at this task mainly because they cannot find the place where an object was. A VLM recognises what each frame shows but cannot check whether an object is still at its place in the other capture. It therefore reports objects that only one capture shows and misses most removed and moved objects. We propose STILL, which reformulates change detection as object verification at a registered place. 3D geometry registers the place of each change hypothesis in the other capture, and one VLM answers, from a scene view and a local place view, whether the object is still at that place, trained with supervision of the same form. Under the official SceneDiff protocol, STILL raises the main metric obj/sc AP from 24.0 to 37.8, and from 11.6 to 20.6 on the egocentric kitchen subset without any kitchen training data. It improves F1 by more than 21 points over a VLM fine-tuned on the same annotations and adds only about 11% to the runtime.",
@@ -6252,7 +6396,10 @@
         "url": "https://arxiv.org/abs/2611.18734",
         "version": 1
       },
-      "status": "pending"
+      "rules": "e66506b30f22bcdecc6908b76c3bcd2fca5464fa5a41550ce260f6cb13e0a0bb",
+      "source_url": "https://arxiv.org/html/2611.18734v1",
+      "status": "rejected",
+      "truncated": true
     },
     "2611.18919": {
       "attempts": 0,
