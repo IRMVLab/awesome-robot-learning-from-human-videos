@@ -300,6 +300,7 @@ This section includes methods that transfer actionable motion knowledge from hum
 
 #### 2026
 
+- 🤖 [[arXiv 2026.07](https://arxiv.org/abs/2607.26579)] ContactFlow: A video action conditioning that transfers across embodiments [Code] [[Page](https://contactflow.lol)] [`Affordances`]
 - 🌟🤖 [[arXiv 2026.07](https://arxiv.org/abs/2607.19745)] EgoRecovery: Acquiring Failure Recovery Ability Through Human Recovery Demonstration [[Code](https://github.com/EgoRecovery/EgoRecovery)] [Page] [`Latent actions`]
 - 🌟🤖 [[TRO&IROS](https://arxiv.org/abs/2503.06669)] AgiBot World Colosseo: A Large-Scale Manipulation Platform for Scalable and Intelligent Embodied Systems [[Code](https://github.com/OpenDriveLab/AgiBot-World)] [[Page](https://agibot-world.com/)] [`Latent actions`]
 - 🌟🤖 [[ICLR&NeurIPS Workshop](https://arxiv.org/abs/2511.07732)] ViPRA: Video Prediction for Robot Actions [[Code](https://github.com/sroutray/vipra)] [[Page](https://vipra-project.github.io/)] [`Latent actions`]
