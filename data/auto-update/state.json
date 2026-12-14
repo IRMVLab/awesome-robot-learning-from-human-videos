@@ -1,5 +1,5 @@
 {
-  "last_search_date": "2026-12-13",
+  "last_search_date": "2026-12-14",
   "papers": {
     "2610.19330": {
       "assessment": {
@@ -6118,7 +6118,12 @@
       "truncated": false
     },
     "2611.16424": {
-      "attempts": 0,
+      "assessment": {
+        "categories": [],
+        "decision": "review",
+        "reason": "已确认使用人类视觉示范进行标注，并开展机器人策略指令增强与微调，但现有文本未明确证明人类视频或其衍生标注实际用于机器人策略训练或控制。不能将人类视频重建与独立的策略微调实验直接视为已建立联系；文本已截断，需补查训练指令构造及数据来源后再判定，暂不归类。"
+      },
+      "attempts": 1,
       "first_seen": "2026-12-08",
       "paper": {
         "abstract": "Physical AI aims to learn transferable physical knowledge from real-world experience to understand, predict, and act in the physical world. Internet videos and embodied demonstrations provide complementary observations of motion, interaction, and state evolution. A foundational data challenge is to measure and preserve this physical information as training supervision. In video-language pretraining, captions express observed processes in language, yet a semantically correct description can omit the interactions and transitions that define those processes. Rich physical experience in video does not automatically translate into sufficient language supervision. This gap calls for a yardstick to assess annotation quality, compare captioning strategies, and guide training-data refinement. Motivated by our data construction for world-model pretraining, we introduce PhysCapBench, to our knowledge the first unified physical-caption benchmark spanning all three domains: third-person scenes, egocentric manipulation, and handheld-gripper demonstrations. It provides human-verified annotations for 1,500 video sequences and evaluates accuracy and coverage through seven physical dimensions. We examine downstream utility through video reconstruction and manipulation-policy fine-tuning. Physical captions reduce reconstruction LPIPS by 8.6-9.5% on third-person videos and 26.9-30.9% on egocentric videos relative to metadata captions. Training-instruction enrichment improves both PhysCapBench scores and policy success, including a 7.5-percentage-point gain for pi0.5 on a RoboTwin 2.0 subtask. PhysCapBench makes the physical content of language supervision inspectable and comparable, providing a cross-domain basis for its evaluation and improvement.",
@@ -6150,10 +6155,33 @@
         "url": "https://arxiv.org/abs/2611.16424",
         "version": 2
       },
-      "status": "pending"
+      "rules": "e66506b30f22bcdecc6908b76c3bcd2fca5464fa5a41550ce260f6cb13e0a0bb",
+      "source_url": "https://arxiv.org/html/2611.16424v2",
+      "status": "review",
+      "truncated": true
     },
     "2611.16728": {
-      "attempts": 0,
+      "assessment": {
+        "categories": [
+          {
+            "confidence": 0.98,
+            "id": "wam",
+            "quote": "EgoX combines the ingredients of world action models and embodiment modeling through embodiment dreaming: alongside actions, MED predicts future embodiment latents from egocentric visual features, robot joint states, and end-effector joint states using exponential-moving-average copies of its own modality encoders. The objective helps the shared trunk learn embodiment-aware dynamics while leaving the deployment-time action policy unchanged.",
+            "reason": "人类视觉示范参与上述混合预训练，MED联合预测动作与未来具身状态潜变量，以动力学学习辅助机器人策略训练，符合联合建模动作与未来状态的WAM标准。该预测目标仅用于训练，不应描述为部署时使用世界模型进行规划。"
+          }
+        ],
+        "code_quote": "",
+        "code_url": null,
+        "decision": "include",
+        "human_data_quote": "Figure 3: MED architecture and EgoX embodiments. Top: embodiment-specific tokenizers encode each available observation modality ( egocentric images , embodiment-specific proprioception , left / right wrist poses, left / right end-effector keypoint positions, and torso poses ) into tokens processed by a shared Transformer encoder–decoder trunk. A dedicated action expert decodes each action modality into an action chunk, while a dream expert predicts future embodiment latents , supervised by EMA copies of the feature encoders and embodiment tokenizer. Bottom: the embodiments used in EgoX, from left to right: Human-Dex5 , G1-Dex5 , xArm7-Dex4 , G1-Sim-Dex3 , LocoMan-Dex2 , R1Lite-Gripper , and Z1-Tool .",
+        "project_quote": "Project page: egox-dream.github.io.",
+        "project_url": "https://egox-dream.github.io/",
+        "public_code": false,
+        "real_robot_quote": "Our evaluation covers six robot embodiments (five physical robots and one simulated humanoid), spanning diverse morphologies, mobility configurations, end-effectors, and unimanual or bimanual operation.",
+        "reason": "EgoX实际使用人类第一视角示范进行跨具身策略预训练，并将动作预测与未来视觉／本体状态潜变量预测联合训练，符合WAM类别；文中也明确报告了实体机器人评估。",
+        "robot_learning_quote": "EgoX first pretrains MED on a mixture of human and robot embodiments with action prediction and embodiment dreaming , and then fine-tunes it on demonstrations of the target embodiment."
+      },
+      "attempts": 1,
       "first_seen": "2026-12-08",
       "paper": {
         "abstract": "Generalist manipulation policies can benefit from the complementary experience of humans, real robots, and simulated agents. However, differences in morphology, sensing, and control interfaces make it difficult to learn effectively from their combined demonstrations. We introduce EgoX, an egocentric cross-embodiment learning framework that shares manipulation structure through fine-grained, semantically corresponding observation and action modalities while keeping sensing and control interfaces embodiment-specific. EgoX pretrains a Modular Embodiment Dreamer (MED) on this mixture and fine-tunes it on target-embodiment demonstrations. Within each embodiment, MED assigns a dedicated tokenizer to each observation modality and a dedicated expert to each action modality, with a Transformer trunk shared across embodiments. A training-only embodiment-dreaming objective predicts latent representations of future visual and proprioceptive states, encouraging the shared trunk to model each embodiment's dynamics. Across 13 task-embodiment pairs spanning five tasks and six robot embodiments, including five physical robots and one simulated humanoid, cross-embodiment pretraining raises MED's average normalized task progress from 0.63 to 0.80 over training from scratch. The gains are particularly pronounced under out-of-distribution conditions, where average task progress increases from 0.53 to 0.77. Ablations demonstrate the benefits of broader pretraining mixtures, modular interfaces, and embodiment dreaming, with dreaming producing more similar latent geometry across embodiments. Project page: egox-dream.github.io.",
@@ -6192,10 +6220,18 @@
         "url": "https://arxiv.org/abs/2611.16728",
         "version": 2
       },
-      "status": "pending"
+      "rules": "e66506b30f22bcdecc6908b76c3bcd2fca5464fa5a41550ce260f6cb13e0a0bb",
+      "source_url": "https://arxiv.org/html/2611.16728v2",
+      "status": "accepted",
+      "truncated": true
     },
     "2611.17060": {
-      "attempts": 0,
+      "assessment": {
+        "categories": [],
+        "decision": "exclude",
+        "reason": "已展示人类第一视角录像及其动作到机器人轨迹的重定向，但相关贡献是数据处理、轨迹生成与回放，未建立符合四类标准的机器人学习方法。未见人类视频用于智能体规划、学习式动作动力学、VLA动作策略或任务特定视频条件学习的证据；不能将动作重定向直接归为ICL/VCL。"
+      },
+      "attempts": 1,
       "first_seen": "2026-12-08",
       "paper": {
         "abstract": "Large foundation models such as GPT-6 Astra and Claude Fable 5.1 have recently been shown to control robots directly from visual observations. They nevertheless remain brittle on long-horizon, contact-rich tasks in real-world environments. Further progress depends on two complementary resources: demonstrations of human behavior that supervise how tasks are performed, and interactive environments in which policies can be rolled out, evaluated, and improved in closed loop. Language models have advanced along well-characterized scaling laws; the corresponding question for physical AI is how capability scales with environments and behaviors, which first requires identifying which data to scale and how to produce and reuse such data continuously. To address this question, we introduce Ropedia Xperience 2, comprising 1,589 released metric-scale 3D scans and a collection of 4,230 egocentric recordings of 74 tasks (131 hours). We further show that each capture can be repurposed for robot learning: scenes are converted into physically interactive simulation environments, human motion is retargeted to whole-body robot trajectories, and additional robot behaviors are obtained through virtual teleoperation and automated long-horizon trajectory generation. We propose this joint capture of environments and behaviors as a gold standard for physical AI data collection, laying a data foundation for establishing scaling laws over environments and behaviors.",
@@ -6234,10 +6270,33 @@
         "url": "https://arxiv.org/abs/2611.17060",
         "version": 2
       },
-      "status": "pending"
+      "rules": "e66506b30f22bcdecc6908b76c3bcd2fca5464fa5a41550ce260f6cb13e0a0bb",
+      "source_url": "https://arxiv.org/html/2611.17060v2",
+      "status": "rejected",
+      "truncated": true
     },
     "2611.17110": {
-      "attempts": 0,
+      "assessment": {
+        "categories": [
+          {
+            "confidence": 0.99,
+            "id": "vla",
+            "quote": "Human videos thus train the same VLM and action expert that generate robot actions.",
+            "reason": "人类视频直接训练生成机器人动作的视觉语言模型和动作专家，而非仅用于感知或高层规划，明确符合VLA类别。"
+          }
+        ],
+        "code_quote": "",
+        "code_url": null,
+        "decision": "include",
+        "human_data_quote": "Our goal is to use action-free egocentric human videos, which can be collected at scale, to facilitate the training of robot policies. We connect these videos to robot control through latent actions.",
+        "project_quote": "\\metadata [Project Website] https://sala-vla.github.io/",
+        "project_url": "https://sala-vla.github.io/",
+        "public_code": false,
+        "real_robot_quote": "All real-world experiments are conducted on a Sharpa North wheeled humanoid equipped with two 22-DoF Sharpa Wave dexterous hands, whose 63-dimensional joint-space action covers the arms, hands, torso, and neck; section 11 details the platform.",
+        "reason": "论文实际使用人类第一视角视频，通过语义对齐的潜在动作监督生成机器人动作的VLA策略，并开展实体机器人实验，符合收录范围。任务专属视频用于后训练，但未明确证明严格ICL、推理时视频条件化或快速测试时适应，因此不额外归入icl_vcl。",
+        "robot_learning_quote": "Human videos thus train the same VLM and action expert that generate robot actions."
+      },
+      "attempts": 1,
       "first_seen": "2026-12-08",
       "paper": {
         "abstract": "Embodied foundation models hinge on diverse robot interaction data, which are costly to collect. Egocentric human videos offer a complementary source of experience, and latent action models (LAMs) provide a popular means of leveraging these videos for policy supervision. Compared with world-action models (WAMs), LAMs can offer greater training efficiency and potentially lower inference costs by avoiding explicit pixel prediction during policy learning and execution. However, most existing LAMs learn latent actions solely through video reconstruction, which can cause their representations to cluster by visual appearance rather than by the underlying actions. As a result, they struggle to align human actions with their robot counterparts. To bridge the gap, we introduce SALA, which emphasizes establishing the semantic correspondence for latent actions. Without requiring paired data, we use the language descriptions of unpaired human and robot clips to estimate semantic similarities and supervise cross-embodiment correspondence. Specifically, we translate these similarities into soft neighborhood structures that guide human latent actions toward semantically related robot latents, while robot action reconstruction grounds the latent space in control. The resulting shared latent action space provides a unified supervision signal for training an embodied foundation model on both human and robot videos. Notably, latent action supervision enables scaling along two axes: (1) pre-training on increasing amounts of general human video consistently reduces robot action prediction error on downstream tasks, and (2) post-training on increasing amounts of task-specific human video substantially improves real-world robot task success rates.",
@@ -6258,10 +6317,33 @@
         "url": "https://arxiv.org/abs/2611.17110",
         "version": 2
       },
-      "status": "pending"
+      "rules": "e66506b30f22bcdecc6908b76c3bcd2fca5464fa5a41550ce260f6cb13e0a0bb",
+      "source_url": "https://arxiv.org/html/2611.17110v2",
+      "status": "accepted",
+      "truncated": true
     },
     "2611.17238": {
-      "attempts": 0,
+      "assessment": {
+        "categories": [
+          {
+            "confidence": 0.96,
+            "id": "agent",
+            "quote": "given a spoken request, temporally ordered human-egocentric frames with measured gaze, corresponding robot observations from X k R X_{k}^{R} , and the intent predictions from preceding episodes in the same session, the task is to infer the user’s structured intent before execution. The output includes a grounded task description, manipulated objects, goal entities, and a nominal navigation–manipulation plan. The predicted intent is then used as task context for downstream online planning.",
+            "reason": "意图推理模块明确以人类第一视角视频帧为输入，输出任务描述和导航—操作计划，并将预测意图用于下游在线规划；属于利用人类视觉数据进行机器人任务推理和规划的系统。"
+          }
+        ],
+        "code_quote": "",
+        "code_url": null,
+        "decision": "include",
+        "human_data_quote": "Adding the robot view significantly improves performance, and further adding the human egocentric view brings additional gains. And overlaying gaze on the egocentric frames provides further gains, particularly compared with using a center prior as a proxy for attention.",
+        "project_quote": "\\meowinstitutionmark HEIR \\meowdate \\meowlinks \\meowlink Project Pagehttps://heir-project.github.io/",
+        "project_url": "https://heir-project.github.io/",
+        "public_code": false,
+        "real_robot_quote": "5.5 Real-Robot Experiments We deploy the selected models from the four preceding tasks in a closed-loop system and evaluate their end-to-end performance on HEIR. We adopt Lingbot-VLA2 for manipulation based on the real-robot comparison above and its native torso control (Appendix C.4 ). For navigation, InternVLA-N1 achieves a subtask-level success rate of 81.25 % across 32 evaluated navigation subtasks.",
+        "reason": "纳入：方法实际使用人类第一视角视频帧及凝视线索推断任务意图和名义计划，再连接闭环规划与机器人执行，符合 agent 类，而非仅提供遥操作机器人数据。现有证据不足以将其进一步归为人类视频训练的 VLA 或 WAM。",
+        "robot_learning_quote": "Specifically, the intent reasoner first integrates human-centric context, robot observations, and interaction history to infer the grounded task and nominal plan. A closed-loop planner then updates execution from the current robot state, deciding whether to Continue , Switch subtasks, or Done . Navigation and manipulation subgoals are subsequently dispatched to the VLN and VLA/WAM backends, respectively."
+      },
+      "attempts": 1,
       "first_seen": "2026-12-08",
       "paper": {
         "abstract": "For robots to assist, serve, and collaborate with humans, they must not only interpret human requests conveyed through language and multimodal intentional cues, but also execute long-horizon tasks that interleave navigation and manipulation. In this paper, we introduce HEIR, a resource for studying how to Harness Egocentric Intent for Human-Robot Interaction. HEIR pairs human speech, measured gaze, and egocentric video with robot observations and teleoperated navigation-manipulation trajectories, while each session preserves successive episodes, with each request fulfilled through multiple execution subtasks. The captured data, together with human-authored annotations, support the study of intent grounding, execution planning, and task completion within a unified interaction setting. To demonstrate the value of HEIR, we conduct extensive offline experiments to evaluate how models benefit from additional human-centric context across these tasks, together with real-robot experiments that assess execution task completion. HEIR thus provides a valuable resource for studying user-centric robot interaction in naturalistic household environments. Our demo and dataset are available online.",
@@ -6292,10 +6374,18 @@
         "url": "https://arxiv.org/abs/2611.17238",
         "version": 2
       },
-      "status": "pending"
+      "rules": "e66506b30f22bcdecc6908b76c3bcd2fca5464fa5a41550ce260f6cb13e0a0bb",
+      "source_url": "https://arxiv.org/html/2611.17238v2",
+      "status": "accepted",
+      "truncated": true
     },
     "2611.17619": {
-      "attempts": 0,
+      "assessment": {
+        "categories": [],
+        "decision": "review",
+        "reason": "确有使用人类视觉与触觉记录重建交互并训练仿真手策略，但尚不足以确认该策略输出机器人动作及符合指定类别。文中明确说明向机器人手迁移仍待完成。编码代理用于构建物体资产，不足以归为机器人任务规划 agent；物理重放与视频生成也不能直接认定为 WAM 或视频条件机器人策略。虽提及 N 0 -VTLA，本文未充分说明其视觉语言动作接口及机器人控制用途，需进一步核查。"
+      },
+      "attempts": 1,
       "first_seen": "2026-12-08",
       "paper": {
         "abstract": "Human demonstrations are becoming the main source of data for dexterous manipulation, and real-to-sim-to-real pipelines multiply each demonstration in simulation. These pipelines rebuild the interaction from vision, which recovers how the hand moves. Which fingers touch, when, and how hard remain unobserved, because a hand pose shows where each finger stops on the surface rather than how far it is driven to close. This gap is a force gap: on held-out recordings, a hand policy that imitates the observed pose grips with 0.31x the recorded force, and a policy trained on physics replays of vision-tracked poses grips with 1.55x. TouchTwin closes the gap with measured human touch. Each selected TouchScale recording, captured with head and wrist RGB-D cameras and an 880-taxel glove, is rebuilt in MuJoCo. Coding agents write the objects as physics-tested programs, and a per-subject tactile hand replays the interaction with the recorded touch setting the contact and the closing force of each finger. In simulation, a policy trained on touch-grounded replays grips at 0.99x the recorded force and succeeds in 20/20 trials on held-out recordings and 35/36 unseen perturbations; a contact predictor trained on them misses 13% of real contact frames, against 32% for vision-based replays. Each replay also seeds perturbed demonstrations with simulated contact and force labels, rendered as realistic video in new views and scenes.",
@@ -6321,10 +6411,18 @@
         "url": "https://arxiv.org/abs/2611.17619",
         "version": 1
       },
-      "status": "pending"
+      "rules": "e66506b30f22bcdecc6908b76c3bcd2fca5464fa5a41550ce260f6cb13e0a0bb",
+      "source_url": "https://arxiv.org/html/2611.17619v1",
+      "status": "review",
+      "truncated": false
     },
     "2611.18372": {
-      "attempts": 0,
+      "assessment": {
+        "categories": [],
+        "decision": "exclude",
+        "reason": "本文是综述，属于明确排除的类型。原文明确说明：“It reviews 89 works from December 2022 to October 2026, mainly on manipulation and navigation, plus humanoid control, world-action models and evaluation.” 文中人类视频与机器人学习方法的描述是在总结被综述工作，不能作为本文实际使用人类视觉示范开展机器人学习的贡献证据。"
+      },
+      "attempts": 1,
       "first_seen": "2026-12-08",
       "paper": {
         "abstract": "Vision-language-action (VLA) models adapt web-pretrained vision-language models to output robot actions, so that web knowledge carries over to physical control. In under four years the field has grown from RT-2, the first VLA, to open models that fine-tune on a single consumer GPU and proprietary generalists that clean unseen homes. VLA research joins robotics, computer vision and language modelling, so this survey is written for researchers and practitioners from each of these fields. It reviews 89 works from December 2022 to October 2026, mainly on manipulation and navigation, plus humanoid control, world-action models and evaluation. Seven design axes follow a VLA's life cycle: model design (inputs and memory, architecture, action output, intermediate predictions), training (pretraining data, post-training) and deployment (real-time execution). We compare 22 models on these axes, with their training data, model size, inference speed and hardware. Three trends emerge. (i) Training data has broadened beyond teleoperated robot data (about 10,000 hours for $π_0$) to community-collected episodes and egocentric human video (20,000 hours for GR00T N1.7). (ii) Model sizes have split into two groups: most recent models have 3-7 billion parameters; a new group under one billion runs on consumer GPUs. (iii) Generalist VLAs handling both manipulation and navigation are emerging, such as UniVLA and Qwen-VLA. We also compare VLAs with world-action models, which predict future observations as well as actions, and review evidence that some VLAs with near-perfect benchmark scores fail after small scene changes. A practitioner's guide gives a default for each design decision, and a glossary supports readers new to the field.",
@@ -6343,10 +6441,18 @@
         "url": "https://arxiv.org/abs/2611.18372",
         "version": 2
       },
-      "status": "pending"
+      "rules": "e66506b30f22bcdecc6908b76c3bcd2fca5464fa5a41550ce260f6cb13e0a0bb",
+      "source_url": "https://arxiv.org/html/2611.18372v2",
+      "status": "rejected",
+      "truncated": true
     },
     "2611.18491": {
-      "attempts": 0,
+      "assessment": {
+        "categories": [],
+        "decision": "exclude",
+        "reason": "不使用人类视频或视觉示范，不符合收录范围。原文明示“Neither actor consumes an image.”，且“The study is conducted in simulation, with a simulated partner hand and structured state instead of images, and with two training seeds.”，因此不能将仿真人形伙伴或结构化状态视为人类视觉数据，也无实体机器人实验依据。"
+      },
+      "attempts": 1,
       "first_seen": "2026-12-08",
       "paper": {
         "abstract": "Cooperative self-play can teach a humanoid to receive an object without any human data, but the partner it meets after training is never the one it trained with; we show that a fluent self-play handover policy breaks with unfamiliar partners, identify the main cause, and repair it. In a physics-based parcel handover between a Unitree G1 and a learned giver, both trained by alternating PPO self-play, the receiver completes 95% and 90% of handovers with its own partner (two training seeds) but only 31% with scripted partners it has never met. Paired interventions isolate the cause: under a shared reward the learned giver always starts its offer at once, so the receiver learns a single rendezvous, and delaying its own partner by one second cuts success from 95% to 6% (87% to 34% in the second seed). We introduce hidden start-delay randomisation (HSD), a one-line rule on the learned partner that the receiver never observes. After 300 further updates, success with unseen scripted partners rises from 31% to 80% in both seeds, against 35--41% for a budget-matched control. The gain holds on a fresh scenario seed, on eleven held-out partner conditions and on partners that start later than any training delay; it cuts high-force contact three- to five-fold and needs no retraining of the partner.",
@@ -6368,7 +6474,10 @@
         "url": "https://arxiv.org/abs/2611.18491",
         "version": 1
       },
-      "status": "pending"
+      "rules": "e66506b30f22bcdecc6908b76c3bcd2fca5464fa5a41550ce260f6cb13e0a0bb",
+      "source_url": "https://arxiv.org/html/2611.18491v1",
+      "status": "rejected",
+      "truncated": false
     },
     "2611.18734": {
       "assessment": {
@@ -6402,7 +6511,12 @@
       "truncated": true
     },
     "2611.18919": {
-      "attempts": 0,
+      "assessment": {
+        "categories": [],
+        "decision": "exclude",
+        "reason": "方法仅将VR中人类示范的两个指尖接触点用于抓取策略再训练，未使用人类视频或视觉示范作为学习输入；记录的手部轨迹也未使用。因此不满足人类视觉数据要求，且没有符合四类范围的贡献证据。"
+      },
+      "attempts": 1,
       "first_seen": "2026-12-08",
       "paper": {
         "abstract": "Robots in homes, warehouses and farms must pick up objects they have never seen, usually without a 3D model or a category label. A grasping policy that works directly on the point cloud from a depth sensor needs only the geometry the robot observes, so it applies to any new object. Offline grasp generators such as Contact-GraspNet work this way, but they rank grasps by learned plausibility rather than by whether the grasp actually lifts the object. Reinforcement learning (RL) can optimize for that directly and make a point-cloud grasping policy much better on average, yet it leaves specific grasps persistently unsolved. We present a human-in-the-loop failure loop that targets those grasps: situations an RL policy keeps failing are mined automatically, sent to a virtual-reality application where a person picks the object up with their own hands, and returned to training as two grasp points. The person contributes only where to grasp; the robot chooses its own approach. In simulation, RL raises success on unseen objects from 55% with Contact-GraspNet to 83%. Adding 58 human demonstrations nearly doubles success on the hard cases RL kept failing, from 24% to 45%, and recovers performance that RL alone loses on similar cases that were never demonstrated, without reducing success on unseen objects.",
@@ -6423,10 +6537,18 @@
         "url": "https://arxiv.org/abs/2611.18919",
         "version": 1
       },
-      "status": "pending"
+      "rules": "e66506b30f22bcdecc6908b76c3bcd2fca5464fa5a41550ce260f6cb13e0a0bb",
+      "source_url": "https://arxiv.org/html/2611.18919v1",
+      "status": "rejected",
+      "truncated": false
     },
     "2611.19196": {
-      "attempts": 0,
+      "assessment": {
+        "categories": [],
+        "decision": "review",
+        "reason": "Unverified category or insufficient confidence"
+      },
+      "attempts": 1,
       "first_seen": "2026-12-08",
       "paper": {
         "abstract": "Imitation learning for visuomotor policies typically relies on teleoperated robot demonstrations, which are costly because every episode requires a trained operator controlling a physical robot in real time through teleoperation interfaces and wearable body-tracking hardware. Egocentric glasses capture human demonstrations without a robot or handheld grippers, yet they track only the head and in-view human hands, and directly copying human motion to a robot with different stature, arm reach and hand morphology fails to produce feasible contacts. \\method{} converts egocentric glasses recordings into physically verified robot training trajectories. An agentic real-to-sim stage reconstructs collision and textured visual assets from the recorded RGB-D and head streams, completes unseen surfaces when needed, and predicts target contact bands on the manipulated objects. During motion adaptation, a grasp planner turns each contact band into a feasible robot wrist pose and finger closure, bilevel stance optimization plans collision-free standing postures that keep hand targets reachable, and a whole-body motion generator synthesizes lower-body locomotion and out-of-view arm motion. Two-stage motion correction then blends visibility transitions kinematically and trains a reinforcement-learning tracking policy in physics simulation under agent-designed semantic rewards, completing manipulation phases even when the object leaves the camera view. Rendering the reconstructed scene through the robot's onboard camera along the optimized rollout yields synchronized robot-view images, proprioception and verified action labels. Fine-tuned exclusively on this converted dataset, without real-robot demonstrations, GR00T N1.7 performed loco-manipulation tasks autonomously on a Unitree G1. Project page: https://robonana.github.io/ego2sim2humanoid/",
@@ -6445,10 +6567,33 @@
         "url": "https://arxiv.org/abs/2611.19196",
         "version": 1
       },
-      "status": "pending"
+      "rules": "e66506b30f22bcdecc6908b76c3bcd2fca5464fa5a41550ce260f6cb13e0a0bb",
+      "source_url": "https://arxiv.org/html/2611.19196v1",
+      "status": "review",
+      "truncated": true
     },
     "2611.20100": {
-      "attempts": 0,
+      "assessment": {
+        "categories": [
+          {
+            "confidence": 0.99,
+            "id": "vla",
+            "quote": "The Neighbor Token, local vision-language features, Coordination Token, proprioceptive state, and embodiment description are jointly combined to form the Action Context. Flow-Based Action Generation: The Action Context is mapped through a conditioning adapter to the Flow-Action Expert, which generates an action chunk over the future prediction horizon. The model is initialized from pretrained weights [ 2 ] . We jointly fine-tune the vision-language backbone, action head, and interaction modules, while training the action expert with a flow matching objective [ 30 ] . Figure 4: Composition of the SwarmVLA training data. The dataset consists of three complementary sources for decentralized multi-robot learning: human swarm data for cross-agent interaction experience, robot adaptation data for embodiment alignment, and joint robot teleoperation data for task-specific collaborative action supervision.",
+            "reason": "人类视觉协作数据参与 SwarmVLA 训练；模型联合微调视觉语言骨干和动作模块，并直接生成未来机器人动作块，满足 VLA 动作策略标准。"
+          }
+        ],
+        "code_quote": "",
+        "code_url": null,
+        "decision": "include",
+        "human_data_quote": "EgoSwarm Capture is a robot-free multi-person egocentric data collection system that enables participants to directly manipulate real objects and collaborate naturally without deploying or teleoperating robots. As shown in Fig. 2 , each participant wears a SwarmEgo sensing head and performs tasks within the coverage area of the Swarm UWB base stations. Each sensing head integrates six cameras, an inertial measurement unit (IMU), and an ultra-wideband (UWB) tag. Two infrared cameras operate together with distributed infrared markers to provide short-range relative observations between participants. The remaining four cameras synchronously record hands, partners, and shared objects while supporting visual-inertial motion estimation.",
+        "project_quote": "Project page:https://xitong-c.github.io/EgoSwarm_Page/.",
+        "project_url": "https://xitong-c.github.io/EgoSwarm_Page/",
+        "public_code": false,
+        "real_robot_quote": "We evaluate EgoSwarm through real-world multi-robot experiments, focusing on four questions:",
+        "reason": "纳入：方法实际采集人类多人第一视角视觉示范，并将其用于训练和蒸馏输出机器人动作的 SwarmVLA 去中心化协作策略，符合 VLA 类别；不是仅使用机器人遥操作数据。",
+        "robot_learning_quote": "SwarmVLA distills offline-reconstructed swarm information into decentralized policies using only local information. Training combines human swarm recordings for collaborative behaviors, robot adaptation data for perception-action alignment, and task-specific joint teleoperation for additional action supervision. Dataset details are provided in the experimental setup. Training follows three stages. Stage I adapts the model to individual manipulation using robot adaptation data and Human Individual Operation. Stage II trains a swarm teacher on human swarm interactions and robot demonstrations. Stage III freezes the teacher and distills its coordination representations and action flow fields into a shared student policy."
+      },
+      "attempts": 1,
       "first_seen": "2026-12-08",
       "paper": {
         "abstract": "Advancing from individual embodied intelligence to swarm embodied intelligence is a key step toward scalable, general-purpose embodied intelligence. Complex tasks often require multiple agents to divide responsibilities, coordinate handovers, and manipulate shared objects collaboratively. However, existing robot learning methods rely primarily on individual demonstrations, which provide limited supervision for modeling dependencies among agent actions, while collecting multi-robot demonstrations at scale remains difficult. Human egocentric demonstrations offer a scalable alternative, yet distributed observations from multiple participants cannot directly supervise decentralized policies. We introduce EgoSwarm, the first robot learning framework for learning decentralized multi-robot collaboration from human swarm demonstrations. EgoSwarm collects more than 50 hours of collaborative experience using a robot-free multi-person egocentric system. We introduce the Swarm Interaction Packet (SIP) and Swarm Interaction Token (SIT) to recover cross-agent interaction relations from distributed observations and transform this experience into local supervision consistent with deployment-time information constraints. We further propose SwarmVLA, which transfers knowledge of swarm behavior to decentralized policies conditioned on local observations, local history, and limited neighbor messages. SwarmVLA achieves a mean success rate of 72.2% across three categories of multi-robot collaborative tasks. Project page:https://xitong-c.github.io/EgoSwarm_Page/.",
@@ -6470,10 +6615,18 @@
         "url": "https://arxiv.org/abs/2611.20100",
         "version": 1
       },
-      "status": "pending"
+      "rules": "e66506b30f22bcdecc6908b76c3bcd2fca5464fa5a41550ce260f6cb13e0a0bb",
+      "source_url": "https://arxiv.org/html/2611.20100v1",
+      "status": "accepted",
+      "truncated": true
     },
     "2611.20196": {
-      "attempts": 0,
+      "assessment": {
+        "categories": [],
+        "decision": "review",
+        "reason": "已提供内容中的实际贡献是融合第一视角图像与肌电信号估计人手关节角度，尚无将人类视觉示范实际用于机器人技能学习或控制的证据，也无法确认符合任何指定类别。机器人学习仅被描述为潜在应用；全文已截断，需复核剩余内容。"
+      },
+      "attempts": 1,
       "first_seen": "2026-12-08",
       "paper": {
         "abstract": "Continuous and accurate estimation of human hand kinematics is important not only for intuitive human-machine interaction, but also for capturing fine-grained human manipulation demonstrations that can provide action supervision for embodied-intelligence datasets and dexterous robot learning. However, individual sensing modalities may be insufficient for reliable estimation under varying operating conditions. We present a finger-unencumbered multimodal framework for continuous regression of 20 hand joint angles from egocentric RGB images and 128-channel forearm high-density surface electromyography (HD-sEMG). The framework combines a Vision Transformer-based visual encoder, a Transformer-based EMG encoder, and a degree of freedom (DoF) query Transformer fusion decoder. To account for the varying informativeness of visual and EMG cues across joint DoFs and input conditions, the decoder assigns a separate learnable query to each DoF, enabling DoF-specific and context-adaptive fusion of the two modalities. The framework was evaluated on synchronized multimodal data from 10 participants. Averaged across participants, the proposed fusion model achieved a mean coefficient of determination ($R^2$) of $0.88$ and a mean absolute error (MAE) of $2.80^\\circ$, compared with $0.82$ and $3.21^\\circ$ for the vision-only model and $0.68$ and $5.13^\\circ$ for the EMG-only model. It also outperformed the evaluated representative unimodal baselines and alternative fusion designs. DoF-wise analyses showed larger fusion gains for visually ambiguous joints and viewing conditions, while synthetic visual occlusion demonstrated greater robustness than vision-only estimation. These results highlight the complementary value of egocentric vision and forearm HD-sEMG for capturing fine-grained human hand kinematics, with potential applications in human demonstration acquisition and dexterous robot learning.",
@@ -6497,7 +6650,10 @@
         "url": "https://arxiv.org/abs/2611.20196",
         "version": 1
       },
-      "status": "pending"
+      "rules": "e66506b30f22bcdecc6908b76c3bcd2fca5464fa5a41550ce260f6cb13e0a0bb",
+      "source_url": "https://arxiv.org/pdf/2611.20196v1",
+      "status": "review",
+      "truncated": true
     },
     "2611.20481": {
       "attempts": 0,
@@ -11547,9 +11703,9 @@
           "arxiv_search"
         ],
         "title": "WholeDex: Hand Pose as an Interface for Whole-Body Dexterous Interaction Generation from Human Videos",
-        "updated": "2026-12-08T15:24:06Z",
+        "updated": "2026-12-11T10:27:03Z",
         "url": "https://arxiv.org/abs/2612.13359",
-        "version": 1
+        "version": 2
       },
       "status": "pending"
     },
@@ -12022,6 +12178,213 @@
         "title": "MiDiVLA: Pretraining Vision-Language-Action Models with Multi-Scale Decoupled Latent Actions from Internet Videos",
         "updated": "2026-12-10T15:22:19Z",
         "url": "https://arxiv.org/abs/2612.16918",
+        "version": 1
+      },
+      "status": "pending"
+    },
+    "2612.17667": {
+      "attempts": 0,
+      "first_seen": "2026-12-14",
+      "paper": {
+        "abstract": "Capturing diverse human manipulation skills in real-world environments is essential for advancing visual understanding and robot learning, yet obtaining accurate 3D motion annotations at scale remains challenging. We introduce EgoREACH, a large-scale egocentric dataset capturing workers performing their everyday jobs, combining diverse real-world manipulation activities with spatially consistent camera trajectories, 3D hand poses, and time-aligned atomic-action descriptions. To generate these annotations at scale, we develop StereoREACH, an automatic pipeline that integrates stereo geometry, camera tracking, and inertial measurements to reconstruct camera and hand motion in a shared, gravity-aligned metric coordinate frame. We validate annotation accuracy against an independent multi-camera reference and demonstrate the use of EgoREACH for downstream learning. Downstream experiments show that EgoREACH improves egocentric hand pose estimation and makes pretrained robot policies more robust to unseen distractors in simulation. EgoREACH contains 433 hours of calibrated stereo video spanning 49,967 episodes, 37 workplace types, and 8 domains. To support research on human activity understanding, robot learning, and world modeling, we release EgoREACH and StereoREACH at https://irvlutd.github.io/EgoREACH/.",
+        "authors": [
+          "Jikai Wang",
+          "Tianrui Wang",
+          "Justin Yue",
+          "Bowen Wen",
+          "Ziqian Wang",
+          "Kuan Fang",
+          "Hang Qiu",
+          "Xiaochen Liu",
+          "Yu Xiang"
+        ],
+        "comments": "Project page: https://irvlutd.github.io/EgoREACH/",
+        "id": "2612.17667",
+        "published": "2026-12-10",
+        "sources": [
+          "arxiv_search"
+        ],
+        "title": "EgoREACH: A Real-World Egocentric Dataset of Actions, Camera Trajectories, and 3D Hand Poses at Work",
+        "updated": "2026-12-10T21:05:02Z",
+        "url": "https://arxiv.org/abs/2612.17667",
+        "version": 1
+      },
+      "status": "pending"
+    },
+    "2612.17691": {
+      "attempts": 0,
+      "first_seen": "2026-12-14",
+      "paper": {
+        "abstract": "Forecasting 5 s of bimanual MANO motion from one egocentric frame and a caption supports mixed-reality assistance and robot learning. However, VLM-based forecasters condition motion on VLM features or plan tokens, leaving the target location and scene geometry implicit. Most also train end-to-end, allowing motion gradients to disturb the pretrained VLM. We address these limitations with HArMo, which steers each hand toward image-grounded goal keyposes. Step Tuning first trains a VLM Step Writer to generate hand steps. Goal-Motion Training then freezes the writer and trains two modules on its Full-Token Memory, which retains all final-layer tokens. Using this memory, the Keypose Head grounds goal keyposes in image patches, lifts them to 3D and predicts interaction states. A flow-matching Motion Decoder then moves both hands toward these goals. We further curate 417,288 bimanual manipulation windows (580 h) from EgoDex, each labeled with a hand-specific caption, hand steps, goal keyposes and interaction states. HArMo leads on all four in-domain metrics, achieving a best-of-8 MPJPE of 62.56 mm, 23% below the 15.4B-parameter Being-H0 and 28% below EMPIRE. It also generalizes zero-shot to HOT3D and HoloAssist, with 34% and 31% lower error than EMPIRE, respectively. Ablations further show that freezing the Step Writer matters most and that the Keypose Head's gain increases with how far the hands move.",
+        "authors": [
+          "Ahmad Yehia",
+          "Kun Qian",
+          "Abduallah Mohamed",
+          "Christian Claudel"
+        ],
+        "comments": "24 pages, including supplementary material",
+        "id": "2612.17691",
+        "published": "2026-12-10",
+        "sources": [
+          "arxiv_search"
+        ],
+        "title": "HArMo: Keypose-Guided Hand Articulated Motion Forecasting in Egocentric Views",
+        "updated": "2026-12-10T21:25:11Z",
+        "url": "https://arxiv.org/abs/2612.17691",
+        "version": 1
+      },
+      "status": "pending"
+    },
+    "2612.17745": {
+      "attempts": 0,
+      "first_seen": "2026-12-14",
+      "paper": {
+        "abstract": "Training one robot policy on data from robots with different action spaces and human videos without actions at all is difficult. Prior work keeps a separate action head for each robot, or learns latent actions from video that still need a decoder trained for each robot. We instead learn a cross-embodiment latent action space for all of them by training a latent action encoder and adapting a world action model (WAM) as its decoder. The encoder compresses video frames of any embodiment into latents, and the WAM decodes the latents into videos and embodiment-specific actions. The learned latents represent actions better than those of previous latent action models, and they transfer across camera viewpoints and embodiments, from one robot to another and even from hand videos we recorded at home to robots. A latent policy that only predicts these latents outperforms the open-source state of the art on RoboLab-120. We also demonstrate that one shared latent head scales up to multi-embodiment pretraining and performs better than per-embodiment action heads. Together, these results point to a simple recipe for robot learning: learn the latent action space first, train latent policies in it on data from any robot or human, and let the general decoder turn latents into any robot's actions.",
+        "authors": [
+          "Xinxuan Lu",
+          "Zhe Wang",
+          "Shanlin Sun",
+          "Yuanhao Zhai",
+          "Wenyi Wu",
+          "Mengmeng Xu",
+          "Wei Liu",
+          "Charless Fowlkes"
+        ],
+        "comments": "25 pages",
+        "id": "2612.17745",
+        "published": "2026-12-10",
+        "sources": [
+          "arxiv_search"
+        ],
+        "title": "LAXE: Learning a Unified Latent Action Space across Embodiments",
+        "updated": "2026-12-10T22:40:04Z",
+        "url": "https://arxiv.org/abs/2612.17745",
+        "version": 1
+      },
+      "status": "pending"
+    },
+    "2612.17761": {
+      "attempts": 0,
+      "first_seen": "2026-12-14",
+      "paper": {
+        "abstract": "Deploying heterogeneous multi-agent systems in dynamic, unknown environments poses significant coordination challenges, particularly when global state information is unavailable and communication is intermittent. Traditional map-based and synchronous coordination methods are inherently fragile in these settings, often failing when moving obstacles corrupt occupancy grids or variable task execution times disrupt step-by-step planning. To bridge this gap, we introduce the Memory-augmented Asynchronous Class-based Multi-Agent Transformer (MACMAT) framework, a decentralized architecture for mapless, target-driven navigation of heterogeneous robotic teams via multi-agent reinforcement learning (MARL). To balance sample efficiency with specialized behavior, MACMAT uses a hybrid parameter-sharing paradigm, pairing a shared neural network backbone for state estimation with class-specific action heads for heterogeneous decision-making. Agents achieve asynchronous coordination by learning to select high-level, temporally extended macro-actions (egocentric navigational waypoints) that advance the team objective. Within this framework, we investigate two primary MARL strategies: decentralized training, where agents act as independent learners optimizing local policies, and centralized training, which uses a transformer-based graph attention network to integrate peer state estimates. We also evaluate different memory architectures--Continuous-Time, Discrete-Time, and Mixed-Memory Recurrent Neural Networks (RNNs)--for handling the variable temporal gaps inherent in asynchronous execution. Evaluated in simulated search and rescue missions with severe communication loss, localization failures, and dynamic obstacles, our framework demonstrates high task reliability, temporal efficiency, and zero-shot adaptability to novel environment scales and team compositions.",
+        "authors": [
+          "Milad Farjadnasab",
+          "Shahin Sirouspour"
+        ],
+        "comments": "13 pages, 9 figures, 5 tables. Code available at [https://github.com/mylad13/MACMAT](https://github.com/mylad13/MACMAT)",
+        "id": "2612.17761",
+        "published": "2026-12-10",
+        "sources": [
+          "arxiv_search"
+        ],
+        "title": "Mapless Asynchronous Coordination of Heterogeneous Robot Teams via Multi-Agent Reinforcement Learning",
+        "updated": "2026-12-10T23:05:36Z",
+        "url": "https://arxiv.org/abs/2612.17761",
+        "version": 1
+      },
+      "status": "pending"
+    },
+    "2612.18062": {
+      "attempts": 0,
+      "first_seen": "2026-12-14",
+      "paper": {
+        "abstract": "Dynamic multi-fingered grasping is limited by scarce sequence data and costly planning in high-DoF hand-arm spaces. Synthesizing such data via forward-chaining reinforcement learning often exploits simulation loopholes, yielding unnatural and physically unexecutable hand configurations. To circumvent these limitations, we introduce the Reverse Trajectory Strategy (RTS), an efficient data synthesis framework that generates physically feasible sequences by planning backward from verified, high-quality static grasps. Utilizing RTS, we develop DexGS, a large-scale synthetic dataset of 5 million dynamic multi-fingered grasp-approaching trajectories. To bridge the sim-to-real gap, we propose a pre-training scheme utilizing DexGS. Experimental results demonstrate that pre-training on our synthesized dynamic priors reduces reliance on real-world data -- fine-tuning with 25% of human demonstrations outperforms baselines trained entirely from scratch on full real-world datasets. Furthermore, we develop a goal-free adaptation of MotionNet and deploy it on physical hardware after fine-tuning on the full RealDex set for both tabletop grasping and human-to-robot handover without an explicit target grasp. Code and data are available at https://github.com/wmtlab/DexGS .",
+        "authors": [
+          "Fuqiang Zhao",
+          "Wenjun Zhu",
+          "Qian Liu"
+        ],
+        "comments": "Accepted by IEEE Robotics and Automation Letters (RA-L), 2026",
+        "id": "2612.18062",
+        "published": "2026-12-11",
+        "sources": [
+          "arxiv_search"
+        ],
+        "title": "DexGS: Learning Dynamic Dexterous Grasping via Large-Scale Reverse Trajectory Pre-Training",
+        "updated": "2026-12-11T07:03:12Z",
+        "url": "https://arxiv.org/abs/2612.18062",
+        "version": 1
+      },
+      "status": "pending"
+    },
+    "2612.18396": {
+      "attempts": 0,
+      "first_seen": "2026-12-14",
+      "paper": {
+        "abstract": "Humanoid demonstrations now come from diverse sources, including teleoperation through different whole-body controllers, wearable human motion capture, and public online datasets. However, existing interfaces tie each demonstration to how it was collected: hardware-matched geometric interfaces such as UMI transfer across robots only when the capture gripper and wrist camera are replicated on the robot, while controller-native interfaces such as SONIC's motion tokens are tied to their source robot-controller configuration and require frequent re-adaptation as that configuration changes. This limits direct pooling of demonstrations across systems. To address this limitation, we present $Σ$-0, which learns from achieved geometry: head, root, and wrist poses and ten fingertip positions, computed from measured states by forward kinematics or from human motion tracking. Each source provides these labels without matching hardware or converting data into a controller's action space. To make such lossy labels sufficient, $Σ$-0 supervises fingertips where they act in the scene and executes predicted chunks continuously under inference and tracking delays, using one whole-body controller fixed across all tasks and sources. On three local G1 tasks, adding human demonstrations and a second teleoperation source raises mean success from 53.3% to 83.3% in distribution and from 8.3% to 61.7% on objects unseen in the initial teleoperation pool. Policies trained entirely on public demonstrations achieve 65-100% success across five evaluated tasks, including the first stage of a longer sorting sequence. These results show that dexterous whole-body demonstrations can be reused across collection systems without matching hardware or controllers.",
+        "authors": [
+          "Sheng Yin",
+          "Rui Li",
+          "Jiabao Tang",
+          "Yingzhu Wang",
+          "Hanfang Liang",
+          "Qingyao Xu",
+          "Zibo Zhou",
+          "Jiayue Du",
+          "Weixin Li",
+          "Yue Hu",
+          "Yunhong Wang",
+          "Siheng Chen"
+        ],
+        "comments": "13 pages, 4 figures, 3 tables. Project page: https://shengyin1224.github.io/sigma0-humanoid/",
+        "id": "2612.18396",
+        "published": "2026-12-11",
+        "sources": [
+          "arxiv_search"
+        ],
+        "title": "$Σ$-0: Learning Humanoid Dexterous Whole-Body Manipulation from Any Demonstration",
+        "updated": "2026-12-11T12:01:04Z",
+        "url": "https://arxiv.org/abs/2612.18396",
+        "version": 1
+      },
+      "status": "pending"
+    },
+    "2612.18632": {
+      "attempts": 0,
+      "first_seen": "2026-12-14",
+      "paper": {
+        "abstract": "Trajectory optimization is a powerful tool for bimanual manipulation, yet its effectiveness depends critically on the cost function. Existing imitation- and reinforcement-learning approaches remain restrictive: tuning weights over predefined terms barely reduces manual feature engineering, whereas black-box neural costs sacrifice interpretability and training stability. We instead leverage the mathematical reasoning and coding capabilities of frontier large language models (LLMs) in an iterative, closed-loop framework where GPT-Astra synthesizes executable symbolic cost functions for a sampling-based planner, evaluates closed-loop rollouts, and refines the objectives accordingly. This automates cost learning end-to-end---removing manual design effort while retaining physically grounded interpretability. Through controlled ablations, we also study how a prior cost, video demonstrations, and execution videos shape iterative cost learning. Across cooperative box lifting, box pushing, and object handover, learned symbolic costs outperform handcrafted baselines even when synthesized from scratch, achieving held-out gains of 72, 42, and 26 percentage points over those baselines at the 500-trajectory design budget that persist across planning budgets.",
+        "authors": [
+          "Alinjar Dan",
+          "Iryna Hurova",
+          "Arun Kumar Singh",
+          "Karl Kruusamäe"
+        ],
+        "comments": "6 pages, 5 figures, 4 tables",
+        "id": "2612.18632",
+        "published": "2026-12-11",
+        "sources": [
+          "arxiv_search"
+        ],
+        "title": "Closed-Loop Symbolic Cost Learning for Bimanual Trajectory Optimization",
+        "updated": "2026-12-11T15:00:03Z",
+        "url": "https://arxiv.org/abs/2612.18632",
+        "version": 1
+      },
+      "status": "pending"
+    },
+    "2612.18778": {
+      "attempts": 0,
+      "first_seen": "2026-12-14",
+      "paper": {
+        "abstract": "Dynamic manipulation of heavy payloads presents a significant challenge for humanoid robots. The large inertia of the object can substantially affect the robot's dynamics and makes it difficult to ensure stability while simultaneously satisfying physical constraints. Using a whole-body model rather than a reduced model during motion planning can greatly improve the solution, but this is difficult because of its high computational demands. In this work, we present a payload-aware extension to a whole-body model predictive control (MPC) pipeline that represents the manipulated object explicitly as a coupled second body rather than lumping the payload into the robot as added mass or treating it as an external disturbance. We demonstrate the Dash humanoid dynamically lifting a barbell equivalent to 29% of the robot's mass using this framework at computation times suitable for real-time control. Explicit payload modeling separates a successful lift from failure while increasing per-solve computation by only 20% relative to an approximate payload model. We show the flexibility of the approach by demonstrating that the same payload-aware formulation can serve as a dynamic motion retargeter, producing whole-body motion from human demonstrations that involve a payload, with feasibility benefits beyond previous kinematics-only formulations.",
+        "authors": [
+          "Nicholas Adrian",
+          "Charles Khazoom",
+          "Shubham Singh",
+          "Steven Jens Jorgensen",
+          "Patrick M Wensing"
+        ],
+        "comments": "Submitted to IEEE-RAS International Conference on Humanoid Robots (Humanoids) 2026",
+        "id": "2612.18778",
+        "published": "2026-12-11",
+        "sources": [
+          "arxiv_search"
+        ],
+        "title": "Dynamic Whole-Body Optimization for Humanoid Heavy Lifting: Real-Time Control and Dynamic Retargeting",
+        "updated": "2026-12-11T16:23:29Z",
+        "url": "https://arxiv.org/abs/2612.18778",
         "version": 1
       },
       "status": "pending"

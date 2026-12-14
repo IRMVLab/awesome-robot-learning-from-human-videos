@@ -88,6 +88,7 @@ We sincerely appreciate these blogs for helping _distill_ and _promote_ our work
 
 #### 2026
 
+- 🤖 [[arXiv 2026.11](https://arxiv.org/abs/2611.17238)] HEIR: Harness Egocentric Intent for Human-Robot Interactions [Code] [[Page](<https://heir-project.github.io/>)]
 - 🤖 [[arXiv 2026.10](https://arxiv.org/abs/2610.30540)] Motion Retargeting with Spatiotemporal Preferences for Humanoid Loco-Manipulation [Code] [Page]
 - 🤖 [[arXiv 2026.10](https://arxiv.org/abs/2610.30136)] Agentic World Action Models [Code] [[Page](<https://agentic-wam.github.io/>)]
 - 🤖 [[arXiv 2026.10](https://arxiv.org/abs/2610.20998)] MoCaP: Mobile Code-as-Policies for Zero-Shot Mobile Manipulation from Passive Human Videos [Code] [[Page](<https://mocap-7.github.io/MoCAP-page/>)]
@@ -98,6 +99,7 @@ We sincerely appreciate these blogs for helping _distill_ and _promote_ our work
 
 #### 2026
 
+- 🤖 [[arXiv 2026.11](https://arxiv.org/abs/2611.16728)] EgoX: Egocentric Cross-Embodiment Manipulation with Embodiment Dreaming [Code] [[Page](<https://egox-dream.github.io/>)]
 - 🤖 [[arXiv 2026.11](https://arxiv.org/abs/2611.13685)] Ego Guidance: Enhancing Robot Policy Learning with Action-Free Human Egocentric Videos [Code] [[Page](<https://llong-cs.github.io/EgoGuidance>)]
 - 🌟🤖 [[arXiv 2026.11](https://arxiv.org/abs/2611.12870)] SWAM: Scaling World Action Models with Cross-Modal Alignment [[Code](<https://github.com/shaaaaron/SWAM>)] [[Page](<https://char-lotte-xia.github.io/swam-official/>)]
 - 🤖 [[arXiv 2026.11](https://arxiv.org/abs/2611.10148)] BATCH: Behavior Alignment for Cross-Embodiment Learning from Humans [Code] [[Page](<https://batch-embodiment.github.io/>)]
@@ -139,6 +141,8 @@ We sincerely appreciate these blogs for helping _distill_ and _promote_ our work
 #### 2026
 
 
+- 🤖 [[arXiv 2026.11](https://arxiv.org/abs/2611.20100)] EgoSwarm: Learning Decentralized Robot Swarm Intelligence from Human Swarm Demonstrations [Code] [[Page](<https://xitong-c.github.io/EgoSwarm_Page/>)]
+- 🤖 [[arXiv 2026.11](https://arxiv.org/abs/2611.17110)] SALA: Semantically Aligned Latent Actions Enable Dual-Axis Scaling of Embodied Foundation Models [Code] [[Page](<https://sala-vla.github.io/>)]
 - 🤖 [[arXiv 2026.11](https://arxiv.org/abs/2611.13685)] Ego Guidance: Enhancing Robot Policy Learning with Action-Free Human Egocentric Videos [Code] [[Page](<https://llong-cs.github.io/EgoGuidance>)]
 - 🤖 [[arXiv 2026.11](https://arxiv.org/abs/2611.05163)] Synthesizing Dexterous Robot Demonstrations from Human Videos via Virtual Try-On [Code] [[Page](<https://ryan-seungyong-lee.github.io/RoboTryOn>)]
 - 🤖 [[arXiv 2026.11](https://arxiv.org/abs/2611.05062)] FloMo: 3D Scene Flow as a World Action Model Intermediate for Learning from Human Video [Code] [[Page](<https://flomo-wam.github.io/>)]
