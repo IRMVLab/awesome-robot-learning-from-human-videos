@@ -99,6 +99,7 @@ We sincerely appreciate these blogs for helping _distill_ and _promote_ our work
 
 #### 2026
 
+- [[arXiv 2026.11](https://arxiv.org/abs/2611.22151)] EgoHandWAM: Probing the Role of Hand Motion in Egocentric World Action Modeling [Code] [Page]
 - 🤖 [[arXiv 2026.11](https://arxiv.org/abs/2611.16728)] EgoX: Egocentric Cross-Embodiment Manipulation with Embodiment Dreaming [Code] [[Page](<https://egox-dream.github.io/>)]
 - 🤖 [[arXiv 2026.11](https://arxiv.org/abs/2611.13685)] Ego Guidance: Enhancing Robot Policy Learning with Action-Free Human Egocentric Videos [Code] [[Page](<https://llong-cs.github.io/EgoGuidance>)]
 - 🌟🤖 [[arXiv 2026.11](https://arxiv.org/abs/2611.12870)] SWAM: Scaling World Action Models with Cross-Modal Alignment [[Code](<https://github.com/shaaaaron/SWAM>)] [[Page](<https://char-lotte-xia.github.io/swam-official/>)]
@@ -185,6 +186,7 @@ We sincerely appreciate these blogs for helping _distill_ and _promote_ our work
 
 #### 2026
 
+- 🤖 [[arXiv 2026.11](https://arxiv.org/abs/2611.21908)] From Human Videos to Bimanual Dexterous Manipulation Data: Confidence-Guided RL Refinement of Video Priors [Code] [Page]
 - [[arXiv 2026.11](https://arxiv.org/abs/2611.12879)] Grasping the Future: Joint 3D Hand-Object Forecasting From Internet Videos [Code] [[Page](<https://grasping-the-future.github.io/>)]
 - 🤖 [[arXiv 2026.11](https://arxiv.org/abs/2611.10148)] BATCH: Behavior Alignment for Cross-Embodiment Learning from Humans [Code] [[Page](<https://batch-embodiment.github.io/>)]
 - 🌟🤖 [[arXiv 2026.11](https://arxiv.org/abs/2611.08920)] HOC2R: Hand-Object Contact Trajectories for Human-to-Robot Motion Transfer [[Code](<https://github.com/liszzzzt/HOC2R>)] [[Page](<https://github.com/liszzzzt/HOC2R>)]
