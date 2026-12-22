@@ -1,5 +1,5 @@
 {
-  "last_search_date": "2026-12-21",
+  "last_search_date": "2026-12-22",
   "papers": {
     "2610.19330": {
       "assessment": {
@@ -7105,7 +7105,27 @@
       "truncated": true
     },
     "2611.24836": {
-      "attempts": 0,
+      "assessment": {
+        "categories": [
+          {
+            "confidence": 0.99,
+            "id": "wam",
+            "quote": "Human play for policy improvement in imagination: action-free human play is incorporated into the latent-action world model that serves as the simulator, allowing human experience to shape the imagined rollouts used for policy improvement rather than only policy pre-training.",
+            "reason": "人类视觉交互数据实际参与潜在动作世界模型训练，该模型作为模拟器生成用于策略改进的想象轨迹，具有明确的机器人控制用途，符合 WAM。"
+          }
+        ],
+        "code_quote": "We make the code publicly available at https://diwali.cs.uni-freiburg.de .",
+        "code_url": "https://diwali.cs.uni-freiburg.de/",
+        "decision": "include",
+        "human_data_quote": "Human play comprises two hours of a person manipulating the same objects in the same workspace, recorded by the static camera and a wrist-mounted camera corresponding to the gripper view, without action labels.",
+        "project_quote": "Videos, dataset and code are available at https://diwali.cs.uni-freiburg.de.",
+        "project_url": "https://diwali.cs.uni-freiburg.de/",
+        "public_code": false,
+        "real_robot_quote": "We evaluate DiWALI on a Franka Emika Panda robot in a tabletop environment containing a cabinet with a drawer, a sliding door, and an LED controlled by a push button. The scene is observed by a static RGB camera and a gripper-mounted RGB camera (Fig. 1 ).",
+        "reason": "纳入：真实人类操作视频用于训练潜在动作世界模型及机器人技能策略，并通过世界模型中的想象轨迹改进控制，符合 WAM；正文还提供了物理机器人实验的明确证据。",
+        "robot_learning_quote": "For each skill, we collect 50 human demonstrations and five robot demonstrations to train the diffusion policy and reward classifier through the frozen world model, while the action decoder is trained on robot play alone. The world model is trained jointly on both play datasets and produces accurate long-horizon predictions on held-out trajectories. We then fine-tune the policies entirely in imagination for 216K world-model steps, each spanning five control steps, or about one million control steps."
+      },
+      "attempts": 1,
       "first_seen": "2026-12-08",
       "paper": {
         "abstract": "Learning robot manipulation is constrained by the availability of action-labeled robot data, for both imitation and world models. Humans can demonstrate skills in seconds, but their demonstrations lack the required robot actions. We introduce DiWALI, a framework that learns and improves diffusion policies within a world model trained on human and robot play. DiWALI infers latent actions from consecutive frames using an inverse dynamics model, enabling world model training without action labels, and grounds them in robot commands through a decoder trained separately on robot play. Skill policies are trained over latent actions from action-free human demonstrations and improved with reinforcement learning in imagination. On the CALVIN benchmark, DiWALI policies trained solely from human demonstrations substantially outperform baselines trained with robot demonstrations. Incorporating human play into the world model training also yields stronger policies after fine-tuning than using the same amount of robot play alone. Experiments on a physical robot show that skills learned primarily from human demonstrations are further improved in imagination with a world model trained on human and robot play. Together, these results demonstrate that human experience can support both manipulation skill acquisition and subsequent policy improvement, reducing reliance on action-labeled robot data. Videos, dataset and code are available at https://diwali.cs.uni-freiburg.de.",
@@ -7129,10 +7149,18 @@
         "url": "https://arxiv.org/abs/2611.24836",
         "version": 1
       },
-      "status": "pending"
+      "rules": "e66506b30f22bcdecc6908b76c3bcd2fca5464fa5a41550ce260f6cb13e0a0bb",
+      "source_url": "https://arxiv.org/html/2611.24836v1",
+      "status": "accepted",
+      "truncated": true
     },
     "2611.24938": {
-      "attempts": 0,
+      "assessment": {
+        "categories": [],
+        "decision": "review",
+        "reason": "Phoenix明确使用第一视角视频进行表征预训练，并将该表征用于联合预测未来视觉状态和机器人动作，符合WAM方法特征。但所供正文未明确确认这些第一视角视频是人类视觉示范，而非机器人视角录像；数据组成附录未包含在截断文本中，因此人类视觉数据这一必要条件仍需复核。"
+      },
+      "attempts": 1,
       "first_seen": "2026-12-08",
       "paper": {
         "abstract": "World-action models jointly predict future observations and actions, yet reconstruction-oriented visual representations do not explicitly emphasize the spatial relationships and object-state changes needed for manipulation. We introduce Phoenix, which learns representations of scene structure for world-action modeling. Specifically, Phoenix Encoder enriches DINOv3's general visual semantics through dual-teacher distillation of geometric and spatiotemporal semantic knowledge. Next, CS-VAE causally aggregates and compresses Phoenix Encoder features into generative latents while preserving scene information and spatial layout. Finally, Phoenix jointly predicts these latents, complementary appearance latents, and robot actions, linking scene evolution with action generation. To study pretraining data efficiency, we curate approximately 39,000 hours of egocentric and robot manipulation data for representation learning and use the robot demonstration subset for WAM pretraining. Following benchmark-specific post-training, Phoenix achieves state-of-the-art performance across simulation and real-robot benchmarks spanning single-arm, bimanual, and dexterous manipulation. It demonstrates strong robustness to perturbations, achieving success rates of 94.8% on LIBERO-Plus and 72.4% on RoboTwin 2.0 C2R, alongside strong cross-embodiment transfer and real-world manipulation performance on Bench2Dex and RoboDojo-RealWorld, respectively. Pretraining-scale analysis shows larger performance gains from data scaling than a video-VAE-only baseline, indicating stronger scaling benefits and more effective data utilization. Moreover, Phoenix maintains high success rates when adapted with limited downstream demonstrations, demonstrating strong few-shot adaptation. Our code, pretraining data, and models are available on the project page to help the community reproduce our results.",
@@ -7167,10 +7195,39 @@
         "url": "https://arxiv.org/abs/2611.24938",
         "version": 2
       },
-      "status": "pending"
+      "rules": "e66506b30f22bcdecc6908b76c3bcd2fca5464fa5a41550ce260f6cb13e0a0bb",
+      "source_url": "https://arxiv.org/html/2611.24938v2",
+      "status": "review",
+      "truncated": true
     },
     "2611.24940": {
-      "attempts": 0,
+      "assessment": {
+        "categories": [
+          {
+            "confidence": 0.99,
+            "id": "wam",
+            "quote": "During inference, both experts jointly denoise future visual tokens and actions, informing control with online latent dynamics at high efficiency.",
+            "reason": "结合人类视频参与全模型中期训练的证据，模型联合生成未来视觉状态与动作，并以在线潜在动态支持机器人控制，符合WAM；不将其描述为候选动作条件下的动态预测或规划。"
+          },
+          {
+            "confidence": 0.99,
+            "id": "vla",
+            "quote": "Coupling a foresight expert and a continuous action expert with the VLM in a mixture-of-transformers, $Z$-sight jointly denoises future spatial tokens and actions at inference without pixel reconstruction or external encoders.",
+            "reason": "人类视频用于VLM预训练及全模型混合训练；VLM耦合连续动作专家并实际输出动作，不只是感知或高层规划模块，符合VLA。"
+          }
+        ],
+        "code_quote": "",
+        "code_url": null,
+        "decision": "include",
+        "human_data_quote": "We train 𝒵 \\mathcal{Z} -sight in three stages, comprising VLM pre-training on egocentric human video, full-model mid-training on cross-embodiment robot data with human replay, and post-training on the target embodiment",
+        "project_quote": "Author comments: Project page: https://junjieye.com/Z-sight/",
+        "project_url": "https://junjieye.com/Z-sight/",
+        "public_code": false,
+        "real_robot_quote": "Figures 6 and 7 present our evaluation across six everyday tasks on a physical Unitree G1 with 10 trials per task.",
+        "reason": "明确使用第一人称人类视频预训练并在中期训练中回放，训练生成机器人动作的VLA与联合预测未来视觉状态和动作的潜在世界模型，符合VLA及WAM类别；有物理机器人实验。",
+        "robot_learning_quote": "We train 𝒵 \\mathcal{Z} -sight on egocentric human video and cross-embodiment robot trajectories, then adapt it across single-arm, bimanual, and humanoid settings spanning LIBERO ( Liu et al., 2023 ) , RoboTwin 2.0 ( Chen et al., 2026 ) , SIMPLE ( Wei et al., 2026b ) , and six physical Unitree G1 tasks."
+      },
+      "attempts": 1,
       "first_seen": "2026-12-08",
       "paper": {
         "abstract": "We introduce $Z$-sight, a unified robot foundation model that couples vision-language-action (VLA) and generative latent world modeling. Video-based world action models (WAMs) show the value of joint future-and-action generation for control, yet inherit the heavy cost of video generators. Recent latent-space policies avoid pixel generation, yet typically align intermediate features or rely on frozen target encoders, decoupling future prediction from the VLM's native feature space. $Z$-sight instead predicts the future directly in the visual token space in which its VLM perceives the present. Coupling a foresight expert and a continuous action expert with the VLM in a mixture-of-transformers, $Z$-sight jointly denoises future spatial tokens and actions at inference without pixel reconstruction or external encoders. Trained on human video and robot trajectories, $Z$-sight achieves 81.9% success on SIMPLE (+9.6 points over the strongest baseline) and 73.3% across six Unitree G1 tasks (+20.0 points) at 110 ms per chunk, while remaining competitive on tabletop benchmarks.",
@@ -7202,10 +7259,18 @@
         "url": "https://arxiv.org/abs/2611.24940",
         "version": 1
       },
-      "status": "pending"
+      "rules": "e66506b30f22bcdecc6908b76c3bcd2fca5464fa5a41550ce260f6cb13e0a0bb",
+      "source_url": "https://arxiv.org/html/2611.24940v1",
+      "status": "accepted",
+      "truncated": true
     },
     "2611.25460": {
-      "attempts": 0,
+      "assessment": {
+        "categories": [],
+        "decision": "review",
+        "reason": "文本明确描述将人类第一视角交互数据转换为机器人示范并接入训练管线，但截断内容未证明这些合成数据实际用于哪一个VLA或WAM的训练或控制实验，也不足以支持其他类别。需核查第8.5节及相关实验后决定是否纳入；不能仅凭框架支持VLA/WAM便赋予分类。"
+      },
+      "attempts": 1,
       "first_seen": "2026-12-08",
       "paper": {
         "abstract": "Training Vision-Language-Action (VLA) models and World-Action Models (WAMs) is computationally expensive, while their heterogeneous architectures and fragmented training stacks make system optimizations difficult to reuse across models. To address these challenges, we present LoongForge-Embodied, a native-PyTorch framework that unifies and accelerates the training of heterogeneous embodied models. At its core, LoongForge-Embodied introduces a common abstraction layer that decouples model-specific implementations from shared training infrastructure, enabling cross-model reuse without constraining individual architectures or execution requirements. Buildingon this unified infrastructure, the framework combines reusable acceleration mechanisms with model-specific and hardware-aware optimization strategies across computation, execution, memory, data I/O, and distributed communication, including FP8-based communication optimizations for DDP and FSDP. Beyond training acceleration, LoongForge-Embodied integrates a unified data infrastructure with a pipeline for synthesizing robot data from egocentric data, and an efficient evaluation framework that supports concurrency and optimized computation in simulator. Experiments across representative VLA and WAM models demonstrate 1.47x-4.38x end-to-end training throughput improvements over their corresponding open-source baselines, as well as 4.1x-23.2x faster evaluation under the same protocols.",
@@ -7223,10 +7288,18 @@
         "url": "https://arxiv.org/abs/2611.25460",
         "version": 1
       },
-      "status": "pending"
+      "rules": "e66506b30f22bcdecc6908b76c3bcd2fca5464fa5a41550ce260f6cb13e0a0bb",
+      "source_url": "https://arxiv.org/html/2611.25460v1",
+      "status": "review",
+      "truncated": true
     },
     "2611.25529": {
-      "attempts": 0,
+      "assessment": {
+        "categories": [],
+        "decision": "review",
+        "reason": "文中使用了标为“human demonstrations”的训练数据，但未说明其是否为人类自身操作的视频或视觉示范，无法排除机器人遥操作数据。明确描述的视觉输入是机器人相机画面，尚缺少人类视觉示范与机器人学习相联系的必要证据，因此暂不纳入或分类，需核查示范数据来源。"
+      },
+      "attempts": 1,
       "first_seen": "2026-12-08",
       "paper": {
         "abstract": "Generalist robot policies execute atomic skills reliably but fail when the same skills are composed into long-horizon tasks. Self-improvement from the policy's own experience does not close this gap: experience collected by the policy alone stays within its own distribution and reproduces what it can already do. We show that what the policy lacks is not a skill but the next step. We present CoachSI, a self-improvement method in which a frozen, off-the-shelf vision-language model (VLM) coaches the policy in language: it watches the robot and names the next step in the format of the policy's atomic instructions, and never outputs an action. Successful coached rollouts are relabeled in hindsight with the original task instruction and used to fine-tune the policy. The fine-tuned policy is then deployed on its own. On states where a World Action Model and a Vision-Language-Action model have stalled, naming the next step raises subgoal completion by 4.6x over the unchanged task instruction, and the frozen VLM supplies it from the same camera images the policy sees. After fine-tuning, unassisted success on long-horizon tasks in unseen scenes rises from 47.4% to 59.3%, 9.8 points above fine-tuning on human demonstrations and 7.3 points above fine-tuning on self-collected successes at an equal data budget. With a coach that sees only camera images, it reaches 56.8%, above both baselines. The gain is obtained with the action backbone frozen: language coaching teaches the policy what should happen next, and the skills it already has do the rest.",
@@ -7248,10 +7321,18 @@
         "url": "https://arxiv.org/abs/2611.25529",
         "version": 1
       },
-      "status": "pending"
+      "rules": "e66506b30f22bcdecc6908b76c3bcd2fca5464fa5a41550ce260f6cb13e0a0bb",
+      "source_url": "https://arxiv.org/html/2611.25529v1",
+      "status": "review",
+      "truncated": false
     },
     "2611.26054": {
-      "attempts": 0,
+      "assessment": {
+        "categories": [],
+        "decision": "exclude",
+        "reason": "本文明确采用不依赖示范数据的无模型强化学习，不满足实际使用人类视频或视觉示范进行机器人学习或控制的必要条件，不能归入所要求的类别。"
+      },
+      "attempts": 1,
       "first_seen": "2026-12-08",
       "paper": {
         "abstract": "Humanoid locomotion research has advanced rapidly on walking and running, but \\emph {object-mediated} locomotion, in which a robot must coordinate its body with a passive external object, remains difficult. One challenging task is skateboarding, which requires simultaneous interaction with the ground and a passive but movable platform to achieve forward motion. Current methods for tackling skateboarding with humanoid robots either require human demonstrations or utilise analytic steering models that require system identification. In this paper, we introduce a deep reinforcement learning framework that does not rely on prior data such as demonstrations and enables robots such as the K1 humanoid to learn to skateboard using model-free learning. The method combines task rewards with exploit-blocking terminations. We introduce a number of constraints restricting behaviours such as losing the planted board foot, standing with both feet on the board, excessive twisting, separation from the board, and unstable board motion. Their changing prevalence during training produces an implicit progression from stance control towards sustained robot--board locomotion.",
@@ -7271,10 +7352,18 @@
         "url": "https://arxiv.org/abs/2611.26054",
         "version": 1
       },
-      "status": "pending"
+      "rules": "e66506b30f22bcdecc6908b76c3bcd2fca5464fa5a41550ce260f6cb13e0a0bb",
+      "source_url": "https://arxiv.org/html/2611.26054v1",
+      "status": "rejected",
+      "truncated": false
     },
     "2611.26165": {
-      "attempts": 0,
+      "assessment": {
+        "categories": [],
+        "decision": "exclude",
+        "reason": "所供正文的方法与实验仅建立跨视角视频生成贡献，原文明确：“the goal for StreamEgo is to synthesize the corresponding egocentric video from the target viewpoint with the same frame rate as the input.” 未见将人类视觉示范实际用于机器人技能学习、规划或控制的证据；具身机器人训练数据的用途表述不足以建立这种连接，也不满足任一指定类别。"
+      },
+      "attempts": 1,
       "first_seen": "2026-12-08",
       "paper": {
         "abstract": "Exocentric-to-egocentric (Exo2Ego) video generation transforms third-person recordings into first-person viewpoints, unlocking immersive AR/VR experiences and scalable demonstration synthesis for embodied robotics. Extending it to a streaming setting is expected to further enable live applications. However, existing methods suffer from degraded manipulation regions, overfitting and confinement to fixed-length clips with prohibitive latency. To address these limitations, we present StreamEgo, a real-time framework for unbounded, generalizable Exo2Ego video generation. To resolve intricate manipulation dynamics while supporting the streaming pipeline, a streaming dual-branch prior provides pixel-aligned guidance for translating appearance and skeletal kinematics. We also introduce a region-aware loss curriculum to improve generalization and stabilize multi-objective diffusion training. Furthermore, we distill the model into a chunk-wise autoregressive model, augmented with a region-aware corruption mechanism and a first-chunk curriculum, enabling high-quality, generalizable real-time streaming Exo2Ego generation at 24.3 FPS on a single H100 GPU.",
@@ -7300,10 +7389,33 @@
         "url": "https://arxiv.org/abs/2611.26165",
         "version": 1
       },
-      "status": "pending"
+      "rules": "e66506b30f22bcdecc6908b76c3bcd2fca5464fa5a41550ce260f6cb13e0a0bb",
+      "source_url": "https://arxiv.org/html/2611.26165v1",
+      "status": "rejected",
+      "truncated": true
     },
     "2611.26420": {
-      "attempts": 0,
+      "assessment": {
+        "categories": [
+          {
+            "confidence": 0.99,
+            "id": "vla",
+            "quote": "Building on Awaken-Human, we introduce Awaken-HI, a VLA model for humanoid loco-manipulation. By predicting human motion alongside retargeted robot actions, its shared action expert receives direct supervision from the original human trajectories. During pretraining, the expert also predicts camera-frame wrist poses, while separate heads estimate current and future depth and describe the current subtask. We then post-train the policy on approximately 150 hours of T800 teleoperation data using the same robot action interface.",
+            "reason": "人类视觉示范数据用于预训练VLA，原始人类轨迹直接监督共享动作专家，模型输出重定向机器人动作，再通过机器人遥操作数据后训练；并非仅使用VLM进行感知或高层规划。"
+          }
+        ],
+        "code_quote": "",
+        "code_url": null,
+        "decision": "include",
+        "human_data_quote": "We address this data gap with Awaken-Human, a dataset for humanoid pretraining that pairs approximately 50,000 hours of egocentric stereo video with synchronized whole-body human motion. Collected under a common protocol using lightweight wearable sensors, the demonstrations cover more than 100 skills across homes, workplaces, retail spaces, and storage areas. We reconstruct 3D hand motion from the video and annotate the demonstrations with subtask descriptions and frame-level depth maps.",
+        "project_quote": "Author comments: project page: https://engineai-robotics.github.io/Awaken-HI",
+        "project_url": "https://engineai-robotics.github.io/Awaken-HI",
+        "public_code": false,
+        "real_robot_quote": "Table 2: Real-robot task success on the EngineAI T800. We evaluate each method in ten trials per task and report success rates as percentages. The mean is computed over the eight individual tasks. Long-horizon success requires completing all stages in order without resetting the robot or the scene.",
+        "reason": "纳入：使用人类第一视角视频及同步全身动作预训练机器人VLA策略，联合监督人类运动与机器人动作，并在T800实体机器人上评估。证据足以支持VLA分类；不将通用预训练或辅助深度预测扩大归类为ICL/VCL或WAM。",
+        "robot_learning_quote": "We pretrain Awaken-HI on Awaken-Human, using a shared action expert to jointly predict human motion, wrist poses, and retargeted robot actions, with auxiliary depth and subtask supervision. We then retain the shared expert and robot action branch and fine-tune the policy on real-robot demonstrations."
+      },
+      "attempts": 1,
       "first_seen": "2026-12-08",
       "paper": {
         "abstract": "A central goal of humanoid robotics is for robots to perform the everyday work people do in homes and workplaces. Existing egocentric video datasets cover many of these activities but provide little synchronized whole-body motion data for learning loco-manipulation at scale. We build Awaken-Human, which pairs approximately 50,000 hours of egocentric stereo video with synchronized whole-body human motion and covers more than 100 skills. Building on this, we also introduce Awaken-HI (Humanoid Intelligence), a vision-language-action model for humanoid loco-manipulation that jointly predicts original human motion and retargeted robot actions through a shared action expert. We show that loco-manipulation skills transfer more effectively from people to humanoids when human trajectories directly supervise the shared action expert. Increasing human pretraining data reduces held-out robot action prediction error according to an empirical scaling law and raises the mean success rate on downstream real-robot tasks. After full-corpus pretraining and T800 adaptation, Awaken-HI achieves a mean success rate of 93.75% across eight individual tasks and outperforms GR00T N1.7 and $π_{0.5}$ in both individual and long-horizon evaluations. The same policy generalizes to objects unseen during robot post-training and to new pairings of familiar objects and destinations.",
@@ -7321,10 +7433,18 @@
         "url": "https://arxiv.org/abs/2611.26420",
         "version": 1
       },
-      "status": "pending"
+      "rules": "e66506b30f22bcdecc6908b76c3bcd2fca5464fa5a41550ce260f6cb13e0a0bb",
+      "source_url": "https://arxiv.org/html/2611.26420v1",
+      "status": "accepted",
+      "truncated": true
     },
     "2611.26434": {
-      "attempts": 0,
+      "assessment": {
+        "categories": [],
+        "decision": "review",
+        "reason": "已提供文本明确记录人类第一视角视觉操作数据，但尚无本文实际利用这些数据学习或控制机器人的方法证据，也无符合任一类别的实际贡献证据。机器人策略与世界模型的描述属于相关工作或潜在用途；全文已截断，需核查后续内容，暂不纳入。"
+      },
+      "attempts": 1,
       "first_seen": "2026-12-08",
       "paper": {
         "abstract": "First-person manipulation datasets treat the observation-action pair as the atomic unit and compress the generation and execution of an action into a policy network's weights, rendering the intent state behind the action unobservable. Human motor control research shows that intent mediates between observation and action and leaves observable traces along the intent pathway from decision to effect: gaze reaches the target before the hand, muscle load builds before contact, and cortical activity precedes the motor command. To record this pathway at scale, we present HumanCOIN, a first-person manipulation dataset built around human intent: 12,500 hours across 38 scene classes with three tiers of proxies. At the output end, the L1 attention tier (10,000 h) infers gaze from headband camera video, exposing the operator's next object of attention and reach before the hand moves. Midway, the L2 exertion tier (2,000 h) records surface EMG from armbands, making load expectations readable before execution is complete. At the origin, the L3 cognition tier (500 h) records scalp EEG, giving early readouts of task decisions and monitoring. Each tier inherits all proxies from the tiers below. The dataset further provides multi-view RGB images, depth maps and point clouds, 6-DoF head and wrist pose, and step-level action and object annotations. The controlled L3 setting additionally measures gaze, hand pose and finger kinematics directly. Clock and calibration data are released with the dataset so that any read rate can be re-aligned. The three tiers cover three stations, from visual orienting to cortical preparation, making the process behind visual-action pairs available for modeling at dataset scale. Project page: https://flagopen.github.io/HumanCOIN.",
@@ -7392,10 +7512,33 @@
         "url": "https://arxiv.org/abs/2611.26434",
         "version": 1
       },
-      "status": "pending"
+      "rules": "e66506b30f22bcdecc6908b76c3bcd2fca5464fa5a41550ce260f6cb13e0a0bb",
+      "source_url": "https://arxiv.org/html/2611.26434v1",
+      "status": "review",
+      "truncated": true
     },
     "2611.26519": {
-      "attempts": 0,
+      "assessment": {
+        "categories": [
+          {
+            "confidence": 0.9,
+            "id": "agent",
+            "quote": "RoboBench is used in a natural-language version for every model: in Q1 and Q2 the skill library and worked examples are removed from the prompt, the model answers with numbered steps in plain language instead of skill-function calls, and the reference plans are converted from function calls to sentences by fixed templates; Q3 is unchanged.",
+            "reason": "结合上述人类视频训练证据，本文VLM实际用于机器人任务的高层规划和下一子任务推理，属于agent类；其输出为自然语言步骤而非底层机器人动作，因此不归为VLA，也不将离线推理评测等同于闭环执行。"
+          }
+        ],
+        "code_quote": "",
+        "code_url": null,
+        "decision": "include",
+        "human_data_quote": "Specifically, we collect supervision from egocentric human videos, robot episodes, and simulation, with questions posed at multiple moments and answers derived from step timelines, object states, and failure labels. For newly annotated egocentric videos, we also retain the frames supporting each judgment. We combine this collection with additional task, spatial-grounding, and progress-estimation data to fine-tune Qwen3.5-9B [ 4 ] , obtaining ACE-Brain-0.7, a 9B VLM that supports all three capabilities.",
+        "project_quote": "",
+        "project_url": null,
+        "public_code": false,
+        "real_robot_quote": "",
+        "reason": "本文实际使用第一人称人类视频监督微调VLM，并学习机器人任务分解、下一子任务预测和执行状态判断，符合agent类的机器人任务推理范围。证据支持高层推理，不代表已部署机器人闭环控制；未见本方法的实体机器人实验充分证据。",
+        "robot_learning_quote": "Supervised fine-tuning on 3.7 million annotation-derived question–answer pairs makes answers follow the execution shown. ACE-Brain-0.7, a 9B model obtained from Qwen3.5-9B by such fine-tuning on these pairs together with spatial-grounding and progress-estimation data, leads both closed models on the next sub-task of a robot episode, has the highest six-benchmark average of all compared models, and has the highest average of all compared models on seven public spatial-grounding benchmarks."
+      },
+      "attempts": 1,
       "first_seen": "2026-12-08",
       "paper": {
         "abstract": "Reliable reasoning for long-horizon embodied tasks requires predictions grounded in the observed execution state. We present ACE-Brain-0.7, a 9B vision--language model that combines spatial grounding, task understanding, and progress estimation. To train the model, we curate 3.7 million question--answer pairs, drawing execution supervision from egocentric human videos, robot episodes, and simulation. These questions span different stages of an execution and connect task-level judgments with observed progress and outcomes. We then fine-tune Qwen3.5-9B on this collection together with additional task, spatial-grounding, and progress-estimation data. Across six public task-reasoning benchmarks, ACE-Brain-0.7 achieves an average score of 76.5, ahead of GPT-6 Astra at 72.7 and Claude Opus 5.5 at 73.5. Our model also leads the evaluated models in spatial grounding, averaging 75.90 across seven benchmarks and reaching 91.25 Acc@0.5 on RefCOCOg. Controlled evaluations further indicate that our task-only model makes more effective use of visual history and more accurately distinguishes execution states. Together, these results show that ACE-Brain-0.7 effectively combines spatial perception with temporal understanding, delivering strong execution-grounded reasoning and comparing favorably with closed-source models.",
@@ -7426,10 +7569,18 @@
         "url": "https://arxiv.org/abs/2611.26519",
         "version": 1
       },
-      "status": "pending"
+      "rules": "e66506b30f22bcdecc6908b76c3bcd2fca5464fa5a41550ce260f6cb13e0a0bb",
+      "source_url": "https://arxiv.org/html/2611.26519v1",
+      "status": "accepted",
+      "truncated": true
     },
     "2611.26764": {
-      "attempts": 0,
+      "assessment": {
+        "categories": [],
+        "decision": "exclude",
+        "reason": "实际贡献是结合单目人体操作视频与触觉进行手物重建、尺度估计和跟踪；全文未展示这些结果用于机器人技能学习、规划或控制。机器人学习仅作为背景动机，不满足范围要求，也无证据支持任一指定类别。"
+      },
+      "attempts": 1,
       "first_seen": "2026-12-08",
       "paper": {
         "abstract": "Egocentric videos offer a scalable source of human demonstrations for robot learning. However, recovering metric object geometry and motion from monocular video is hindered by scale-depth ambiguity and hand-induced occlusion, while image-derived contact and shape priors alone cannot uniquely determine metric scale. We introduce TacHOI, a training-free framework that integrates tactile contact with monocular vision for joint hand-object reconstruction and tracking, without requiring object templates or depth sensors. Starting from pretrained visual estimates, TacHOI uses tactile contact to constrain object depth relative to the estimated hand, while spatially separated contacts on a metrically calibrated hand provide a physical ruler for object extent. It incorporates these constraints into a joint optimization of hand poses, object trajectories, and anisotropic object scale alongside visual alignment. Across 100 ARCTIC and HO3D sequences with synthesized tactile observations, TacHOI achieves the lowest median ADD-S* among the evaluated baselines, reducing error from 15.6 to 3.6 cm on ARCTIC and achieving 2.8 cm on HO3D. Additional experiments on OpenTouch demonstrate its applicability to measured tactile observations.",
@@ -7449,10 +7600,18 @@
         "url": "https://arxiv.org/abs/2611.26764",
         "version": 1
       },
-      "status": "pending"
+      "rules": "e66506b30f22bcdecc6908b76c3bcd2fca5464fa5a41550ce260f6cb13e0a0bb",
+      "source_url": "https://arxiv.org/html/2611.26764v1",
+      "status": "rejected",
+      "truncated": false
     },
     "2611.26883": {
-      "attempts": 0,
+      "assessment": {
+        "categories": [],
+        "decision": "exclude",
+        "reason": "虽使用人类操作视频，但所述贡献是物理属性问答与触觉提示接口，而非机器人技能学习或控制。原文明确说明：“To bridge this gap, we propose Tactile-as-Prompt (TaP), which presents 34 interpretable tactile statistics as text, enabling VLMs to reason with touch without a learned tactile encoder.” 所供方法及实验未建立人类视觉数据与机器人学习、规划或执行的实际联系，不满足任何指定类别。"
+      },
+      "attempts": 1,
       "first_seen": "2026-12-08",
       "paper": {
         "abstract": "Vision-language models (VLMs) are increasingly used for embodied perception and reasoning, yet their physical understanding is largely evaluated on questions answerable from images. Many properties critical to manipulation, such as an opaque bottle's fill level or an object's compliance, may only be revealed through touch. We introduce TouchBench, an egocentric vision-language-tactile benchmark that distinguishes visually answerable questions (Tier A) from those involving properties hidden from the camera (Tier B). It pairs head-mounted video with synchronized 137-channel whole-hand tactile sensing, comprising 900 clips from five participants across 11 tasks, with 900 absolute and 4,102 relative questions. Four state-of-the-art VLMs average 66.4% accuracy on Tier A relative questions but only 49.8% on Tier B, near chance (50%). To bridge this gap, we propose Tactile-as-Prompt (TaP), which presents 34 interpretable tactile statistics as text, enabling VLMs to reason with touch without a learned tactile encoder. TaP raises zero-shot Tier B relative accuracy to 62.9% and reaches 73.1% after leave-one-user-out fine-tuning, outperforming video alone (67.4%) and a learned tactile-token encoder (67.3%). The gains extend to unseen objects and users. On a separate 20-hour in-the-wild corpus, tactile text improves fine-tuned contact-question accuracy from 67.1% to 75.5%. These results highlight the limits of vision-only physical reasoning and establish language as an effective interface for tactile perception.",
@@ -7478,7 +7637,10 @@
         "url": "https://arxiv.org/abs/2611.26883",
         "version": 1
       },
-      "status": "pending"
+      "rules": "e66506b30f22bcdecc6908b76c3bcd2fca5464fa5a41550ce260f6cb13e0a0bb",
+      "source_url": "https://arxiv.org/html/2611.26883v1",
+      "status": "rejected",
+      "truncated": true
     },
     "2611.26916": {
       "attempts": 0,
@@ -13506,6 +13668,7 @@
           "Xuan Hu",
           "Zhikai Cai",
           "Geng Xi",
+          "Si Liu",
           "Wenbo Ding",
           "Maoqing Yao"
         ],
@@ -13516,9 +13679,9 @@
           "arxiv_search"
         ],
         "title": "EgoCraft: A Recipe for Turning Human Experience into Robot Skills",
-        "updated": "2026-12-17T18:38:59Z",
+        "updated": "2026-12-19T14:55:18Z",
         "url": "https://arxiv.org/abs/2612.29351",
-        "version": 1
+        "version": 2
       },
       "status": "pending"
     },
@@ -13603,6 +13766,204 @@
         "title": "PolicyProbe: Using Robot Policies to Prioritize and Evaluate Explanations of Embodied Skill",
         "updated": "2026-12-18T11:17:46Z",
         "url": "https://arxiv.org/abs/2612.30529",
+        "version": 1
+      },
+      "status": "pending"
+    },
+    "2612.31736": {
+      "attempts": 0,
+      "first_seen": "2026-12-22",
+      "paper": {
+        "abstract": "Visuomotor policies learned from human demonstrations are brittle to camera viewpoint changes. Existing remedies each make a different assumption: novel-view synthesis requires a rendering pipeline, equivariant architectures require 3D inputs or symmetry hard-coded into the network, and view-invariant pretraining requires only multi-view RGB but does not model how a viewpoint change acts on the features. We present \\textbf{\\name}, a self-supervised pretraining method that instead keeps viewpoint as a recoverable latent factor. It models camera viewpoint change as a rotation in SO(3) and warps features into a shared canonical frame before passing them to a standard behavior cloning policy that needs no viewpoint-specific changes. In pretraining, the model receives multi-view RGB and one rotation label per camera. At deployment, an angle predictor recovers the rotation from the image itself, requiring no pose information. On vision-only LIBERO-Goal, \\name generalizes to viewpoints unseen by the policy, reaching $78\\%$ success on completely novel views versus 50\\% for the strongest multi-view baseline. On MetaWorld, \\name is the only tested visual representation that does not degrade a proprioceptive policy under viewpoint shift. When extended to a real-world xArm robot, it remains the strongest method from viewpoints unseen during policy training.",
+        "authors": [
+          "Yuen-Hei Yeung",
+          "Christopher Hoang",
+          "Zifan Zhao",
+          "Mengye Ren"
+        ],
+        "comments": "ICLR 2027",
+        "id": "2612.31736",
+        "published": "2026-12-18",
+        "sources": [
+          "arxiv_search"
+        ],
+        "title": "Canonical Observation Pretraining for Visuomotor Control",
+        "updated": "2026-12-18T23:09:29Z",
+        "url": "https://arxiv.org/abs/2612.31736",
+        "version": 1
+      },
+      "status": "pending"
+    },
+    "2612.32128": {
+      "attempts": 0,
+      "first_seen": "2026-12-22",
+      "paper": {
+        "abstract": "Vision-language-action (VLA) models are limited by the scarcity of robot action labels, while egocentric human videos offer manipulation experience at a scale that teleoperation cannot match. Latent action models (LAMs) bridge this gap, but for human videos--which carry no action labels--existing contrastive recipes align visual latents with an exponential moving average (EMA) teacher copy of the visual encoder, so human-derived latent actions are never directly grounded in an executable action vocabulary. We present Ego-LAM (Ego-to-Robot Alignment of Latent Actions), a latent action model that makes this grounding explicit by aligning human-video latents onto an executable robot action vocabulary. We train an action vector-quantized variational autoencoder (VQ-VAE) on robot and synthetic data to learn an executable action vocabulary. We then train a visual VQ-VAE and use a mean-squared-error (MSE) objective to directly align its visual latent actions to the action codes, thereby grounding them in executable actions. On the unified benchmark, Ego-LAM achieves the best visual-to-action reconstruction among all compared variants, indicating that it recovers latent actions from ego and robot videos more accurately. Direct action-grounded alignment improves visual-to-action reconstruction by about 12x on human and 27x on robot data over the original CLAP recipe, yielding substantially stronger latent actions for VLA pretraining. This report validates Ego-LAM as a latent action model only; evaluation of downstream VLA policies trained on the grounded latents is deferred to follow-up work. We describe the proposed three-tower policy architecture and our large-scale data pretraining plan in Appendix A.",
+        "authors": [
+          "Xiang Liu",
+          "Jun Lei",
+          "Liulong Ma",
+          "Shuyan Zhang"
+        ],
+        "comments": "",
+        "id": "2612.32128",
+        "published": "2026-12-19",
+        "sources": [
+          "arxiv_search"
+        ],
+        "title": "Ego-LAM: Learning Action-Grounded Latent Actions from Egocentric Human Videos for Robot Manipulation",
+        "updated": "2026-12-19T13:14:55Z",
+        "url": "https://arxiv.org/abs/2612.32128",
+        "version": 1
+      },
+      "status": "pending"
+    },
+    "2612.32243": {
+      "attempts": 0,
+      "first_seen": "2026-12-22",
+      "paper": {
+        "abstract": "Egocentric video offers a source of the real-world manipulation data to train laboratory-oriented embodied models, yet chemical experimentation remains largely absent from existing egocentric datasets. We introduce EgoChem, a dataset of 1,080 egocentric videos spanning 137.8 hours of unscripted chemical work across 17 industrial and academic laboratories. EgoChem provides instance-level visual annotations and hierarchical semantic annotations generated by EgoChemAgent, an annotation framework built on an agent harness that grounds semantic labels in visual evidence, incorporates chemical knowledge as soft constraints, and enforces a mandatory quality-control loop. Expert review of 103 randomly sampled videos yields a strict video-level pass rate of 89.3%. Comparisons with direct prompting and general-purpose agent harnesses, together with component ablations, demonstrate the effectiveness of EgoChemAgent. We further construct EgoChemBench, comprising 2,017 open-ended questions across 14 task types, and evaluate 11 MLLMs on semantic, spatial, and temporal understanding. Our analyses reveal that current MLLMs can infer plausible experimental semantics from contextual cues, but struggle to ground these interpretations in the specific visual and temporal evidence of the recording. Furthermore, we fine-tune Qwen3.5-9B on EgoChem, enabling it to outperform all baselines evaluated on a test set of held-out videos, including GPT-6.1 Sol, and yielding consistent gains on three out-of-domain benchmarks.",
+        "authors": [
+          "Yujie Liu",
+          "Jingyuan Li",
+          "Rui Li",
+          "Xiaoyu Yuan",
+          "Wei Wang",
+          "Zihan Peng",
+          "Yijie Dai",
+          "Yunsong Zhou",
+          "Lei Bai",
+          "Wanli Ouyang",
+          "Peiyu Zhang",
+          "Minting Pan",
+          "Dongzhan Zhou"
+        ],
+        "comments": "Project page: https://ankitala.github.io/EgoChem",
+        "id": "2612.32243",
+        "published": "2026-12-19",
+        "sources": [
+          "arxiv_search"
+        ],
+        "title": "EgoChem: Egocentric Video Dataset and Benchmark for Real-World Chemical Experiment Understanding",
+        "updated": "2026-12-19T14:59:28Z",
+        "url": "https://arxiv.org/abs/2612.32243",
+        "version": 1
+      },
+      "status": "pending"
+    },
+    "2612.32264": {
+      "attempts": 0,
+      "first_seen": "2026-12-22",
+      "paper": {
+        "abstract": "Egocentric videos of hand-object interaction show how people manipulate objects, but recovering temporally consistent 3D trajectories of surface points from them is difficult: monocular depth is ambiguous, hands and objects repeatedly occlude each other, and a hand and the object it holds can move differently even where they touch. General-purpose 4D point trackers decode each query point independently from shared video features. They do not know whether a point lies on the hand or on the object, and they do not use the motion of nearby points when the point itself is hidden. We present HO4RT, a 4D reconstruction framework for egocentric hand-object interaction that addresses both limitations. First, an entity-aware decoder adds a learned hand/object/background embedding to each 3D query, so that a single decoder can predict different motions for adjacent points on different entities. Second, a two-step refinement corrects each predicted position, first with image evidence sampled at the target frame, and then with local SE(3) motion bases fitted to the trajectories of neighboring support points on the same entity. A learned gate controls how much of the motion-based correction is applied, and because the bases are local, no single rigid motion is imposed on an object. HO4RT achieves high-quality motion reconstruction across diverse hand-object interaction scenarios, reducing end-point error by over 10% compared to the baselines while maintaining clear semantic distinctions between hands and objects.",
+        "authors": [
+          "Liang Guo",
+          "Lanbo Xu",
+          "Cheng Wang",
+          "Caigui Jiang"
+        ],
+        "comments": "",
+        "id": "2612.32264",
+        "published": "2026-12-19",
+        "sources": [
+          "arxiv_search"
+        ],
+        "title": "HO4RT: Entity-Aware 4D Reconstruction of Egocentric Hand-Object Interactions",
+        "updated": "2026-12-19T15:13:29Z",
+        "url": "https://arxiv.org/abs/2612.32264",
+        "version": 1
+      },
+      "status": "pending"
+    },
+    "2612.32280": {
+      "attempts": 0,
+      "first_seen": "2026-12-22",
+      "paper": {
+        "abstract": "Learning from human behavior is a scalable route toward dexterous, general-purpose embodied intelligence. However, turning human demonstrations into cross-embodiment robot policies requires capturing the full human-object-scene interaction in a unified metric frame and transferring it across morphologies, which remains challenging with a portable, marker-free setup. We present MiroHOI, a portable, low-cost human-to-robot system that closes this gap built from exocentric stereo cameras and one egocentric stereo camera. Our visual calibration ties the cameras into a single metric world frame without a checkerboard or marker rig, within which we reconstruct whole-body motion, object meshes and trajectories, and scene geometry. A retargeting algorithm then maps the reconstructed human interactions onto robots across embodiments. MiroHOI achieves significant improvement on targetless calibration, multi-view human motion reconstruction, and object tracking. We also show that MiroHOI-generated demonstrations transfer more effectively across humanoids, dexterous hands, and gripper-equipped arms than baselines, raising real-robot success for VLA learning.",
+        "authors": [
+          "Zhouyingcheng Liao",
+          "Kaiyang Ji",
+          "Boran Wang",
+          "Jiting Liu",
+          "Zhen Yuan",
+          "Jun Ma",
+          "Yuyang Yang",
+          "Ruize Yang",
+          "Zijing Yang",
+          "Jianwei Feng",
+          "Yifan Wu",
+          "Huaijin Pi",
+          "Taku Komura",
+          "Wenjia Wang"
+        ],
+        "comments": "",
+        "id": "2612.32280",
+        "published": "2026-12-19",
+        "sources": [
+          "arxiv_search"
+        ],
+        "title": "MiroHOI: From Multi-View Human-Object Interaction to Cross-Embodiment Robot Learning",
+        "updated": "2026-12-19T15:23:18Z",
+        "url": "https://arxiv.org/abs/2612.32280",
+        "version": 1
+      },
+      "status": "pending"
+    },
+    "2612.33332": {
+      "attempts": 0,
+      "first_seen": "2026-12-22",
+      "paper": {
+        "abstract": "Vision-language-action models trained on human demonstrations inevitably inherit human execution timing, creating a timing gap between demonstrated trajectories and robot capabilities. Existing methods either decouple timing adaptation from policy learning or restrict every action within a chunk to a fixed time interval, hindering the balance between execution efficiency and interaction precision. We introduce WeavePace, a flow-matching VLA framework that jointly predicts robot actions and their individual pace, defined as the execution interval between consecutive generated actions. Conditioned on a speed scaling factor, a single policy supports both demonstrated and accelerated execution, speeding up transit phases while preserving or refining temporal resolution during interaction phases without explicit phase classifiers or routers. Because joint action and pace generation entangles broad trajectory progression with fine-grained local adjustments, we integrate a pace-guided multiscale wavelet refinement branch into the pretrained action expert. Decomposing pace and actions into complementary coarse and fine subspaces via Haar wavelets and Alpert multiwavelets, this branch refines the pace estimate first to guide coarse- and fine-scale action corrections at each denoising step. Built upon $π_{0.5}$, WeavePace improves both task success and execution efficiency across LIBERO, Planar and 3D Push-T, MuJoCo fluid pouring, and two real-world manipulation tasks.",
+        "authors": [
+          "Weiqi Li",
+          "Dianye Huang",
+          "Hao Liu",
+          "Mianjie Yu",
+          "Xuantang Xiong",
+          "Guangrun Wang",
+          "Zhongliang Jiang"
+        ],
+        "comments": "",
+        "id": "2612.33332",
+        "published": "2026-12-20",
+        "sources": [
+          "arxiv_search"
+        ],
+        "title": "WeavePace: Multiscale Wavelet Flow for Adaptive Action Pacing in Vision-Language-Action Models",
+        "updated": "2026-12-20T14:42:45Z",
+        "url": "https://arxiv.org/abs/2612.33332",
+        "version": 1
+      },
+      "status": "pending"
+    },
+    "2612.34004": {
+      "attempts": 0,
+      "first_seen": "2026-12-22",
+      "paper": {
+        "abstract": "Scalable pretraining and self-improvement of foundation models are promising approaches to embodied generalization, but current benchmarks rely on abundant task-specific fine-tuning that may mask or even harm generalization. In this work, we decompose embodied generalization into 10 controlled dimensions and introduce EmbodiGrade with three evaluation tracks for few-shot, zero-shot, and in-context learning (ICL). EmbodiGrade includes 568 laboratory tasks (EmbodiGrade-Lab) and 50 real-world work tasks (EmbodiGrade-Real), 95 of them demonstrated, spanning 45 actions over 416 objects, derived from real human activities to help embodied intelligence transfer from the laboratory to the real-world works. In the few-shot track, we fine-tune models on 10 human demonstrations for each of 95 tasks. The zero-shot track provides no demonstrations. In the ICL track, the model observes one human or robot demonstration at test time without updating its parameters. Beyond success rate, EmbodiGrade measures safety score, execution quality, latency, and Inertia-Weighted Displacement Error (IWDE), an open-loop metric that matches closed-loop model rankings with a Pearson correlation of above 0.90 on both simulation and real-robot datasets. Evaluating 21 models in controlled generalization settings, EmbodiGrade-Lab identifies new object positions and actions as the most challenging dimensions, whereas background, camera, and embodiment perturbations are handled comparatively well. EmbodiGrade-Real shows that real-world tasks remain demanding for VLM agents in terms of completion, safety and efficiency. Further, we verify the validity of human-data scaling, whose gains come from visual supervision together with data curation to enlarge the data pool from lower-quality data.",
+        "authors": [
+          "Heqing Yang",
+          "Yang Yi",
+          "Zitong Bai",
+          "Xuanyu Yin",
+          "Fengjiao Chen",
+          "Zhe Tang",
+          "Qi Lv",
+          "Minzhe Niu",
+          "Ziwen Wang",
+          "Xuezhi Cao",
+          "Linjiang Huang",
+          "Si Liu"
+        ],
+        "comments": "41 pages, including supplementary material",
+        "id": "2612.34004",
+        "published": "2026-12-21",
+        "sources": [
+          "arxiv_search"
+        ],
+        "title": "EmbodiGrade: Benchmarking Embodied Generalization from Lab Skills to Real-World Works",
+        "updated": "2026-12-21T04:40:56Z",
+        "url": "https://arxiv.org/abs/2612.34004",
         "version": 1
       },
       "status": "pending"

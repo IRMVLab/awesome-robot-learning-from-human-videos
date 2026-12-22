@@ -88,6 +88,7 @@ We sincerely appreciate these blogs for helping _distill_ and _promote_ our work
 
 #### 2026
 
+- [[arXiv 2026.11](https://arxiv.org/abs/2611.26519)] ACE-Brain-0.7: Learning Execution-Grounded Reasoning for Embodied Agents [Code] [Page]
 - 🤖 [[arXiv 2026.11](https://arxiv.org/abs/2611.17238)] HEIR: Harness Egocentric Intent for Human-Robot Interactions [Code] [[Page](<https://heir-project.github.io/>)]
 - 🤖 [[arXiv 2026.10](https://arxiv.org/abs/2610.30540)] Motion Retargeting with Spatiotemporal Preferences for Humanoid Loco-Manipulation [Code] [Page]
 - 🤖 [[arXiv 2026.10](https://arxiv.org/abs/2610.30136)] Agentic World Action Models [Code] [[Page](<https://agentic-wam.github.io/>)]
@@ -99,6 +100,8 @@ We sincerely appreciate these blogs for helping _distill_ and _promote_ our work
 
 #### 2026
 
+- 🤖 [[arXiv 2026.11](https://arxiv.org/abs/2611.24940)] $Z$-sight: Unifying Vision-Language-Action and Latent World Modeling [Code] [[Page](<https://junjieye.com/Z-sight/>)]
+- 🤖 [[arXiv 2026.11](https://arxiv.org/abs/2611.24836)] DiWALI: Diffusion Policy Learning in World Models via Latent Action Inference from Human and Robot Play [[Code](<https://diwali.cs.uni-freiburg.de/>)] [[Page](<https://diwali.cs.uni-freiburg.de/>)]
 - [[arXiv 2026.11](https://arxiv.org/abs/2611.22151)] EgoHandWAM: Probing the Role of Hand Motion in Egocentric World Action Modeling [Code] [Page]
 - 🤖 [[arXiv 2026.11](https://arxiv.org/abs/2611.16728)] EgoX: Egocentric Cross-Embodiment Manipulation with Embodiment Dreaming [Code] [[Page](<https://egox-dream.github.io/>)]
 - 🤖 [[arXiv 2026.11](https://arxiv.org/abs/2611.13685)] Ego Guidance: Enhancing Robot Policy Learning with Action-Free Human Egocentric Videos [Code] [[Page](<https://llong-cs.github.io/EgoGuidance>)]
@@ -142,6 +145,8 @@ We sincerely appreciate these blogs for helping _distill_ and _promote_ our work
 #### 2026
 
 
+- 🤖 [[arXiv 2026.11](https://arxiv.org/abs/2611.26420)] Awaken-HI: Scaling Humanoid Intelligence with Whole-Body Human Experience [Code] [[Page](<https://engineai-robotics.github.io/Awaken-HI>)]
+- 🤖 [[arXiv 2026.11](https://arxiv.org/abs/2611.24940)] $Z$-sight: Unifying Vision-Language-Action and Latent World Modeling [Code] [[Page](<https://junjieye.com/Z-sight/>)]
 - 🤖 [[arXiv 2026.11](https://arxiv.org/abs/2611.20100)] EgoSwarm: Learning Decentralized Robot Swarm Intelligence from Human Swarm Demonstrations [Code] [[Page](<https://xitong-c.github.io/EgoSwarm_Page/>)]
 - 🤖 [[arXiv 2026.11](https://arxiv.org/abs/2611.17110)] SALA: Semantically Aligned Latent Actions Enable Dual-Axis Scaling of Embodied Foundation Models [Code] [[Page](<https://sala-vla.github.io/>)]
 - 🤖 [[arXiv 2026.11](https://arxiv.org/abs/2611.13685)] Ego Guidance: Enhancing Robot Policy Learning with Action-Free Human Egocentric Videos [Code] [[Page](<https://llong-cs.github.io/EgoGuidance>)]
