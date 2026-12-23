@@ -100,6 +100,8 @@ We sincerely appreciate these blogs for helping _distill_ and _promote_ our work
 
 #### 2026
 
+- 🤖 [[arXiv 2026.11](https://arxiv.org/abs/2611.28732)] Entangle: Scaling Human-Video In-Context World-Action Models across Unseen Tasks and Contexts [Code] [[Page](<https://entangle-robotics.github.io/>)]
+- 🌟 [[arXiv 2026.11](https://arxiv.org/abs/2611.27290)] EgoLAM: Learning Latent Actions from Hand and Head Motion [[Code](<https://github.com/Dzyy123/EgoLAM>)] [[Page](<https://dzyy123.github.io/EgoLAM-Pages/>)]
 - 🤖 [[arXiv 2026.11](https://arxiv.org/abs/2611.24940)] $Z$-sight: Unifying Vision-Language-Action and Latent World Modeling [Code] [[Page](<https://junjieye.com/Z-sight/>)]
 - 🤖 [[arXiv 2026.11](https://arxiv.org/abs/2611.24836)] DiWALI: Diffusion Policy Learning in World Models via Latent Action Inference from Human and Robot Play [[Code](<https://diwali.cs.uni-freiburg.de/>)] [[Page](<https://diwali.cs.uni-freiburg.de/>)]
 - [[arXiv 2026.11](https://arxiv.org/abs/2611.22151)] EgoHandWAM: Probing the Role of Hand Motion in Egocentric World Action Modeling [Code] [Page]
@@ -145,6 +147,7 @@ We sincerely appreciate these blogs for helping _distill_ and _promote_ our work
 #### 2026
 
 
+- 🤖 [[arXiv 2026.11](https://arxiv.org/abs/2611.27171)] Learning from Incomplete Actions: Interval Motion Supervision for Vision-Language-Action Policies [Code] [Page]
 - 🤖 [[arXiv 2026.11](https://arxiv.org/abs/2611.26420)] Awaken-HI: Scaling Humanoid Intelligence with Whole-Body Human Experience [Code] [[Page](<https://engineai-robotics.github.io/Awaken-HI>)]
 - 🤖 [[arXiv 2026.11](https://arxiv.org/abs/2611.24940)] $Z$-sight: Unifying Vision-Language-Action and Latent World Modeling [Code] [[Page](<https://junjieye.com/Z-sight/>)]
 - 🤖 [[arXiv 2026.11](https://arxiv.org/abs/2611.20100)] EgoSwarm: Learning Decentralized Robot Swarm Intelligence from Human Swarm Demonstrations [Code] [[Page](<https://xitong-c.github.io/EgoSwarm_Page/>)]
@@ -191,6 +194,7 @@ We sincerely appreciate these blogs for helping _distill_ and _promote_ our work
 
 #### 2026
 
+- 🤖 [[arXiv 2026.11](https://arxiv.org/abs/2611.28732)] Entangle: Scaling Human-Video In-Context World-Action Models across Unseen Tasks and Contexts [Code] [[Page](<https://entangle-robotics.github.io/>)]
 - 🤖 [[arXiv 2026.11](https://arxiv.org/abs/2611.21908)] From Human Videos to Bimanual Dexterous Manipulation Data: Confidence-Guided RL Refinement of Video Priors [Code] [Page]
 - [[arXiv 2026.11](https://arxiv.org/abs/2611.12879)] Grasping the Future: Joint 3D Hand-Object Forecasting From Internet Videos [Code] [[Page](<https://grasping-the-future.github.io/>)]
 - 🤖 [[arXiv 2026.11](https://arxiv.org/abs/2611.10148)] BATCH: Behavior Alignment for Cross-Embodiment Learning from Humans [Code] [[Page](<https://batch-embodiment.github.io/>)]
