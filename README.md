@@ -100,6 +100,11 @@ We sincerely appreciate these blogs for helping _distill_ and _promote_ our work
 
 #### 2026
 
+- 🤖 [[arXiv 2026.11](https://arxiv.org/abs/2611.32098)] ActiveBridge: Scaling Active Prior for Robots through Egocentric Perception-Interaction Modeling [Code] [Page]
+- 🤖 [[arXiv 2026.11](https://arxiv.org/abs/2611.31822)] G0.7: Scaling Up a Fast World Action Model with Long Context [Code] [[Page](<https://www.galaxea-ai.com/model-g07.html>)]
+- 🤖 [[arXiv 2026.11](https://arxiv.org/abs/2611.30898)] World Models as Native Latent Action Models [Code] [[Page](<https://pawteam-eai.github.io/native-lam/>)]
+- 🤖 [[arXiv 2026.11](https://arxiv.org/abs/2611.30516)] JEPA-ICL: Progress-Aligned Latent Plans for In-Context Robotic Manipulation [Code] [Page]
+- [[arXiv 2026.11](https://arxiv.org/abs/2611.30490)] EgoStudy: How Does Scaling Egocentric Data Affect VLA and WAM Pretraining? [Code] [[Page](<https://puzhenyuan.github.io/EgoStudy-website>)]
 - 🤖 [[arXiv 2026.11](https://arxiv.org/abs/2611.28732)] Entangle: Scaling Human-Video In-Context World-Action Models across Unseen Tasks and Contexts [Code] [[Page](<https://entangle-robotics.github.io/>)]
 - 🌟 [[arXiv 2026.11](https://arxiv.org/abs/2611.27290)] EgoLAM: Learning Latent Actions from Hand and Head Motion [[Code](<https://github.com/Dzyy123/EgoLAM>)] [[Page](<https://dzyy123.github.io/EgoLAM-Pages/>)]
 - 🤖 [[arXiv 2026.11](https://arxiv.org/abs/2611.24940)] $Z$-sight: Unifying Vision-Language-Action and Latent World Modeling [Code] [[Page](<https://junjieye.com/Z-sight/>)]
@@ -147,6 +152,10 @@ We sincerely appreciate these blogs for helping _distill_ and _promote_ our work
 #### 2026
 
 
+- 🤖 [[arXiv 2026.11](https://arxiv.org/abs/2611.32256)] RoboDemo: Reconciling Demonstration Intent and Execution Progress for Long-Horizon Manipulation [Code] [[Page](<https://robodemo-2027.github.io/>)]
+- 🤖 [[arXiv 2026.11](https://arxiv.org/abs/2611.30898)] World Models as Native Latent Action Models [Code] [[Page](<https://pawteam-eai.github.io/native-lam/>)]
+- 🤖 [[arXiv 2026.11](https://arxiv.org/abs/2611.30516)] JEPA-ICL: Progress-Aligned Latent Plans for In-Context Robotic Manipulation [Code] [Page]
+- [[arXiv 2026.11](https://arxiv.org/abs/2611.30490)] EgoStudy: How Does Scaling Egocentric Data Affect VLA and WAM Pretraining? [Code] [[Page](<https://puzhenyuan.github.io/EgoStudy-website>)]
 - 🤖 [[arXiv 2026.11](https://arxiv.org/abs/2611.27171)] Learning from Incomplete Actions: Interval Motion Supervision for Vision-Language-Action Policies [Code] [Page]
 - 🤖 [[arXiv 2026.11](https://arxiv.org/abs/2611.26420)] Awaken-HI: Scaling Humanoid Intelligence with Whole-Body Human Experience [Code] [[Page](<https://engineai-robotics.github.io/Awaken-HI>)]
 - 🤖 [[arXiv 2026.11](https://arxiv.org/abs/2611.24940)] $Z$-sight: Unifying Vision-Language-Action and Latent World Modeling [Code] [[Page](<https://junjieye.com/Z-sight/>)]
@@ -194,6 +203,10 @@ We sincerely appreciate these blogs for helping _distill_ and _promote_ our work
 
 #### 2026
 
+- 🤖 [[arXiv 2026.11](https://arxiv.org/abs/2611.32256)] RoboDemo: Reconciling Demonstration Intent and Execution Progress for Long-Horizon Manipulation [Code] [[Page](<https://robodemo-2027.github.io/>)]
+- 🤖 [[arXiv 2026.11](https://arxiv.org/abs/2611.31822)] G0.7: Scaling Up a Fast World Action Model with Long Context [Code] [[Page](<https://www.galaxea-ai.com/model-g07.html>)]
+- 🤖 [[arXiv 2026.11](https://arxiv.org/abs/2611.30516)] JEPA-ICL: Progress-Aligned Latent Plans for In-Context Robotic Manipulation [Code] [Page]
+- 🤖 [[arXiv 2026.11](https://arxiv.org/abs/2611.30495)] DexDuet: Learning Contact-Preserving Bimanual Dexterity from Human Demonstrations [Code] [[Page](<https://rcl-robotics.github.io/Dexduet.io/>)]
 - 🤖 [[arXiv 2026.11](https://arxiv.org/abs/2611.28732)] Entangle: Scaling Human-Video In-Context World-Action Models across Unseen Tasks and Contexts [Code] [[Page](<https://entangle-robotics.github.io/>)]
 - 🤖 [[arXiv 2026.11](https://arxiv.org/abs/2611.21908)] From Human Videos to Bimanual Dexterous Manipulation Data: Confidence-Guided RL Refinement of Video Priors [Code] [Page]
 - [[arXiv 2026.11](https://arxiv.org/abs/2611.12879)] Grasping the Future: Joint 3D Hand-Object Forecasting From Internet Videos [Code] [[Page](<https://grasping-the-future.github.io/>)]
