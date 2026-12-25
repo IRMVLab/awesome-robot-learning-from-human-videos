@@ -100,6 +100,8 @@ We sincerely appreciate these blogs for helping _distill_ and _promote_ our work
 
 #### 2026
 
+- 🤖 [[arXiv 2026.11](https://arxiv.org/abs/2611.33914)] X-World: Transferring Video Priors to Cross-Embodiment Robot Control [Code] [[Page](<https://logosintelligencelab.github.io/X-World/>)]
+- 🤖 [[arXiv 2026.11](https://arxiv.org/abs/2611.32353)] Any2Act: Scaling In-Context Robot Learning from Heterogeneous Demonstrations [Code] [[Page](<https://any2act.github.io/>)]
 - 🤖 [[arXiv 2026.11](https://arxiv.org/abs/2611.32098)] ActiveBridge: Scaling Active Prior for Robots through Egocentric Perception-Interaction Modeling [Code] [Page]
 - 🤖 [[arXiv 2026.11](https://arxiv.org/abs/2611.31822)] G0.7: Scaling Up a Fast World Action Model with Long Context [Code] [[Page](<https://www.galaxea-ai.com/model-g07.html>)]
 - 🤖 [[arXiv 2026.11](https://arxiv.org/abs/2611.30898)] World Models as Native Latent Action Models [Code] [[Page](<https://pawteam-eai.github.io/native-lam/>)]
@@ -152,6 +154,8 @@ We sincerely appreciate these blogs for helping _distill_ and _promote_ our work
 #### 2026
 
 
+- 🤖 [[arXiv 2026.11](https://arxiv.org/abs/2611.34257)] CamAct: Learning Robotic Manipulation from In-the-Wild Videos via Camera Motion [Code] [Page]
+- 🤖 [[arXiv 2026.11](https://arxiv.org/abs/2611.32260)] EgoLoAF: Learning Humanoid Loco-Manipulation from Egocentric Demonstrations with Hand-Object Affordances [Code] [[Page](<https://egoloaf.github.io/>)]
 - 🤖 [[arXiv 2026.11](https://arxiv.org/abs/2611.32256)] RoboDemo: Reconciling Demonstration Intent and Execution Progress for Long-Horizon Manipulation [Code] [[Page](<https://robodemo-2027.github.io/>)]
 - 🤖 [[arXiv 2026.11](https://arxiv.org/abs/2611.30898)] World Models as Native Latent Action Models [Code] [[Page](<https://pawteam-eai.github.io/native-lam/>)]
 - 🤖 [[arXiv 2026.11](https://arxiv.org/abs/2611.30516)] JEPA-ICL: Progress-Aligned Latent Plans for In-Context Robotic Manipulation [Code] [Page]
@@ -203,6 +207,8 @@ We sincerely appreciate these blogs for helping _distill_ and _promote_ our work
 
 #### 2026
 
+- 🤖 [[arXiv 2026.11](https://arxiv.org/abs/2611.32967)] VidForce: Predicting Force-Aware Articulation by Observing Humans [Code] [[Page](<https://rafaymhddn.github.io/vidforce>)]
+- 🤖 [[arXiv 2026.11](https://arxiv.org/abs/2611.32353)] Any2Act: Scaling In-Context Robot Learning from Heterogeneous Demonstrations [Code] [[Page](<https://any2act.github.io/>)]
 - 🤖 [[arXiv 2026.11](https://arxiv.org/abs/2611.32256)] RoboDemo: Reconciling Demonstration Intent and Execution Progress for Long-Horizon Manipulation [Code] [[Page](<https://robodemo-2027.github.io/>)]
 - 🤖 [[arXiv 2026.11](https://arxiv.org/abs/2611.31822)] G0.7: Scaling Up a Fast World Action Model with Long Context [Code] [[Page](<https://www.galaxea-ai.com/model-g07.html>)]
 - 🤖 [[arXiv 2026.11](https://arxiv.org/abs/2611.30516)] JEPA-ICL: Progress-Aligned Latent Plans for In-Context Robotic Manipulation [Code] [Page]
