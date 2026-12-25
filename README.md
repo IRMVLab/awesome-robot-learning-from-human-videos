@@ -90,6 +90,7 @@ We sincerely appreciate these blogs for helping _distill_ and _promote_ our work
 
 #### 2026
 
+- 🌟🤖 [[arXiv 2026.12](https://arxiv.org/abs/2612.39252)] Ego2Dex: Learning Dexterous Manipulation through Shared Human-Robot Hand Latents [[Code](https://github.com/robbyant-research/Ego2Dex)] [[Page](https://robbyant-research.github.io/Ego2Dex/)]
 - 🌟🤖 [[arXiv 2026.09](https://arxiv.org/abs/2609.00188)] ZimaBlue: Evolving Generalizable World Action Models through Scalable Video Pre-training [[Code](https://github.com/ZimaBlue-WAM/ZimaBlue)] [[Page](https://zimablue-wam.github.io/)]
 - 🌟🤖 [[arXiv 2026.08](https://arxiv.org/abs/2608.27406)] CLAP: Cross-Embodiment Video World Models are Zero-Shot Physical Simulators [[Code](https://github.com/omni-CLAP/clap)] [[Page](https://omni-clap.github.io/)]
 - 🌟🤖 [[arXiv 2026.08](https://arxiv.org/abs/2608.26103)] Zero-WAM: In-Context World-Action Modeling from Human Videos for Open-Ended Task Generalization [[Code](https://github.com/robbyant-research/Zero-WAM)] [[Page](https://robbyant-research.github.io/Zero-WAM/)]
