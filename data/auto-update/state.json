@@ -1,5 +1,5 @@
 {
-  "last_search_date": "2026-12-25",
+  "last_search_date": "2026-12-26",
   "papers": {
     "2610.19330": {
       "assessment": {
@@ -9279,7 +9279,33 @@
       "truncated": false
     },
     "2611.34302": {
-      "attempts": 0,
+      "assessment": {
+        "categories": [
+          {
+            "confidence": 0.99,
+            "id": "wam",
+            "quote": "In response to question I) , we propose the Co-World Model (CoWM), jointly optimized from paired but unsynchronized human and robot streams. CoWM factorizes each observation into a shared object-relation state and an embodiment-private context, and encodes both human and robot motion into a common latent action space. Rather than aligning raw kinematics, we bind action semantics through predicted object effects with two complementary constraints, where an effect-swap loss requires human and robot actions with matched effects to predict compatible object changes, and an action-sensitivity margin rejects nearby actions whose observed effects differ. Together they prevent the shared dynamics from branching on embodiment or degenerating into action-agnostic prediction.",
+            "reason": "人类与机器人数据共同优化共享世界动力学，以潜在动作预测物体变化；结合所引机器人执行证据，属于用于机器人控制的动作条件世界模型，而非通用视频生成。"
+          },
+          {
+            "confidence": 0.99,
+            "id": "icl_vcl",
+            "quote": "Figure 1: Human-video-to-robot zero-shot transfer with the Co-World Model. Given a single unseen human demonstration (top film strip), the robot reasons in a co-constructed latent space where human and robot latent actions are bound to a shared latent world model by their predicted object effects, and grounds the induced plan into executable commands on its own embodiment (bottom film strip), acquiring the skill after watching the person once.",
+            "reason": "属于视频条件学习：单个未见人类示范在执行时提供任务特定条件并引导机器人计划。此处不将视频条件规划称为严格 ICL，也不据此认定存在测试时权重更新。"
+          }
+        ],
+        "code_quote": "",
+        "code_url": null,
+        "decision": "include",
+        "human_data_quote": "We present the Co-World Model (CoWM), a predictive framework jointly optimized from paired yet unsynchronized human and robot streams.",
+        "project_quote": "",
+        "project_url": null,
+        "public_code": false,
+        "real_robot_quote": "Physical-Robot Benchmark. The frozen simulator-selected configuration is deployed on a humanoid with a 7-DoF arm (Platform A) and a table-mounted 6-DoF arm (Platform B), each equipped with a dexterous hand (Figure 4 (a)); the two platforms differ in kinematic structure and mounting, and each runs the same 5 tabletop tasks with 15 trials per task. Test videos are captured in situ and never paired with robot trajectories.",
+        "reason": "所供正文明确说明，人类视觉示范与机器人经验共同训练共享动作条件动力学，并将单个未见人类视频引导的潜在计划转化为机器人命令；符合 WAM 与视频条件学习类别。虽全文截断，但纳入所需的方法及实体机器人实验依据已充分。",
+        "robot_learning_quote": "For grounded execution, a phase-aware receding-horizon controller estimates demonstration progress, projects the inferred human action prior onto the robot action-support density, and translates the resulting latent dynamics into executable robot commands."
+      },
+      "attempts": 1,
       "first_seen": "2026-12-08",
       "paper": {
         "abstract": "Human videos are abundant and cheap to obtain, whereas robot trajectories remain scarce and costly, making zero-shot skill transfer from a single human demonstration an appealing route to scalable robot learning. Existing methods, however, either retarget human-specific geometry or match only static visual goals, and thus stumble over the cross-embodiment dynamics mismatch and the ungrounded action execution. We present the Co-World Model (CoWM), a predictive framework jointly optimized from paired yet unsynchronized human and robot streams. To bridge the cross-embodiment dynamics gap, CoWM disentangles each observation into a shared object-relation state and embodiment-specific context. It aligns latent actions across embodiments using effect-swap and action-sensitivity objectives,such that actions are matched by their predicted effects on the manipulated objects rather than by embodimentdependent kinematics. For grounded execution, a phase-aware receding-horizon controller estimates demonstration progress, projects the inferred human action prior onto the robot action-support density, and translates the resulting latent dynamics into executable robot commands. Extensive experiments in simulation and on two physical robot platforms demonstrate the effectiveness of CoWM, its cross-platform generalizability, and the contribution of each component. See the demo video in the supporting information for details.",
@@ -9304,10 +9330,18 @@
         "url": "https://arxiv.org/abs/2611.34302",
         "version": 1
       },
-      "status": "pending"
+      "rules": "e66506b30f22bcdecc6908b76c3bcd2fca5464fa5a41550ce260f6cb13e0a0bb",
+      "source_url": "https://arxiv.org/html/2611.34302v1",
+      "status": "accepted",
+      "truncated": true
     },
     "2611.34489": {
-      "attempts": 0,
+      "assessment": {
+        "categories": [],
+        "decision": "exclude",
+        "reason": "所述贡献是相机佩戴者识别、分割与相互定位，而非从人类视觉示范学习机器人技能。原文明确任务为：“The readout of Sec. 4.1 identifies the wearer and locates both cameras from the predicted pose, and segments the wearer by ranking SAM 3 proposals.” 未提供人类视觉数据用于机器人技能学习、规划或控制的证据；测试时适应也未建立与机器人技能的联系，因此不符合范围及任何指定类别。"
+      },
+      "attempts": 1,
       "first_seen": "2026-12-08",
       "paper": {
         "abstract": "A first-person (ego) image reveals what a camera sees, but not who or what carries it. Given a synchronized third-person (exo) image, camera wearer identification asks who is ego: which candidate carries the ego camera? We extend this task beyond humans to robots, vehicles, animals, and drones, and broaden its spatial scope (where is ego) from selecting a provided candidate mask to wearer segmentation with absence prediction and mutual camera localization across ego-exo views. We introduce FindEgo-1M, comprising 1.16M real and simulated ego-exo pairs across 12 wearer types, 17 domains, and 111 test settings. Our approach exploits a geometric relation: the ego camera's projection into the exo image, i.e., the epipole, lies on or near its wearer. We introduce EgoRay-ZS, the first method to turn a frozen feed-forward 3D reconstruction model, VGGT-$Ω$, into a training-free solution for wearer identification and segmentation. Its geometric readout ranks candidate masks or segmentation proposals by angular offset and distance to the ego camera, while the relative pose provides mutual camera directions. We then develop the full EgoRay model through pose-supervised training on FindEgo-1M and label-free test-time adaptation constrained by candidate masks. Without task-specific training, EgoRay-ZS achieves 78.0% identification accuracy on TF2023's original labels, versus 52.9% reported for the dataset-trained PEN. On FindEgo-1M, EgoRay achieves state-of-the-art chance-corrected accuracy of 87.1 and 77.7 on seen and unseen settings. On matched queries, EgoRay also outperforms GPT-6 Astra by 31.6 and 21.3 points on seen and unseen settings, respectively, while running $18\\times$ faster. Data, code, and models have been released at https://travor278.github.io/EgoRay/ .",
@@ -9331,10 +9365,18 @@
         "url": "https://arxiv.org/abs/2611.34489",
         "version": 2
       },
-      "status": "pending"
+      "rules": "e66506b30f22bcdecc6908b76c3bcd2fca5464fa5a41550ce260f6cb13e0a0bb",
+      "source_url": "https://arxiv.org/html/2611.34489v2",
+      "status": "rejected",
+      "truncated": true
     },
     "2611.34671": {
-      "attempts": 0,
+      "assessment": {
+        "categories": [],
+        "decision": "exclude",
+        "reason": "所述方法基于已有机器人片段构建配对视频，并通过程序化仿真生成机器人训练示范；未提供使用人类自身动作视频或人类视觉示范学习机器人技能的证据。原文明确写道：“Coding agents both construct aligned real--proxy video pairs from existing robot episodes to train a video renderer and write executable interaction programs to generate new demonstrations.” 机器人示范不能等同于人类视觉示范，因此不符合纳入范围，也不分配类别。"
+      },
+      "attempts": 1,
       "first_seen": "2026-12-08",
       "paper": {
         "abstract": "Scaling robot learning requires demonstrations that combine realistic visual observations with reliable action supervision. Simulation-based synthesis faces a substantial visual gap relative to real environments, while video-only generation struggles to maintain physically consistent interactions and provide aligned action labels. We present DemoFoundry, an automated framework that couples coding agents with generative rendering to synthesize photorealistic and physically grounded robot demonstrations. Coding agents both construct aligned real--proxy video pairs from existing robot episodes to train a video renderer and write executable interaction programs to generate new demonstrations. Given a scene reference and task instruction, an agent reconstructs task-relevant geometry and writes a control program without requiring target-task human demonstrations. Program execution in a physics simulator produces proxy videos with aligned robot states and actions. The video renderer translates these proxy videos into scene-consistent, photorealistic observations, reducing the need for detailed appearance modeling in each scene. Automated task-execution checks select successful trajectories for rendering and policy learning. Experiments show improved visual quality and action--video consistency. Policies trained on the generated demonstrations outperform raw-simulation training and approach the performance of training on an equal number of real demonstrations.",
@@ -9357,10 +9399,18 @@
         "url": "https://arxiv.org/abs/2611.34671",
         "version": 1
       },
-      "status": "pending"
+      "rules": "e66506b30f22bcdecc6908b76c3bcd2fca5464fa5a41550ce260f6cb13e0a0bb",
+      "source_url": "https://arxiv.org/html/2611.34671v1",
+      "status": "rejected",
+      "truncated": true
     },
     "2611.34675": {
-      "attempts": 0,
+      "assessment": {
+        "categories": [],
+        "decision": "exclude",
+        "reason": "已提供的方法说明将 Code+ICL 的视觉示范明确为机器人训练轨迹，而非人类执行技能的视觉示范：“Frames similar to the current views are selected from both cameras and given with the recorded robot state and action at each frame.” 实验中的人工示范则明确为遥操作：“Teleop denotes human demonstrations; Auto denotes automatically collected demonstrations.” 因此不能将机器人视频条件输入或人工遥操作归为本范围要求的人类视觉示范；未发现满足该条件的类别贡献。"
+      },
+      "attempts": 1,
       "first_seen": "2026-12-08",
       "paper": {
         "abstract": "Robots should adapt to unfamiliar environments and acquire new skills through interaction, then execute those skills efficiently with practice. Vision-language-action policies provide efficient control, but often need additional human demonstrations to handle unfamiliar settings; reasoning agents can discover solutions using broad prior knowledge and robot-control APIs, but repeated deliberation and repair are costly. Inspired by human learning through reasoning and practice, we propose RoboEvo$^2$, a framework for recursive harness-policy co-evolution. In Policy-to-Harness (P2H) evolution, policy failures guide a coding agent to search complementary Code, Code+ICL, and Code+Policy routes, consolidating verified solutions into reusable skills, routing strategies, and experience memory. In Harness-to-Policy (H2P) evolution, verified trajectories provide supervised training, while Counterfactual Preference Distillation (CPD) teaches the policy to favor successful corrections over failures from the same starting state. The improved policy provides stronger motor skills for subsequent search, while its remaining failures redirect harness evolution, closing the reciprocal loop. Through recursive co-evolution without additional human demonstrations, RoboEvo$^2$ improves standalone success from 11.0% to 84.1% and hybrid success from 30.4% to 90.5% on LIBERO-PRO, with similar gains and reduced agentic costs on RoboTwin C2R. Further experiments demonstrate autonomous task acquisition, cross-embodiment harness transfer, and 95.0% hybrid success on the Unitree G1-D. Our models and code will be publicly released.",
@@ -9389,10 +9439,18 @@
         "url": "https://arxiv.org/abs/2611.34675",
         "version": 1
       },
-      "status": "pending"
+      "rules": "e66506b30f22bcdecc6908b76c3bcd2fca5464fa5a41550ce260f6cb13e0a0bb",
+      "source_url": "https://arxiv.org/html/2611.34675v1",
+      "status": "rejected",
+      "truncated": true
     },
     "2611.34884": {
-      "attempts": 0,
+      "assessment": {
+        "categories": [],
+        "decision": "review",
+        "reason": "文中明确将生成的人体交互先验用于机器人接触规划，并报告实体机器人实验；但训练数据仅明确描述为三维人体、手及物体运动，规划器看到的是生成交互的渲染关键帧，尚不能确认实际使用了人类视频或人类视觉示范。不能仅凭三维运动数据及其渲染认定满足视觉数据范围，需核实后再分类。"
+      },
+      "attempts": 1,
       "first_seen": "2026-12-08",
       "paper": {
         "abstract": "Dexterity is, at its core, finger-level control, yet existing dexterous manipulation and human-object interaction (HOI) generation methods rarely let one specify how an interaction is performed: five-fingered hands are often reduced to grippers, or finger usage is copied from individual human demonstrations. We present FineDex, a framework that makes finger-level intent both expressible and executable. FineDex learns coordinated human body, hand, and object motions that follow fine-grained instructions on hand selection, individual fingers, and contacts with articulated objects. To bridge generation and execution, FineDex leverages generated interactions as actionable priors for an agent that discovers physically feasible contact strategies through practice in a physics-based digital twin. By adapting at test time without per-instance retraining, FineDex generalizes across fine-grained instructions and object configurations. Experiments demonstrate state-of-the-art HOI generation quality and fine-grained controllability, substantial improvements in dexterous manipulation success, and successful deployment on a real dexterous humanoid robot.",
@@ -9418,10 +9476,18 @@
         "url": "https://arxiv.org/abs/2611.34884",
         "version": 1
       },
-      "status": "pending"
+      "rules": "e66506b30f22bcdecc6908b76c3bcd2fca5464fa5a41550ce260f6cb13e0a0bb",
+      "source_url": "https://arxiv.org/html/2611.34884v1",
+      "status": "review",
+      "truncated": false
     },
     "2611.34936": {
-      "attempts": 0,
+      "assessment": {
+        "categories": [],
+        "decision": "review",
+        "reason": "已提供机器人策略学习和实机部署证据，但未明确证明实验实际使用了人类视频或视觉示范：模板来自 OakInk 和 ARCTIC，并不足以确定使用的是视觉数据而非三维姿态或动作捕捉。视频帧仅被列为可选任务来源，不能作为实际使用证据。现有文本也不足以支持任一指定类别；全文被截断，需复核数据来源及任务构建细节。"
+      },
+      "attempts": 1,
       "first_seen": "2026-12-08",
       "paper": {
         "abstract": "Synthesizing diverse dexterous manipulation policies is challenging: existing simulation-based approaches rely on human demonstrations which are difficult to scale, or use generic reward functions, which provide limited control over the hand-object interactions. We propose DexLink, which addresses these limitations by synthesizing diverse dexterous behaviors from sparse, reusable hand-object interaction templates. Given key task waypoints, DexLink retargets static interaction templates to target objects using an optimization that preserves spatial hand-object relationships. It then links the retargeted poses into an approximate reference trajectory and uses residual reinforcement learning to refine this reference into a closed-loop policy in simulation. Experiments spanning single-hand, bimanual, articulated, and dynamic tasks demonstrate that DexLink provides fine-grained control over task timing, grasp types, and high-level execution. The modular interaction templates transfer reliably across object scales, instances, and categories; without object-specific human demonstrations, the framework also matches the performance of dense reference-tracking methods. Finally, zero-shot deployment of policies trained purely in simulation shows promise for the simulation-based framework.",
@@ -9442,10 +9508,18 @@
         "url": "https://arxiv.org/abs/2611.34936",
         "version": 1
       },
-      "status": "pending"
+      "rules": "e66506b30f22bcdecc6908b76c3bcd2fca5464fa5a41550ce260f6cb13e0a0bb",
+      "source_url": "https://arxiv.org/html/2611.34936v1",
+      "status": "review",
+      "truncated": true
     },
     "2611.35119": {
-      "attempts": 0,
+      "assessment": {
+        "categories": [],
+        "decision": "exclude",
+        "reason": "已提供的主要方法与实验未建立人类视觉示范到机器人技能学习或控制的联系。论文明确将贡献定位为感知：“We introduce SCALE4D, a unified feedforward model that predicts metric 3D geometry and trajectories from single- or multiview videos, with optional camera conditioning.” 机器人数据上的评估也是轨迹跟踪：“DROID trajectories track sampled robot surfaces using recorded forward kinematics, with visibility determined by mesh occlusion and SAM3 [ 4 ] foreground masks.” 未见动作条件动力学、机器人规划或动作策略的实际贡献，不符合所列类别；不能将视频几何预测或相机条件输入视为机器人视频条件技能学习。"
+      },
+      "attempts": 1,
       "first_seen": "2026-12-08",
       "paper": {
         "abstract": "Metric 3D geometry and motion are essential for embodied reasoning. Yet existing feedforward 4D models underuse synchronized views and calibrated cameras available to embodied systems. We introduce SCALE4D, a unified feedforward model that predicts metric 3D geometry and trajectories from single- or multiview videos, with optional camera conditioning. A shared point-query representation integrates spatiotemporal attention and cross-view fusion, while metric camera positional encoding incorporates calibrated geometry without compromising physical scale. Geometry-preserving scale augmentation encourages the model to use camera baselines for metric prediction. Beyond supervised learning, SCALE4D's flexible camera conditioning enables asymmetric self-training, where stronger camera-conditioned predictions supervise RGB-only inference on unlabeled videos. Across egocentric and robotic benchmarks, SCALE4D achieves strong metric tracking and depth without ground-truth scale alignment. We further demonstrate zero-shot generalization to larger numbers of views, with performance continuing to improve beyond the maximum of three views seen during training.",
@@ -9474,10 +9548,18 @@
         "url": "https://arxiv.org/abs/2611.35119",
         "version": 1
       },
-      "status": "pending"
+      "rules": "e66506b30f22bcdecc6908b76c3bcd2fca5464fa5a41550ce260f6cb13e0a0bb",
+      "source_url": "https://arxiv.org/html/2611.35119v1",
+      "status": "rejected",
+      "truncated": true
     },
     "2611.35306": {
-      "attempts": 0,
+      "assessment": {
+        "categories": [],
+        "decision": "exclude",
+        "reason": "人类操作视频用于点跟踪基准评测，未证明其用于机器人技能学习或控制。机器人单次示范模仿明确使用遥操作录制的示范，不能视为人类视觉示范；因此不满足范围要求，也无符合要求的类别。"
+      },
+      "attempts": 1,
       "first_seen": "2026-12-08",
       "paper": {
         "abstract": "Point trackers turn video into motion trajectories that robotic systems can rely on to learn from demonstrations and guide their manipulation. However, we find that off-the-shelf trackers with strong performance on established benchmarks struggle with the varied interactions and viewpoints of real-world manipulation. To address this gap, we introduce RoboTrack, a benchmark and training suite for point tracking in robotic manipulation. Our benchmark, RoboTrack-Bench, contains 307 real-world clips with 2,522 human-annotated tracks covering four robot embodiments and human manipulation from exocentric and egocentric views. Evaluation shows that many existing trackers achieve lower scores on RoboTrack-Bench than on prior robotics benchmarks, with even the strongest baseline achieving only 63.9 Average Jaccard (AJ), compared with 85.5 on RGB-Stacking and 70.5 on RoboTAP. To improve tracking in robotic manipulation, we extend the MolmoSpaces simulator to generate RoboTrack-15M, a synthetic training set of manipulation-aligned point tracks. We find that fine-tuning on this data improves RoboTrack-Bench by up to 2.1 AJ without hurting general-video tracking and yields state-of-the-art results on all robotics benchmarks, reaching 66.0 AJ on RoboTrack-Bench. Lastly, we demonstrate how point tracking can be applied to a realistic robotics task in a wet lab setting. Using point tracks from our fine-tuned tracker, a robot can transfer liquid between two vials in 17 of 20 trials despite occlusions, compared with at most 8 for flow- and mask-based alternatives.",
@@ -9503,10 +9585,33 @@
         "url": "https://arxiv.org/abs/2611.35306",
         "version": 2
       },
-      "status": "pending"
+      "rules": "e66506b30f22bcdecc6908b76c3bcd2fca5464fa5a41550ce260f6cb13e0a0bb",
+      "source_url": "https://arxiv.org/html/2611.35306v2",
+      "status": "rejected",
+      "truncated": true
     },
     "2611.35328": {
-      "attempts": 0,
+      "assessment": {
+        "categories": [
+          {
+            "confidence": 0.99,
+            "id": "icl_vcl",
+            "quote": "The motion reference specifies the intended behavior, while proprioception and egocentric point clouds provide feedback for its execution. The same frozen policy follows new MoCap or video-derived references without fine-tuning or human corrections.",
+            "reason": "属于视频条件控制（video conditioning）：视频提取的运动参考指定待执行行为，冻结策略结合感知反馈执行，无测试时权重更新；不将这种参考轨迹条件控制称为严格ICL。"
+          }
+        ],
+        "code_quote": "",
+        "code_url": null,
+        "decision": "include",
+        "human_data_quote": "We record monocular RGB videos of human demonstrators in everyday scenes, and extract reference trajectories with GVHMR [ 39 ] as described in Sec. 3.3 .",
+        "project_quote": "Project website: https://virgo-humanoid.github.io/.",
+        "project_url": "https://virgo-humanoid.github.io/",
+        "public_code": false,
+        "real_robot_quote": "4 Real-World Experiments Experimental setup. Our experiments deploy a 29-DoF Unitree G1 humanoid equipped with boxing gloves. Perception is provided by an Intel RealSense D435i. All policy inference runs on the robot’s onboard NVIDIA Jetson Orin NX with 16 GB of memory. We evaluate each task by having the robot follow the supplied reference trajectory.",
+        "reason": "论文实际采集人类单目视频并提取参考轨迹，用冻结策略执行机器人搬运任务，符合人类视觉示范与机器人控制的关联要求；应归入视频条件控制，而非仅基于动作捕捉数据的训练。",
+        "robot_learning_quote": "Figure 6 shows the human videos and the corresponding robot executions: the robot reproduces the demonstrator’s walking direction, turn, and two-handed object hold, using the same frozen student and conditioning interface as for MoCap references."
+      },
+      "attempts": 1,
       "first_seen": "2026-12-08",
       "paper": {
         "abstract": "A key open challenge in humanoid robotics is learning a single policy that autonomously performs diverse whole-body interactions using onboard perception. Existing motion trackers often lack visual feedback, whereas perceptive policies typically specialize in individual task families. Contact-rich robot data remains costly to collect. We introduce VIRGO, a visual sim-to-real framework that learns diverse interactions from human demonstrations without teleoperated robot training data. Our approach trains state-based Reinforcement Learning (RL) experts on retargeted motion-capture (MoCap) trajectories and distills them into one reference-conditioned visuomotor diffusion policy through mixed Behavior Cloning (BC) and online DAgger. The resulting policy follows MoCap or video-derived references, using egocentric visual feedback to maintain the intended interaction in a closed loop. Experiments span moving-object interaction, climbing, and sitting, with a mean trajectory completion ratio of 0.828 on held-out object-interaction references, outperforming the evaluated deployable baselines. The same frozen policy transfers zero-shot to a Unitree G1 across human references and scene variations, without task-specific fine-tuning. Project website: https://virgo-humanoid.github.io/.",
@@ -9531,10 +9636,18 @@
         "url": "https://arxiv.org/abs/2611.35328",
         "version": 1
       },
-      "status": "pending"
+      "rules": "e66506b30f22bcdecc6908b76c3bcd2fca5464fa5a41550ce260f6cb13e0a0bb",
+      "source_url": "https://arxiv.org/html/2611.35328v1",
+      "status": "accepted",
+      "truncated": true
     },
     "2611.35750": {
-      "attempts": 0,
+      "assessment": {
+        "categories": [],
+        "decision": "exclude",
+        "reason": "本文使用四足机器人自主采集的视觉地点识别数据，而非人类视觉示范；未提供利用人类视频学习或控制机器人技能的证据，不符合范围或任一类别。采集来源见 real_robot_quote。"
+      },
+      "attempts": 1,
       "first_seen": "2026-12-08",
       "paper": {
         "abstract": "Visual place recognition (VPR) is a core problem in robot navigation, yet indoor VPR remains under-studied even as mobile robots proliferate indoors. Reliable metric ground truth is a major practical obstacle: GNSS is generally unavailable indoors, while motion capture is typically limited to instrumented areas. Existing indoor VPR benchmarks include long-term revisits under varying lighting, but offer limited support for studying paired sessions under light and dark conditions separately from scene changes. We present LAPSE, an indoor VPR benchmark collected autonomously by a quadruped with an egocentric camera across five everyday scenes, four with separate traversals under light and dark conditions, plus a corridor recorded only under the light condition. Ground-truth poses are obtained by relocalizing every traverse to a prior LiDAR map of its scene; trajectory accuracy is assessed against an independent AprilTag reference in one room-scale area. Across thirteen methods spanning 2016--2026, results are tightly clustered for same-scene, same-condition retrieval, whereas light-to-dark cross-session retrieval has lower accuracy and more than twice the between-method spread. The scene and lighting-condition axes further support a continual VPR benchmark in which environments and lighting conditions arrive in sequence. The dataset and evaluation code will be released.",
@@ -9559,10 +9672,18 @@
         "url": "https://arxiv.org/abs/2611.35750",
         "version": 1
       },
-      "status": "pending"
+      "rules": "e66506b30f22bcdecc6908b76c3bcd2fca5464fa5a41550ce260f6cb13e0a0bb",
+      "source_url": "https://arxiv.org/html/2611.35750v1",
+      "status": "rejected",
+      "truncated": false
     },
     "2611.35808": {
-      "attempts": 0,
+      "assessment": {
+        "categories": [],
+        "decision": "exclude",
+        "reason": "方法明确使用CORE4D动作捕捉序列进行重定向和策略学习，未建立人类视频或视觉示范参与本方法的证据；相关人类视频方法仅在相关工作中出现。动作捕捉参考条件化不等于视频条件化，亦无符合agent、wam或vla类别的贡献证据。"
+      },
+      "attempts": 1,
       "first_seen": "2026-12-08",
       "paper": {
         "abstract": "Human--humanoid collaborative carrying requires establishing contact for lifting, maintaining it during carrying, and releasing it after placing. Existing approaches either rely on model-based pipelines with hand-crafted subtasks and per-subtask contact constraints, or learn only lifting or carrying with pre-established robot--object contact. To enable lifting--carrying--placing behavior from an initially unheld object without hand-crafted subtasks, we propose COACT, a contact-guided motion tracking framework that learns a single policy from human--object--human demonstrations, with demonstrated contact as explicit guidance for both retargeting and policy learning. We first introduce COACT-Retarget, a contact-guided dynamic retargeting method that converts imperfect human demonstrations into dynamically feasible references with stable hand--object contact and minimal penetration. Building on these high-quality trajectories, we further propose COACT-Policy, a closed-loop collaborative policy learning procedure that couples COACT-Partner, a physical co-actuating partner, with a single humanoid policy through shared object dynamics. Contact labels guide partner assistance and humanoid contact behavior, enabling the policy to learn contact transitions, whole-body coordination, load sharing, and adaptation across multiple objects and motions. In simulation, the policy completes the full lifting--carrying--placing sequence on 83.86% of the training references and achieves 46.78% under large initial object-pose perturbations, outperforming policies trained on other retargeting references in both settings. On real hardware, the same policy achieves 76.67% success over 120 trials across 7 objects and 12 lifting--carrying--placing sequences.",
@@ -9584,10 +9705,33 @@
         "url": "https://arxiv.org/abs/2611.35808",
         "version": 1
       },
-      "status": "pending"
+      "rules": "e66506b30f22bcdecc6908b76c3bcd2fca5464fa5a41550ce260f6cb13e0a0bb",
+      "source_url": "https://arxiv.org/html/2611.35808v1",
+      "status": "rejected",
+      "truncated": false
     },
     "2611.35934": {
-      "attempts": 0,
+      "assessment": {
+        "categories": [
+          {
+            "confidence": 0.99,
+            "id": "vla",
+            "quote": "Comparison with Real-world Data. Across the five tasks, our method achieves an average success rate of 57%, comparable to the 52% obtained with real-robot demonstrations. These results demonstrate that multi-view robot demonstrations synthesized from egocentric human data can provide effective supervision for downstream VLA training.",
+            "reason": "人类第一人称视觉数据经转换后实际用于下游VLA策略训练，并有操作任务成功率验证；贡献属于支持VLA训练的人类示范转换方法，而非仅使用视觉语言模型进行感知或规划。"
+          }
+        ],
+        "code_quote": "",
+        "code_url": null,
+        "decision": "include",
+        "human_data_quote": "Given the trained multi-view video generation model, we develop an end-to-end system for synthesizing robot demonstrations from VR-collected human data, as illustrated in Figure 3 . Human demonstrations are captured using PICO 4 Ultra [ 50 ] and its spatial computing SDK [ 49 ] , providing stereo RGB videos with calibrated camera poses.",
+        "project_quote": "Hao Dong Email: hwfan25@stu.pku.edu.cn hao.dong@pku.edu.cn https://egomirror.github.io/ Affiliation: CFCS, School of Computer Science, Peking University Affiliation: QYRO Abstract",
+        "project_url": "https://egomirror.github.io/",
+        "public_code": false,
+        "real_robot_quote": "Hardware. We deploy our policies on the Agibot Genie G1 robot, equipped with a RealSense D455 head camera and two D405 wrist cameras.",
+        "reason": "论文实际将第一人称人类视频转换为带动作的多视角机器人示范，用于训练并实机评估VLA策略，符合人类视觉示范参与机器人学习的范围及VLA类别。",
+        "robot_learning_quote": "Experiments on five real-world manipulation tasks show that policies trained on 50 converted human demonstrations per task achieve a 57% average success rate, comparable to 52% with the same number of real-robot demonstrations."
+      },
+      "attempts": 1,
       "first_seen": "2026-12-08",
       "paper": {
         "abstract": "General-purpose robot learning requires diverse demonstration data, yet collecting such data on physical robots is costly. Egocentric human videos offer a scalable alternative, but converting them into robot demonstrations remains challenging due to the observation gap between human egocentric views and multi-view robotic observations. To bridge this gap, we propose EgoMirror, a framework that converts egocentric human demonstrations into multi-view robot demonstrations. Our multi-view video generation model jointly generates head and wrist videos conditioned on shared 4D scene geometry, robot renderings, and human hand poses. To train this model without collecting human-robot paired data, we construct paired supervision through reverse synthesis, retargeting robot gripper motions into diverse human hand poses and reconstructing 4D scenes. We further develop an end-to-end system that converts VR-collected human videos into multi-view robot demonstrations with robot actions. Experiments on five real-world manipulation tasks show that policies trained on 50 converted human demonstrations per task achieve a 57% average success rate, comparable to 52% with the same number of real-robot demonstrations. Further experiments on spatial and texture editing highlight the potential of EgoMirror for generating diverse robot demonstrations.",
@@ -9613,7 +9757,10 @@
         "url": "https://arxiv.org/abs/2611.35934",
         "version": 2
       },
-      "status": "pending"
+      "rules": "e66506b30f22bcdecc6908b76c3bcd2fca5464fa5a41550ce260f6cb13e0a0bb",
+      "source_url": "https://arxiv.org/html/2611.35934v2",
+      "status": "accepted",
+      "truncated": true
     },
     "2611.35954": {
       "attempts": 0,
@@ -15333,6 +15480,35 @@
       },
       "status": "pending"
     },
+    "2612.40532": {
+      "attempts": 0,
+      "first_seen": "2026-12-26",
+      "paper": {
+        "abstract": "We present WEDex, a real-world benchmark in which frontier models control a bimanual robot with two five-fingered hands. Every model uses the same harness: at each decision it sees three camera images and a text state report and answers with tool calls that locate points, move the arms and shape the hands. We evaluate seven models, each at its provider's high reasoning setting, on 33 tasks in 4,305 trials, and a human judge scores every trial against a rubric of steps. With the full harness the best model, GPT-6.3 Astra, succeeds in 45.2% of its trials and the weakest in 4.8%. Success does not hold up across repeated trials: the best model solves 22 tasks at least once but only 5 in all ten. Over 40% of full-harness trials complete no rubric step, and those that get further most often stall where a held object has to act on another, such as a key entering a lock. When models declare a task done, Claude Opus 5.5 is wrong in 14 of 33 cases, Gemini 4 Neon and GPT-6.3 Astra in only 3% and 5%. On 19 core tasks, removing depth perception does not lower success; removing calibration as well lowers it by 10.8 percentage points, and removing the library of hand postures lowers it by 6.8 points on average, though not for the best model. Three of the models also ran at lower and higher reasoning settings, in 1,045 more trials: at their highest settings two of them spend most of their trial time waiting for replies and succeed less often. Task cards, trial videos and the data behind each chart are on the project blog (https://worldengine.ai/wedex/), and the harness code is available at https://github.com/worldEngineDev/WEDex-Harness.",
+        "authors": [
+          "WorldEngine AI Inc.",
+          ":",
+          "Boqian Li",
+          "Changhao Song",
+          "Jieyu Zhao",
+          "Haonan Chang",
+          "Jiawei Yang",
+          "Di Huang",
+          "Yue Wang"
+        ],
+        "comments": "40 pages",
+        "id": "2612.40532",
+        "published": "2026-12-24",
+        "sources": [
+          "huggingface_daily"
+        ],
+        "title": "WEDex: Can Frontier Models Control Two Dexterous Hands in the Real World?",
+        "updated": "2026-12-24T07:56:50Z",
+        "url": "https://arxiv.org/abs/2612.40532",
+        "version": 1
+      },
+      "status": "pending"
+    },
     "2612.40583": {
       "attempts": 0,
       "first_seen": "2026-12-25",
@@ -15495,6 +15671,32 @@
         "title": "ORIGIN-0: Embracing Action-Centric Physical AI Pretraining",
         "updated": "2026-12-24T11:18:07Z",
         "url": "https://arxiv.org/abs/2612.40796",
+        "version": 1
+      },
+      "status": "pending"
+    },
+    "2612.40954": {
+      "attempts": 0,
+      "first_seen": "2026-12-26",
+      "paper": {
+        "abstract": "Embodied AI policies are increasingly capable, but their growing computational demands strain robots' limited onboard compute and energy budgets. Improving efficiency requires a systematic understanding of execution costs and bottlenecks. Yet existing evaluations (1) lack comparable measurement, (2) overlook co-execution interference between high-level policies and low-level control, and (3) often use inference metrics as a proxy for task-level efficiency. As a result, published efficiency numbers are hard to compare and hide control delays and task costs. We present EmbodiedPerf, a benchmark suite and methodology for comparable, interference-aware, and task-grounded efficiency evaluation. It covers manipulation, whole-body control, and co-execution across diverse task suites, runtimes, and server and edge platforms. Its unified contract standardizes inference- and task-level latency and energy measurements alongside task outcomes. Characterizing these workloads reveals insights that guide two applications: a performance model linking operator- and inference-level costs to task efficiency, and Policy Backbone, a runtime that coordinates policies on a shared GPU. Given measured call and action counts, the model captures the effects of four optimizations with task-latency and energy errors within 11.2% and 3.1%. Relative to uncoordinated co-execution on the same backends, Policy Backbone reduces control P99 response time by up to $5.8\\times$ on Jetson Thor, $3.0\\times$ on H100, and $2.8\\times$ on Jetson Orin, and raises a humanoid controller's landing success in closed-loop simulation from 28 to 47 of 50 trials. Together, EmbodiedPerf and its applications provide a common basis for measuring, understanding, and improving the efficiency of embodied AI systems. Project page: https://wan-research-group.github.io/EmbodiedPerf/.",
+        "authors": [
+          "Yichong Zhang",
+          "Jiayi Qian",
+          "Yanxiang Zhu",
+          "Zizhuo Wang",
+          "Jason Jabbour",
+          "Zishen Wan"
+        ],
+        "comments": "16 pages, 12 figures, 9 tables",
+        "id": "2612.40954",
+        "published": "2026-12-24",
+        "sources": [
+          "huggingface_daily"
+        ],
+        "title": "From Policies to Systems: Characterizing and Optimizing Embodied AI Execution with EmbodiedPerf",
+        "updated": "2026-12-24T13:13:48Z",
+        "url": "https://arxiv.org/abs/2612.40954",
         "version": 1
       },
       "status": "pending"

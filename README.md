@@ -100,6 +100,7 @@ We sincerely appreciate these blogs for helping _distill_ and _promote_ our work
 
 #### 2026
 
+- 🤖 [[arXiv 2026.11](https://arxiv.org/abs/2611.34302)] Co-World Model for Human-Video-to-Robot Transfer via Co-Constructed Shared Latent Dynamics [Code] [Page]
 - 🤖 [[arXiv 2026.11](https://arxiv.org/abs/2611.33914)] X-World: Transferring Video Priors to Cross-Embodiment Robot Control [Code] [[Page](<https://logosintelligencelab.github.io/X-World/>)]
 - 🤖 [[arXiv 2026.11](https://arxiv.org/abs/2611.32353)] Any2Act: Scaling In-Context Robot Learning from Heterogeneous Demonstrations [Code] [[Page](<https://any2act.github.io/>)]
 - 🤖 [[arXiv 2026.11](https://arxiv.org/abs/2611.32098)] ActiveBridge: Scaling Active Prior for Robots through Egocentric Perception-Interaction Modeling [Code] [Page]
@@ -154,6 +155,7 @@ We sincerely appreciate these blogs for helping _distill_ and _promote_ our work
 #### 2026
 
 
+- 🤖 [[arXiv 2026.11](https://arxiv.org/abs/2611.35934)] EgoMirror: Generating Multi-View Robot Demonstrations from Egocentric Data [Code] [[Page](<https://egomirror.github.io/>)]
 - 🤖 [[arXiv 2026.11](https://arxiv.org/abs/2611.34257)] CamAct: Learning Robotic Manipulation from In-the-Wild Videos via Camera Motion [Code] [Page]
 - 🤖 [[arXiv 2026.11](https://arxiv.org/abs/2611.32260)] EgoLoAF: Learning Humanoid Loco-Manipulation from Egocentric Demonstrations with Hand-Object Affordances [Code] [[Page](<https://egoloaf.github.io/>)]
 - 🤖 [[arXiv 2026.11](https://arxiv.org/abs/2611.32256)] RoboDemo: Reconciling Demonstration Intent and Execution Progress for Long-Horizon Manipulation [Code] [[Page](<https://robodemo-2027.github.io/>)]
@@ -207,6 +209,8 @@ We sincerely appreciate these blogs for helping _distill_ and _promote_ our work
 
 #### 2026
 
+- 🤖 [[arXiv 2026.11](https://arxiv.org/abs/2611.35328)] VIRGO: A Visuomotor Generalist for Whole-Body Humanoid Interaction [Code] [[Page](<https://virgo-humanoid.github.io/>)]
+- 🤖 [[arXiv 2026.11](https://arxiv.org/abs/2611.34302)] Co-World Model for Human-Video-to-Robot Transfer via Co-Constructed Shared Latent Dynamics [Code] [Page]
 - 🤖 [[arXiv 2026.11](https://arxiv.org/abs/2611.32967)] VidForce: Predicting Force-Aware Articulation by Observing Humans [Code] [[Page](<https://rafaymhddn.github.io/vidforce>)]
 - 🤖 [[arXiv 2026.11](https://arxiv.org/abs/2611.32353)] Any2Act: Scaling In-Context Robot Learning from Heterogeneous Demonstrations [Code] [[Page](<https://any2act.github.io/>)]
 - 🤖 [[arXiv 2026.11](https://arxiv.org/abs/2611.32256)] RoboDemo: Reconciling Demonstration Intent and Execution Progress for Long-Horizon Manipulation [Code] [[Page](<https://robodemo-2027.github.io/>)]
