@@ -88,6 +88,8 @@ We sincerely appreciate these blogs for helping _distill_ and _promote_ our work
 
 #### 2026
 
+- 🤖 [[arXiv 2026.11](https://arxiv.org/abs/2611.39251)] STRING: A Schema-Thinking Robot Agent That Learns from Embodied Experience in a Multiphysics World [Code] [Page]
+- 🤖 [[arXiv 2026.11](https://arxiv.org/abs/2611.39194)] ATLAS: Agentic Harness for Whole-Body Intelligence from Human Video [Code] [[Page](<https://atlas-humanoid.github.io/>)]
 - [[arXiv 2026.11](https://arxiv.org/abs/2611.26519)] ACE-Brain-0.7: Learning Execution-Grounded Reasoning for Embodied Agents [Code] [Page]
 - 🤖 [[arXiv 2026.11](https://arxiv.org/abs/2611.17238)] HEIR: Harness Egocentric Intent for Human-Robot Interactions [Code] [[Page](<https://heir-project.github.io/>)]
 - 🤖 [[arXiv 2026.10](https://arxiv.org/abs/2610.30540)] Motion Retargeting with Spatiotemporal Preferences for Humanoid Loco-Manipulation [Code] [Page]
@@ -155,6 +157,7 @@ We sincerely appreciate these blogs for helping _distill_ and _promote_ our work
 #### 2026
 
 
+- 🤖 [[arXiv 2026.11](https://arxiv.org/abs/2611.36978)] Hand2Robot: An End-user Friendly Demonstration Collection Framework to Facilitate Home Deployment of Imitation Learning [Code] [Page]
 - 🤖 [[arXiv 2026.11](https://arxiv.org/abs/2611.35934)] EgoMirror: Generating Multi-View Robot Demonstrations from Egocentric Data [Code] [[Page](<https://egomirror.github.io/>)]
 - 🤖 [[arXiv 2026.11](https://arxiv.org/abs/2611.34257)] CamAct: Learning Robotic Manipulation from In-the-Wild Videos via Camera Motion [Code] [Page]
 - 🤖 [[arXiv 2026.11](https://arxiv.org/abs/2611.32260)] EgoLoAF: Learning Humanoid Loco-Manipulation from Egocentric Demonstrations with Hand-Object Affordances [Code] [[Page](<https://egoloaf.github.io/>)]
@@ -209,6 +212,9 @@ We sincerely appreciate these blogs for helping _distill_ and _promote_ our work
 
 #### 2026
 
+- 🤖 [[arXiv 2026.11](https://arxiv.org/abs/2611.39251)] STRING: A Schema-Thinking Robot Agent That Learns from Embodied Experience in a Multiphysics World [Code] [Page]
+- 🤖 [[arXiv 2026.11](https://arxiv.org/abs/2611.39194)] ATLAS: Agentic Harness for Whole-Body Intelligence from Human Video [Code] [[Page](<https://atlas-humanoid.github.io/>)]
+- 🤖 [[arXiv 2026.11](https://arxiv.org/abs/2611.36563)] The Right Kind of Wrong: Counterfactual Data for Reward Learning in Manipulation [Code] [[Page](<https://rightkindofwrong.github.io/>)]
 - 🤖 [[arXiv 2026.11](https://arxiv.org/abs/2611.35328)] VIRGO: A Visuomotor Generalist for Whole-Body Humanoid Interaction [Code] [[Page](<https://virgo-humanoid.github.io/>)]
 - 🤖 [[arXiv 2026.11](https://arxiv.org/abs/2611.34302)] Co-World Model for Human-Video-to-Robot Transfer via Co-Constructed Shared Latent Dynamics [Code] [Page]
 - 🤖 [[arXiv 2026.11](https://arxiv.org/abs/2611.32967)] VidForce: Predicting Force-Aware Articulation by Observing Humans [Code] [[Page](<https://rafaymhddn.github.io/vidforce>)]

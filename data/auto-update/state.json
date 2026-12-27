@@ -1,5 +1,5 @@
 {
-  "last_search_date": "2026-12-26",
+  "last_search_date": "2026-12-27",
   "papers": {
     "2610.19330": {
       "assessment": {
@@ -9763,7 +9763,12 @@
       "truncated": true
     },
     "2611.35954": {
-      "attempts": 0,
+      "assessment": {
+        "categories": [],
+        "decision": "exclude",
+        "reason": "人体视频用于触觉预测和HOI重建，但已报告的策略学习使用实测触觉细化的动捕示范；正文明确将直接使用第一人称重建示范学习策略列为未来工作：“learning policies directly from egocentrically recovered demonstrations remain future work.” 因此未建立人体视觉示范实际用于机器人学习或控制的必要联系，也无证据满足四个指定类别；触觉预测器不能据此归为VLA或视频条件机器人策略。"
+      },
+      "attempts": 1,
       "first_seen": "2026-12-08",
       "paper": {
         "abstract": "Humanoid whole-body loco-manipulation requires scalable and physically reliable demonstrations, yet existing human-object interaction (HOI) datasets lack direct contact supervision and egocentric observability, often resulting in physically inconsistent interactions. We present DexHLM, a multimodal egocentric HOI benchmark for humanoid whole-body dexterous manipulation, featuring synchronized tactile sensing, egocentric RGB-D, body motion, object trajectories, and hand motion across diverse spatial layouts and long-horizon activities. To improve physical consistency, we introduce a tactile-guided refinement pipeline that leverages measured pressure to correct hand-object interactions while preserving global motion fidelity. We further establish an Egocentric HOI Recovery method for tactile-guided reconstruction from first-person observations, along with an egocentric tactile prediction model that supplies contact evidence at recovery time. Together, our work provides a scalable and physically grounded foundation for learning humanoid whole-body dexterous interaction, pointing toward low-cost egocentric data collection for embodied intelligence.",
@@ -9788,10 +9793,33 @@
         "url": "https://arxiv.org/abs/2611.35954",
         "version": 1
       },
-      "status": "pending"
+      "rules": "e66506b30f22bcdecc6908b76c3bcd2fca5464fa5a41550ce260f6cb13e0a0bb",
+      "source_url": "https://arxiv.org/html/2611.35954v1",
+      "status": "rejected",
+      "truncated": true
     },
     "2611.36563": {
-      "attempts": 0,
+      "assessment": {
+        "categories": [
+          {
+            "confidence": 0.94,
+            "id": "icl_vcl",
+            "quote": "GVL is our frozen, in-context reward model. We query gpt-4o through the API, keeping the prompt and task description fixed and only changing the in-context bank for each counterfactual source. For zero-shot GVL results, we just use the default GVL setup to evaluate. For the few-shot setting, we sample five examples with their assigned partial credits from each counterfactual source. While sampling, we make sure the labels per source are well spread, giving diverse partial credits. Table 3 summarizes the settings. For each trajectory, we sample up to 30 frames uniformly, and we do the same for each few-shot example trajectory, which is appended with its partial credit.",
+            "reason": "属于严格ICL：冻结GVL，以包括人类视频在内的各来源任务示例帧及部分完成度标签作为上下文，估计机器人任务进度；不是直接输出动作的视频条件策略。该分类针对上下文奖励估计分支，不将Robometer的LoRA权重更新称为严格ICL，也不将其称为测试时适配。"
+          }
+        ],
+        "code_quote": "",
+        "code_url": null,
+        "decision": "include",
+        "human_data_quote": "Human-video failures remove the robot from the loop entirely. A person performs the task by hand in the same scene, producing one expert trajectory and the rest as intentional failure modes per task.",
+        "project_quote": "Figure 1: Overview of our analysis. We consider counterfactual trajectories demonstrating failures obtained with kinesthetic teaching, pre-trained policy rollouts, human videos, and real2sim across five different manipulation tasks. We compare how the source of the counterfactuals and the scale affect learned reward models and subsequent robot-policy post-training. Video results are in the website rightkindofwrong.github.io",
+        "project_url": "https://rightkindofwrong.github.io/",
+        "public_code": false,
+        "real_robot_quote": "We use Robometer for the scaling, simulation-fidelity, and downstream RL experiments, since our GVL setting accommodates only a small number of examples in its prompt.",
+        "reason": "实际采集人手执行任务的视频，并用其适配奖励模型、指导实体机器人强化学习；另以同任务反事实视频作为冻结奖励模型的上下文，符合严格ICL的奖励估计分支。需区分：GVL仅用于离线评估，实体机器人强化学习使用的是经LoRA更新的Robometer。",
+        "robot_learning_quote": "We compare zero-shot π 0 \\pi_{0} with DSRL using the base Robometer and Robometer adapted with each of the four counterfactual sources. For each source, we use the reward checkpoint at its best data scale from the scaling experiments (Section 4.2 ): ten trajectories per task for policy rollouts, human video, and real2sim, and five for kinesthetic teaching."
+      },
+      "attempts": 1,
       "first_seen": "2026-12-08",
       "paper": {
         "abstract": "Reinforcement learning (RL) can improve robot policies beyond imitation learning, but it requires rewards that capture task progress and failure. Learning such rewards requires not only successful demonstrations, but also informative counterfactual failures that can guide the model on behaviors to penalize. However, large-scale robot datasets are dominated by successful behavior, and collecting failures on real hardware is expensive. This raises a practical question: given a limited data-collection budget, which sources of counterfactual experience are worth investing in? We compare four sources of failure data: kinesthetic-teaching failures, policy rollouts, human video, and real2sim rollouts, across five real-world manipulation tasks. By keeping the task suite, successful demonstrations, and the evaluation setup fixed, we study the effect of these sources through LoRA adaptation of a reward model and few-shot prompting of a frozen model in two different data scale scenarios. We evaluate the resulting reward models on a custom held-out benchmark of 250 human-annotated policy rollouts, measuring trajectory ranking and success detection. Finally, we use selected reward models to guide RL post-training of $π_0$ and test whether improvements in offline reward quality translate into better robot behavior. In sum, our study examines whether inexpensive counterfactual sources can match or surpass smaller amounts of faithful real-robot failure data when scaled, for improving rewards models in robot manipulation.",
@@ -9811,10 +9839,18 @@
         "url": "https://arxiv.org/abs/2611.36563",
         "version": 1
       },
-      "status": "pending"
+      "rules": "e66506b30f22bcdecc6908b76c3bcd2fca5464fa5a41550ce260f6cb13e0a0bb",
+      "source_url": "https://arxiv.org/html/2611.36563v1",
+      "status": "accepted",
+      "truncated": true
     },
     "2611.36906": {
-      "attempts": 0,
+      "assessment": {
+        "categories": [],
+        "decision": "exclude",
+        "reason": "所称人类示范来自操作者控制虚拟人形机器人及遥操作实体机器人，视觉训练数据是机器人回放的渲染观测，而非人类视频或人类视觉示范，不符合范围要求。原文明确说明：“In VR, two operators each control one virtual humanoid in a shared scene.” 以及“For real teleoperation, two operators each command one physical robot using the same whole-body tracking interface, providing real sensor observations and execution data.”"
+      },
+      "attempts": 1,
       "first_seen": "2026-12-08",
       "paper": {
         "abstract": "While humanoid robots can walk, carry, and manipulate on their own, many everyday objects, from ladders to dining tables, can be too large for one robot to transport alone and require two to work as a team. In this paper, we develop a learning framework for vision-based cooperative transport, allowing two humanoid robots to carry long and large objects through confined passages. Our approach treats the two robots as a single system built around the load they share: their views are fused in a frame attached to the load, and one policy plans its motion together with both carriers. A unified training pipeline combines simulation, human demonstrations, and real-robot data to supervise one centralized policy, which is then refined with reinforcement learning. Deployed on two humanoid robots, the resulting policy transports diverse objects through corridors with turns, narrowings, and low ceilings, and generalizes to layouts and objects not seen in training.",
@@ -9835,10 +9871,33 @@
         "url": "https://arxiv.org/abs/2611.36906",
         "version": 1
       },
-      "status": "pending"
+      "rules": "e66506b30f22bcdecc6908b76c3bcd2fca5464fa5a41550ce260f6cb13e0a0bb",
+      "source_url": "https://arxiv.org/html/2611.36906v1",
+      "status": "rejected",
+      "truncated": false
     },
     "2611.36978": {
-      "attempts": 0,
+      "assessment": {
+        "categories": [
+          {
+            "confidence": 0.99,
+            "id": "vla",
+            "quote": "We fine-tune π 0.5 \\pi_{0.5} [ 2 ] on rendered images, robot state, task language, and the aligned action targets, with a robot-specific data adapter converting the exported pose representation to the policy’s action convention. At deployment the policy receives robot camera images and proprioception and executes predicted action chunks in closed loop, while hand reconstruction, phase recognition, and scene rendering remain offline data-generation operations.",
+            "reason": "人类视觉示范经转换后用于微调结合图像、机器人状态和任务语言的π0.5动作策略，部署时预测动作块并闭环执行，符合VLA；不将离线数据生成与常规微调强行归为严格ICL或视频条件控制。"
+          }
+        ],
+        "code_quote": "",
+        "code_url": null,
+        "decision": "include",
+        "human_data_quote": "H2R collects egocentric videos of users performing tasks naturally and converts them into observation–action pairs for parallel-jaw robot policies, evaluated here on Spot and Stretch 4.",
+        "project_quote": "",
+        "project_url": null,
+        "public_code": false,
+        "real_robot_quote": "Each policy condition in Table I and Fig. 6 is evaluated over 30 physical rollouts . Success requires completing all task steps in order without manual intervention; partial completion does not count.",
+        "reason": "论文实际将人类第一视角视觉示范转换为机器人训练数据，并以此微调产生机器人动作的π0.5策略，符合VLA类别；有实体机器人执行证据。",
+        "robot_learning_quote": "We fine-tune π 0.5 \\pi_{0.5} [ 2 ] on rendered images, robot state, task language, and the aligned action targets, with a robot-specific data adapter converting the exported pose representation to the policy’s action convention. At deployment the policy receives robot camera images and proprioception and executes predicted action chunks in closed loop, while hand reconstruction, phase recognition, and scene rendering remain offline data-generation operations."
+      },
+      "attempts": 1,
       "first_seen": "2026-12-08",
       "paper": {
         "abstract": "We present Hand2Robot (H2R), a pipeline that lets users demonstrate tasks with their own hands and converts egocentric RGB-D recordings into visuomotor policy training data. The key idea is to use how and when a person grasps an object to guide conversion to a parallel-jaw gripper. Six grasp-specific contact frames define the gripper's pose, while predicted manipulation phases select task-relevant motion and time grasp and release. Replaying the trajectories in Gaussian-splat scenes supplies matching robot images, and calibrated surface electromyography supervises how firmly to hold objects. We evaluate seven tasks in the lab, Home Lab, and a real home; on the six lab tasks, force-enabled policies achieve 88.9% macro-average success on Spot and 87.8% on Stretch 4. In a Cube task study with three adults, H2R demonstrations reach 86.7% without force supervision, against 45.6% for SpaceMouse and 12.2% for Meta Quest 3. On unseen objects, the contact frames complete 32/36 replays versus 16/36 and 15/36 for single-rule frames adapted from prior work. These results support natural human demonstration as a source of useful robot training data without requiring users to operate a teleoperation interface.",
@@ -9859,10 +9918,18 @@
         "url": "https://arxiv.org/abs/2611.36978",
         "version": 1
       },
-      "status": "pending"
+      "rules": "e66506b30f22bcdecc6908b76c3bcd2fca5464fa5a41550ce260f6cb13e0a0bb",
+      "source_url": "https://arxiv.org/html/2611.36978v1",
+      "status": "accepted",
+      "truncated": false
     },
     "2611.37282": {
-      "attempts": 0,
+      "assessment": {
+        "categories": [],
+        "decision": "exclude",
+        "reason": "本文贡献是人类操作视频的筛选、标注与数据集构建，未提供符合范围的机器人学习或控制方法，也不满足任何指定类别。原文明示：“Third, this work focuses on curation methodology, empirical corpus characterization, and open dataset construction; systematic downstream scaling experiments for world-action models and physical robot transfer are left to dedicated follow-up studies.” 因此不能将面向VLA或世界模型的预期用途视为实际贡献。"
+      },
+      "attempts": 1,
       "first_seen": "2026-12-08",
       "paper": {
         "abstract": "Large-scale egocentric human manipulation video provides essential physical interaction priors for embodied intelligence and vision-language-action (VLA) pretraining. Although open web videos span diverse chores, crafts, and repairs, clean continuous manipulation is scarce---diluted by non-manipulative footage, narration, and rapid cuts, while tool occlusions and blur cause single hand detectors to drop frames intermittently. We present a scalable multi-stage curation and annotation methodology for mining egocentric manipulation clips from web videos, together with the ZEGO dataset. Across $\\sim$230M candidate videos queried via $\\sim$900K multilingual search keywords, a sparse preview gate evaluates keyframes via heterogeneous hand-and-face voting prior to full download, discarding $\\sim$96% of deduplicated candidates ($\\sim$4% admitted), followed by decode-level integrity checks and neural shot-boundary partitioning ($\\le$10 s cuts removed). Over 1 Hz streams, our pipeline jointly runs cascaded palm-to-landmark regression and full-frame 2D hand detection, performing same-frame instance association and confidence-weighted 2D keypoint fusion alongside face-hand detachment, dual-track occlusion tolerance, and palm-scale-normalized kinematic trimming. Multimodal large models then inspect ordered frame sequences to reject virtual/CG scenes, vehicle driving, and residual non-first-person angles while generating structured English action, object, tool, and overlay annotations. Controlled ablations show 30.7% to 238.5% higher continuous yield over single detectors. Across 6.66M admitted videos (2.07M hours), front-end curation isolates 314.5K hours of candidates at 89.71% precision ($\\approx$0.54% net yield). ZEGO comprises 5,117,314 $\\ge$1080p clips (39,400.16 hours) from 686,914 videos, including ZEGO-Clean, a 2,583,138-clip (21,018.85-hour) watermark- and subtitle-free single-view subset.",
@@ -9884,10 +9951,18 @@
         "url": "https://arxiv.org/abs/2611.37282",
         "version": 1
       },
-      "status": "pending"
+      "rules": "e66506b30f22bcdecc6908b76c3bcd2fca5464fa5a41550ce260f6cb13e0a0bb",
+      "source_url": "https://arxiv.org/html/2611.37282v1",
+      "status": "rejected",
+      "truncated": false
     },
     "2611.37686": {
-      "attempts": 0,
+      "assessment": {
+        "categories": [],
+        "decision": "exclude",
+        "reason": "本文贡献是视频记忆检索与问答，原文明确说明：“The resulting memory supports retrieval and visual question answering over long-form videos (Sec. 3.4 ).” 所供方法与实验未建立人类视觉数据与机器人技能学习、规划或控制的联系；机器人仅作为背景应用提及，不满足纳入范围或任何类别。"
+      },
+      "attempts": 1,
       "first_seen": "2026-12-08",
       "paper": {
         "abstract": "Long-form memory is crucial for egocentric video understanding and its applications in augmented reality and robotics, since questions often hinge on what happened, who was involved, when, and where, minutes or hours earlier. However, existing memory methods are too specialized. Episodic methods lose visual and spatial detail, while spatial methods ignore events and time. None holistically outperforms a general-purpose vision-language model (VLM), and most cannot process streaming video or require hundreds of megabytes per hour. We propose PREP, a streaming memory framework with two branches. The polymorphic branch organizes memory as an evolving tree of concepts, from one-time events to abstract routines. The predictive branch poses challenges about incoming frames, answers them from memory, and forwards the results to the polymorphic branch, which incorporates missing information or reinforces existing knowledge. Built entirely from training-free VLM agents, PREP achieves state-of-the-art results on five episodic and spatial egocentric benchmarks, runs on streaming video in real time, and uses under 1MB/hour of storage. Our analysis shows that PREP retrieves correct evidence more often than competing methods, while nodes summarizing recurring patterns improve accuracy and efficiency. Project page: http://prep.insait.ai.",
@@ -9911,10 +9986,18 @@
         "url": "https://arxiv.org/abs/2611.37686",
         "version": 1
       },
-      "status": "pending"
+      "rules": "e66506b30f22bcdecc6908b76c3bcd2fca5464fa5a41550ce260f6cb13e0a0bb",
+      "source_url": "https://arxiv.org/html/2611.37686v1",
+      "status": "rejected",
+      "truncated": true
     },
     "2611.37700": {
-      "attempts": 0,
+      "assessment": {
+        "categories": [],
+        "decision": "exclude",
+        "reason": "方法使用生成视频中的类人运动参考，而非人类视频或人类视觉示范；原文明确说明无需人类示范：“Our trajectory pipeline requires no human demonstration”。虽有机器人策略训练，但不满足人类视觉数据这一必要条件，不归入任何目标类别。"
+      },
+      "attempts": 1,
       "first_seen": "2026-12-08",
       "paper": {
         "abstract": "Embodied AI is moving toward long-horizon loco-manipulation and large-scale pretraining, yet such data are costly to collect on real robots, which calls for generating whole-home scenes and trajectories automatically in simulation. We present RoboHome, a whole-home simulation scene and data generation framework for embodied long-horizon loco-manipulation. Scene generation is constrained by robot loco-manipulation affordance: on real floorplans, it performs floorplan selection, room pre-layout, and joint asset-pose search, keeping assets at their original dimensions and checking robot traversal from the entrance. For data generation, a coding agent specifies the task goals and writes each task as a program, with generated videos providing human-like motion references; simulation ground truth, state rollback, and deterministic replay yield dynamically feasible long-horizon trajectories without human demonstrations. Over 60 generation attempts on 20 real floorplans, RoboHome saves a scene in 91.7% of the attempts, 28.3 and 43.3 percentage points more than Holodeck and EmbodiedGen V2; its functional completeness and layout plausibility exceed the strongest baseline by 23.9 and 22.8 points, with a collision object rate of only 0.2%. We generate data for six long-horizon tasks on the Unitree G1, the RoboParty RP1, and the wheeled dual-arm Luna. On G1, the average generation pass rate is 87.3%, authoring the expert programs costs about $70 of API fees per hour of generated data, and the generated trajectories are validated effective across multiple policy models.",
@@ -9947,10 +10030,18 @@
         "url": "https://arxiv.org/abs/2611.37700",
         "version": 1
       },
-      "status": "pending"
+      "rules": "e66506b30f22bcdecc6908b76c3bcd2fca5464fa5a41550ce260f6cb13e0a0bb",
+      "source_url": "https://arxiv.org/html/2611.37700v1",
+      "status": "rejected",
+      "truncated": true
     },
     "2611.38184": {
-      "attempts": 0,
+      "assessment": {
+        "categories": [],
+        "decision": "exclude",
+        "reason": "本文虽采集人类操作的视觉数据，但仅用于感知评测，未提出利用人类视觉示范学习、规划或执行机器人技能的方法。原文明确说明：“since RPX evaluates perception only and records no robot joint or state data, a human carrier suffices and makes capture faster and safer.” 因此不满足机器人学习或控制的必要条件，也不属于任何指定类别。"
+      },
+      "attempts": 1,
       "first_seen": "2026-12-08",
       "paper": {
         "abstract": "Robots increasingly pick perception models off the shelf, and their errors propagate to the actions that follow. Yet these models are ranked task by task on separate leaderboards, not on the same scene as a robot changes it. We present \\coolname{} (Robot Perception X): 100 real-world scenes captured with commodity RGB-D sensors before, during, and after manipulation, plus an egocentric view, with ground truth shared across six perception tasks. Two diagnostics, phase robustness~$Φ$ and worst-phase quality~$\\mathcal{J}_{\\min}$, place every model on a common scale. Across 49 models and 65 zero-shot evaluations, the right model depends on the task and scene condition: depth and tracking show significant phase effects ($p{<}0.001$), rankings shift with prompting mode and input modality, and no evaluation reaches both $\\mathcal{J}_{\\min}{\\geq}0.75$ and $Φ{\\geq}0.86$. \\coolname{} pinpoints the phases and scene difficulty tiers where each model struggles; the dataset and toolkit are public. The project page is at https://irvlutd.github.io/RPX",
@@ -9976,10 +10067,18 @@
         "url": "https://arxiv.org/abs/2611.38184",
         "version": 1
       },
-      "status": "pending"
+      "rules": "e66506b30f22bcdecc6908b76c3bcd2fca5464fa5a41550ce260f6cb13e0a0bb",
+      "source_url": "https://arxiv.org/html/2611.38184v1",
+      "status": "rejected",
+      "truncated": true
     },
     "2611.38420": {
-      "attempts": 0,
+      "assessment": {
+        "categories": [],
+        "decision": "exclude",
+        "reason": "方法使用模拟器生成的机器人图像，而非人类视频或人类视觉示范。原文明确说明：“We fine-tune the image generator FLUX.2 with LoRA on image pairs streamed from MuJoCo, and give it the end-effector and camera poses as condition tokens together with a per-pixel end-effector ray heatmap.” 未提供人类视觉数据参与机器人技能学习或控制的证据，不符合纳入范围，也不应仅凭动作条件图像生成强行归入 WAM。"
+      },
+      "attempts": 1,
       "first_seen": "2026-12-08",
       "paper": {
         "abstract": "Action-conditioned generative models of robots usually use egocentric views from the robot's cameras, which limit the view to the gripper and its workspace and leave the rest of the body unseen. We study the third-person view: given one image of a robot with its end-effector and camera poses, render the whole robot at a new end-effector pose, from a new camera pose, or both. At test time, the model needs no URDF, joint angles or simulator. We fine-tune the image generator FLUX.2 with LoRA on image pairs streamed from MuJoCo, and give it the end-effector and camera poses as condition tokens together with a per-pixel end-effector ray heatmap. On a 5-DoF WidowX 200 in two render styles and a 7-DoF Franka FR3, the predicted arm reaches a body IoU, the mean IoU of the arm links below the wrist, of 0.27-0.53, against at most 0.08 for nearest-neighbor retrieval and 0.19 for large language models that write rendering code. When the robot's upper arm is bent, continuing to train the model on 30-300 trajectories of the modified robot adapts it toward the new body.",
@@ -10000,10 +10099,18 @@
         "url": "https://arxiv.org/abs/2611.38420",
         "version": 1
       },
-      "status": "pending"
+      "rules": "e66506b30f22bcdecc6908b76c3bcd2fca5464fa5a41550ce260f6cb13e0a0bb",
+      "source_url": "https://arxiv.org/html/2611.38420v1",
+      "status": "rejected",
+      "truncated": false
     },
     "2611.38542": {
-      "attempts": 0,
+      "assessment": {
+        "categories": [],
+        "decision": "review",
+        "reason": "已有人类视觉示范用于进度对齐的证据，但文本在跨具身实验图注处截断，未提供第5节下游机器人应用的具体内容，尚不足以确认人类视频实际用于机器人技能学习或控制。需补充跨具身实验及下游应用证据后再决定纳入及分类。"
+      },
+      "attempts": 1,
       "first_seen": "2026-12-08",
       "paper": {
         "abstract": "Generalizable task progress estimation is essential for embodied policy refinement, execution monitoring, and robotics data curation. However, prevailing reward and progress models rely on elapsed time over successful demonstrations and unanchored language instructions, miscalibrating intermediate milestones and hallucinating rising progress on stalled or failed rollouts despite training on massive corpora. In this technical report, we introduce Yuheng, a universal progress modeling framework built on in-context reference scale anchoring and calibrated semantic progress alignment. Given a task instruction and ordered keyframes with custom progress anchors from a single demonstration, Yuheng localizes arbitrary query observations onto the reference scale through causal multimodal self-attention and a shared bilinear scale head without retraining on new tasks. Trained on a compact, rubric annotated corpus spanning successful, suboptimal, and failed executions, Yuheng aligns states in semantic progress space rather than elapsed time, faithfully capturing stalls, retries, and regressions. On Yuheng Bench, our out of distribution benchmark with a balanced outcome distribution, Yuheng-27B sets a new open model state of the art, outperforming prior specialized reward models by a wide margin while requiring an order of magnitude fewer training trajectories, and surpassing proprietary GPT-6-Astra; our compact Yuheng-4B likewise surpasses all prior open baselines, including Robometer-4B on the identical 4B backbone. Beyond strong benchmark calibration, Yuheng unlocks steerable milestone scales, semantic alignment across trajectories, and zero-shot transfer across embodiments from human videos to grippers and dexterous hands for downstream robot learning. Interactive demonstrations, code, and model weights are available on the project website and GitHub repository.",
@@ -10027,10 +10134,39 @@
         "url": "https://arxiv.org/abs/2611.38542",
         "version": 1
       },
-      "status": "pending"
+      "rules": "e66506b30f22bcdecc6908b76c3bcd2fca5464fa5a41550ce260f6cb13e0a0bb",
+      "source_url": "https://arxiv.org/html/2611.38542v1",
+      "status": "review",
+      "truncated": true
     },
     "2611.39194": {
-      "attempts": 0,
+      "assessment": {
+        "categories": [
+          {
+            "confidence": 0.99,
+            "id": "agent",
+            "quote": "ATLAS uses pretrained agent reasoning to adapt human video references for a frozen whole-body tracker, refining grounding and execution online without task-specific robot demonstrations or additional VLA/WAM training.",
+            "reason": "预训练智能体实际利用人类视频运动参考进行任务推理、参考适配及机器人执行，而非仅将控制策略称为智能体。"
+          },
+          {
+            "confidence": 0.99,
+            "id": "icl_vcl",
+            "quote": "A related human video already contains the whole-body coordination a task needs; what changes across tasks is mainly the interaction with the object. ATLAS therefore reuses the demonstrated motion and adapts it to the instructed interaction, even when the objects differ from those in the video ( Fig. 3 ). On each attempt, the harness locates the instructed object, walks the robot to it if needed, and shifts the demonstrated end-effector target onto it; the frozen tracker executes the edited motion, and a progress indicator checks the end state and retries failures in place.",
+            "reason": "属于视频条件化：任务相关人类视频提供可复用运动参考，经过对象对齐后驱动机器人执行。并非仅通用预训练，也不将整个系统认定为无权重更新的严格 ICL。"
+          }
+        ],
+        "code_quote": "",
+        "code_url": null,
+        "decision": "include",
+        "human_data_quote": "We present ATLAS (Agentic Test-time Learning and Adaptation System), an agentic harness that edits human motion for humanoid loco-manipulation from one human video demonstration and one prompt.",
+        "project_quote": "Author comments: Technical report, 23 pages. Project page: https://atlas-humanoid.github.io",
+        "project_url": "https://atlas-humanoid.github.io/",
+        "public_code": false,
+        "real_robot_quote": "On the real robot, ATLAS performs object pickup, box transport, and stair traversal with manipulation, each from one related human video and one instruction ( Fig. 5 ).",
+        "reason": "明确使用单个人类视频生成并编辑全身运动参考，由视觉语言智能体指定交互步骤并连接机器人控制，且有实体人形机器人实验。符合 agent 和视频条件化的 icl_vcl；系统还包含部署时参数学习，不应称为严格 ICL。",
+        "robot_learning_quote": "ATLAS connects a vision-language agent (System 2) to a frozen whole-body tracker (System 0) only through edited motion references, replacing an intermediate policy pretrained on robot data. Once per task, the agent segments the demonstration into steps and specifies target objects, contact affordances, and success checks. On each attempt, the harness grounds these affordances in perceived geometry, navigates into position if needed, and aligns the reference’s reach with the contact poses ( Secs. 3 and 3 )."
+      },
+      "attempts": 1,
       "first_seen": "2026-12-08",
       "paper": {
         "abstract": "Scaling humanoid whole-body intelligence is often pursued through large-scale training of vision-language-action (VLA) or world action models (WAMs). We present ATLAS (Agentic Test-time Learning and Adaptation System), an agentic harness that edits human motion for humanoid loco-manipulation from one human video demonstration and one prompt. The harness splits the motion into navigation and interaction phases as specified by a pretrained agent, plans the navigation, and aligns each interaction phase with the target object by its affordance and perceived geometry; a frozen whole-body tracker then follows the edited reference. During execution, online model-based RL mitigates the tracking gap between the edited reference and the robot's motion, while a slow system lets the agent refine the harness's grounding of each scene from robot observations. To the best of our knowledge, ATLAS is the first agentic whole-body intelligence system to achieve this without task-specific robot demonstrations, VLA or WAM training, or task-specific simulation training. We demonstrate ATLAS on a real humanoid performing coordinated whole-body loco-manipulation, including tasks that combine stair traversal with object manipulation, using only onboard sensing. A force loop that estimates the contact force from the arm's joints also extends the harness to force-controlled contact. In both simulation and real-world experiments, ATLAS acquires skills from one human video demonstration and one prompt per task and transfers them across objects and scenes. On real-robot floor picks of three objects, online correction raises success from 25% to 63%. On three whole-body pick tasks of the SIMPLE benchmark, a single human video serves all three tasks, and ATLAS succeeds in 29, 28 and 30 of 30 episodes with onboard sensing, competitive with VLA, WAM and imitation policies fine-tuned on 100 robot demonstrations per task.",
@@ -10063,10 +10199,39 @@
         "url": "https://arxiv.org/abs/2611.39194",
         "version": 1
       },
-      "status": "pending"
+      "rules": "e66506b30f22bcdecc6908b76c3bcd2fca5464fa5a41550ce260f6cb13e0a0bb",
+      "source_url": "https://arxiv.org/html/2611.39194v1",
+      "status": "accepted",
+      "truncated": true
     },
     "2611.39251": {
-      "attempts": 0,
+      "assessment": {
+        "categories": [
+          {
+            "confidence": 0.99,
+            "id": "agent",
+            "quote": "The agent watches one human demonstration and takes it as the reference. It rehearses the task in STRING World , exploring robot actions while it fits the object’s material, and abstracts what it experiences into physical schemas : roles, relations, phases and force ranges, written as predicates over the observables. The phases split the task into subgoals, for the rope cross, thread and tighten. It then performs on a bimanual robot: from a real-time 3D reconstruction of the scene, it invokes the same schemas and follows the reference trajectory rehearsed in STRING World , with each predicate turned into a goal the cameras can check.",
+            "reason": "智能体实际以人类视觉示范为参考，探索动作、抽象物理图式、分解子目标并驱动机器人执行，不是仅将普通策略网络称为智能体。"
+          },
+          {
+            "confidence": 0.98,
+            "id": "icl_vcl",
+            "quote": "Each of ten tasks ( Tab. 3 ) is demonstrated once by a person and recorded by three calibrated cameras; this is the only task-specific input.",
+            "reason": "属于视频／视觉示范条件化：单次相机记录的人类示范提供任务特定输入，经重建与仿真排演形成执行依据。结合 robot_learning_quote，产物是图式、参数和参考轨迹而非网络权重；不将这种包含仿真探索的流程直接称为严格 ICL，也不是权重更新式适应。"
+          }
+        ],
+        "code_quote": "",
+        "code_url": null,
+        "decision": "include",
+        "human_data_quote": "From one human demonstration recorded by three calibrated cameras, the agent reconstructs MANO hands [ 66 , 62 , 85 ] and the object, and loads the object into STRING World as MPM particles, a shell mesh or a cable. It then retargets the hand motion to the robot and explores actions while fitting the object’s material parameters to the recorded motion.",
+        "project_quote": "",
+        "project_url": null,
+        "public_code": false,
+        "real_robot_quote": "We start the rope-knotting policy on the real robot from two arm and rope configurations ( Fig. 10 ). Both runs pass through the same subgoals and complete the knot within 4 s of each other, because the roles of its schemas, such as Support Redistribution , are bound to the rope as it lies rather than to a recorded trajectory.",
+        "reason": "正文明确使用三台相机记录的人类示范，重建手与物体并在仿真中探索机器人动作，再将图式和子目标用于实体机器人执行；符合智能体及任务特定视觉示范条件化类别。",
+        "robot_learning_quote": "Rehearsal yields an agentic policy rather than network weights: the schemas with their subgoals and parameters, and the reference trajectory that reached every subgoal in STRING World . The same harness runs it on the robot, one subgoal at a time."
+      },
+      "attempts": 1,
       "first_seen": "2026-12-08",
       "paper": {
         "abstract": "Dexterous robots usually learn deformable, contact-rich tasks from teleoperated demonstrations, and the resulting policy works only where the data reached. Robot agents built on large language models need no such data, but they accumulate skills that overfit to the task they were found on. We argue that an agent is all you need for dexterous manipulation if it learns as people do, by abstracting physical schemas from embodied experience instead of collecting skills. We present STRING, a system in which a schema-based robot agent gains this experience in STRING World, a multiphysics engine we built from scratch. STRING World gives each class of material its own solver, from elastic solids and thin shells to fracturing, granular and liquid matter, strings with audio, and air, and simulates them together with the robot in one scene, covering more kinds of matter than simulators such as MuJoCo and Isaac Sim. It returns the physical quantities it computes, such as contact reactions and solver state, to the agent as observables. From one human demonstration, the agent rehearses the task in STRING World and abstracts physical schemas, whose roles, relations, phases and force ranges are predicates over the observables. The schemas and their subgoals carry from simulation to reality, where the robot reproduces the task from a real-time 3D reconstruction of the scene, with no teleoperation data or policy network. On a bimanual dexterous robot, STRING reaches 50.0% average success over ten tasks, from knotting a rope to flying a paper plane with a hair dryer, against 2.5% for the best general-purpose agent given the same demonstration and STRING World. On the four hardest tasks it reaches 43.8%, against 27.5% for the best fine-tuned policy.",
@@ -10094,7 +10259,10 @@
         "url": "https://arxiv.org/abs/2611.39251",
         "version": 1
       },
-      "status": "pending"
+      "rules": "e66506b30f22bcdecc6908b76c3bcd2fca5464fa5a41550ce260f6cb13e0a0bb",
+      "source_url": "https://arxiv.org/html/2611.39251v1",
+      "status": "accepted",
+      "truncated": true
     },
     "2611.39288": {
       "attempts": 0,
