@@ -88,6 +88,8 @@ We sincerely appreciate these blogs for helping _distill_ and _promote_ our work
 
 #### 2026
 
+- 🤖 [[arXiv 2026.11](https://arxiv.org/abs/2611.39507)] KitchenVLM: Vision-Language Corrections for Robotic Execution of Human Tasks [Code] [[Page](<https://kl-research.github.io/kitchenvlm>)]
+- 🤖 [[arXiv 2026.11](https://arxiv.org/abs/2611.39453)] Demo2Skill: Equipping Robo-Use Agents with Dexterous Skills through Demonstration and Simulation [Code] [[Page](<https://orangerangeangenge.github.io/Demo2Skill/>)]
 - 🤖 [[arXiv 2026.11](https://arxiv.org/abs/2611.39251)] STRING: A Schema-Thinking Robot Agent That Learns from Embodied Experience in a Multiphysics World [Code] [Page]
 - 🤖 [[arXiv 2026.11](https://arxiv.org/abs/2611.39194)] ATLAS: Agentic Harness for Whole-Body Intelligence from Human Video [Code] [[Page](<https://atlas-humanoid.github.io/>)]
 - [[arXiv 2026.11](https://arxiv.org/abs/2611.26519)] ACE-Brain-0.7: Learning Execution-Grounded Reasoning for Embodied Agents [Code] [Page]
@@ -102,6 +104,9 @@ We sincerely appreciate these blogs for helping _distill_ and _promote_ our work
 
 #### 2026
 
+- 🤖 [[arXiv 2026.11](https://arxiv.org/abs/2611.40708)] EgoMIP: Learning Multi-Level Interaction Priors for Robot Manipulation [Code] [Page]
+- 🤖 [[arXiv 2026.11](https://arxiv.org/abs/2611.40617)] Gravis: Embodied-Native Pretraining for Generalizable World Action Models [Code] [Page]
+- [[arXiv 2026.11](https://arxiv.org/abs/2611.39826)] DexHOI: A Dataset of High-Speed Hand-Object Interactions for Understanding and Learning Dexterous Manipulation [Code] [[Page](<https://dexhoi27.github.io/>)]
 - 🤖 [[arXiv 2026.11](https://arxiv.org/abs/2611.34302)] Co-World Model for Human-Video-to-Robot Transfer via Co-Constructed Shared Latent Dynamics [Code] [Page]
 - 🤖 [[arXiv 2026.11](https://arxiv.org/abs/2611.33914)] X-World: Transferring Video Priors to Cross-Embodiment Robot Control [Code] [[Page](<https://logosintelligencelab.github.io/X-World/>)]
 - 🤖 [[arXiv 2026.11](https://arxiv.org/abs/2611.32353)] Any2Act: Scaling In-Context Robot Learning from Heterogeneous Demonstrations [Code] [[Page](<https://any2act.github.io/>)]
@@ -157,6 +162,8 @@ We sincerely appreciate these blogs for helping _distill_ and _promote_ our work
 #### 2026
 
 
+- 🤖 [[arXiv 2026.11](https://arxiv.org/abs/2611.40617)] Gravis: Embodied-Native Pretraining for Generalizable World Action Models [Code] [Page]
+- 🤖 [[arXiv 2026.11](https://arxiv.org/abs/2611.39453)] Demo2Skill: Equipping Robo-Use Agents with Dexterous Skills through Demonstration and Simulation [Code] [[Page](<https://orangerangeangenge.github.io/Demo2Skill/>)]
 - 🤖 [[arXiv 2026.11](https://arxiv.org/abs/2611.36978)] Hand2Robot: An End-user Friendly Demonstration Collection Framework to Facilitate Home Deployment of Imitation Learning [Code] [Page]
 - 🤖 [[arXiv 2026.11](https://arxiv.org/abs/2611.35934)] EgoMirror: Generating Multi-View Robot Demonstrations from Egocentric Data [Code] [[Page](<https://egomirror.github.io/>)]
 - 🤖 [[arXiv 2026.11](https://arxiv.org/abs/2611.34257)] CamAct: Learning Robotic Manipulation from In-the-Wild Videos via Camera Motion [Code] [Page]
@@ -212,6 +219,9 @@ We sincerely appreciate these blogs for helping _distill_ and _promote_ our work
 
 #### 2026
 
+- [[arXiv 2026.11](https://arxiv.org/abs/2611.40662)] CATCH: Contact-Aware Trajectory Diffusion for Coupled Hand-Object Reconstruction from Egocentric Video [Code] [[Page](<https://dinnno.github.io/catch>)]
+- 🤖 [[arXiv 2026.11](https://arxiv.org/abs/2611.39507)] KitchenVLM: Vision-Language Corrections for Robotic Execution of Human Tasks [Code] [[Page](<https://kl-research.github.io/kitchenvlm>)]
+- 🤖 [[arXiv 2026.11](https://arxiv.org/abs/2611.39453)] Demo2Skill: Equipping Robo-Use Agents with Dexterous Skills through Demonstration and Simulation [Code] [[Page](<https://orangerangeangenge.github.io/Demo2Skill/>)]
 - 🤖 [[arXiv 2026.11](https://arxiv.org/abs/2611.39251)] STRING: A Schema-Thinking Robot Agent That Learns from Embodied Experience in a Multiphysics World [Code] [Page]
 - 🤖 [[arXiv 2026.11](https://arxiv.org/abs/2611.39194)] ATLAS: Agentic Harness for Whole-Body Intelligence from Human Video [Code] [[Page](<https://atlas-humanoid.github.io/>)]
 - 🤖 [[arXiv 2026.11](https://arxiv.org/abs/2611.36563)] The Right Kind of Wrong: Counterfactual Data for Reward Learning in Manipulation [Code] [[Page](<https://rightkindofwrong.github.io/>)]

@@ -1,5 +1,5 @@
 {
-  "last_search_date": "2026-12-27",
+  "last_search_date": "2026-12-28",
   "papers": {
     "2610.19330": {
       "assessment": {
@@ -10265,7 +10265,12 @@
       "truncated": true
     },
     "2611.39288": {
-      "attempts": 0,
+      "assessment": {
+        "categories": [],
+        "decision": "exclude",
+        "reason": "方法使用手套关键点与光学动作捕捉得到的人体运动参考，而非人类视频或视觉示范；原文明确写道：“A Wuji Glove gives 21 hand keypoints in the wrist frame, and optical motion capture tracks the wrist and object through rigidly attached markers.” 因而不满足范围对人类视觉数据的要求，不能仅凭人体示范、世界模型或参考轨迹条件控制纳入。"
+      },
+      "attempts": 1,
       "first_seen": "2026-12-08",
       "paper": {
         "abstract": "Humans skillfully use diverse tools, seamlessly transitioning between in-hand manipulation skills such as rotation, translation, and regrasping. However, learning a dexterous manipulation policy that tracks diverse hand-object references across objects and in-hand skills remains challenging. We present DexMimicAnything (DMA), to our knowledge the first hand-object co-tracking controller that learns in-hand skills from human demonstrations and generalizes these skills to new objects and motions without per-object or per-reference training. To learn a general controller, we build DexEmpla from 40.1 hours of human demonstrations with objects of varied shapes and use model-based reinforcement learning to train a single policy to track the retargeted hand-object motions. We evaluate DMA in simulation and on hardware. In simulation, DMA leads the evaluated methods with 80.4% success on unseen motions of training objects and 69.7% on novel objects, versus 49.8% and 32.7% for the strongest baseline, which trains one policy per test motion. The same controller completes six tool-use tasks with unseen tools on a Wuji Hand 2, with 71.1% success in motion tracking and 80.0% in teleoperation.",
@@ -10290,10 +10295,18 @@
         "url": "https://arxiv.org/abs/2611.39288",
         "version": 1
       },
-      "status": "pending"
+      "rules": "e66506b30f22bcdecc6908b76c3bcd2fca5464fa5a41550ce260f6cb13e0a0bb",
+      "source_url": "https://arxiv.org/html/2611.39288v1",
+      "status": "rejected",
+      "truncated": false
     },
     "2611.39292": {
-      "attempts": 0,
+      "assessment": {
+        "categories": [],
+        "decision": "exclude",
+        "reason": "所供方法描述未证明使用人类视频示范学习机器人技能；机器人视觉历史中的行人是跟踪目标，不能等同于人类视觉示范。缺少符合范围的人类示范数据及其与机器人学习的明确关联，因此不因名称含 WAM 或使用视觉预测控制而纳入。"
+      },
+      "attempts": 1,
       "first_seen": "2026-12-08",
       "paper": {
         "abstract": "Embodied visual tracking requires a robot to follow a moving target from egocentric observations. Visually similar distractors and occlusions create perceptual ambiguity, while uncertainty in target motion complicates planning. Inference latency further limits how quickly the robot can adapt. We propose TrackWAM, a lightweight tracking framework that combines spatial supervision with prediction-conditioned control. Its Track Perceiver Blocks fuse the target template with visual history to form target-conditioned spatiotemporal representations. The World Expert combines these representations with current and predicted visual features to estimate the target's current and future spatial states. The Action Expert uses both states and their latent representations to generate a short robot trajectory. We also introduce ForkTrack-Bench, a benchmark with controlled target-distractor appearance similarity and alternative target trajectories that branch from shared observation-action histories. TrackWAM achieves state-of-the-art performance on both EVT-Bench and ForkTrack-Bench, with lower inference latency than all evaluated open-source MLLM-based baselines. On the Unitree Go2 robot, TrackWAM achieves an overall success rate of 80.0% and an average inference latency of 100.2 ms across indoor layouts, outdoor walkways, and crowded scenes. Code and dataset are available on our project page.",
@@ -10317,10 +10330,45 @@
         "url": "https://arxiv.org/abs/2611.39292",
         "version": 1
       },
-      "status": "pending"
+      "rules": "e66506b30f22bcdecc6908b76c3bcd2fca5464fa5a41550ce260f6cb13e0a0bb",
+      "source_url": "https://arxiv.org/html/2611.39292v1",
+      "status": "rejected",
+      "truncated": false
     },
     "2611.39453": {
-      "attempts": 0,
+      "assessment": {
+        "categories": [
+          {
+            "confidence": 0.99,
+            "id": "agent",
+            "quote": "Demo2Skill instead has a coding agent write a program that satisfies each operation under physics, yielding an editable program with per-operation verification and a replayable rollout for every accepted trial.",
+            "reason": "结合人类示范到机器人控制的证据，本文的编码智能体实际生成并验证操作程序，而非仅将普通策略网络称为智能体。"
+          },
+          {
+            "confidence": 0.99,
+            "id": "vla",
+            "quote": "We evaluate whether simulation data alone can train a vision-language-action (VLA) policy for real-world manipulation. We consider three tasks covering single-hand, bimanual, and in-hand manipulation. Each task starts from a short egocentric RGB video recorded with a standard mobile phone. Our pipeline reconstructs high-fidelity simulation scenes as code and synthesizes physically plausible robot trajectories. We vary object poses and parameterized mesh configurations, then run the control program in each modified scene. Each successful rollout contributes a robot trajectory paired with its simulated scene to the training set. The demonstrated task goal stays the same across these variations. For each task, we use 500 simulated trajectories for supervised fine-tuning of the π 0.5 \\pi_{0.5} policy on eight GPUs, then deploy it directly on the physical robot.",
+            "reason": "人类视频经场景重建与轨迹合成间接提供VLA训练数据；实际进行监督微调并部署动作策略，不是仅用视觉语言模型做感知或高层规划。"
+          },
+          {
+            "confidence": 0.95,
+            "id": "icl_vcl",
+            "quote": "Video orchestration. The agent decomposes the demonstration into operations with explicit temporal order, hand roles, manipulated parts, and intended outcomes. Each operation records how it begins, which contacts it must establish or preserve, and what object state should follow.",
+            "reason": "属于视频条件化：当前示范提供任务专属的操作顺序、接触要求与目标状态，用于机器人轨迹生成。不是严格无权重更新ICL；另有VLA监督微调，但不将其称为测试时快速适应。"
+          }
+        ],
+        "code_quote": "",
+        "code_url": null,
+        "decision": "include",
+        "human_data_quote": "We introduce Demo2Skill , a real-to-sim-to-real framework that converts egocentric human demonstrations into executable robot control programs and reusable skills.",
+        "project_quote": "Author comments: Project Page: https://orangerangeangenge.github.io/Demo2Skill/",
+        "project_url": "https://orangerangeangenge.github.io/Demo2Skill/",
+        "public_code": false,
+        "real_robot_quote": "The policies use only simulated training data. Across 11 real-robot trials per task, success rates were 72.7% (8/11) for pick-and-place, 45.5% (5/11) for bimanual manipulation, and 54.5% (6/11) for in-hand manipulation .",
+        "reason": "本文实际将第一视角人类视觉示范转为机器人控制程序与可复用技能；智能体利用示范组织操作并生成轨迹，示范衍生的仿真轨迹还用于VLA策略微调，且有物理机器人实验。",
+        "robot_learning_quote": "Agent-driven dexterous trajectory synthesis uses video orchestration, hand trajectory transfer, and contact-aware refinement to generate robot trajectories that satisfy task and contact constraints. Dexterous skill acquisition distills verified control programs into callable skills for robo-use agents and uses randomization and rollout across robot embodiments to generate VLA fine-tuning data."
+      },
+      "attempts": 1,
       "first_seen": "2026-12-08",
       "paper": {
         "abstract": "Robo-use agents can accumulate reusable skills, but learning dexterous manipulation from scratch is costly. Egocentric human videos offer interaction priors whose transfer requires interactive scene reconstruction and cross-embodiment motion adaptation. We present Demo2Skill, a Real-to-sim-to-real framework that converts demonstrations into executable trajectories and callable skills. Agentic code-based Real2Sim grounds a parameterized scene in video, then refines its geometry and dynamics through multi-view comparison and MuJoCo tests, retaining verified modeling procedures. Agent-driven dexterous trajectory synthesis organizes operations, transfers hand motion to the robot, and refines contact through simulation while preserving task goals. Dexterous skill acquisition adapts verified programs across varied object geometries and uses successful rollouts for vision-language-action policy training. Experiments show improved reconstruction and task execution, direct physical robot transfer, policy transfer from simulation, and skill reuse by a robo-use agent.",
@@ -10345,10 +10393,39 @@
         "url": "https://arxiv.org/abs/2611.39453",
         "version": 1
       },
-      "status": "pending"
+      "rules": "e66506b30f22bcdecc6908b76c3bcd2fca5464fa5a41550ce260f6cb13e0a0bb",
+      "source_url": "https://arxiv.org/html/2611.39453v1",
+      "status": "accepted",
+      "truncated": false
     },
     "2611.39507": {
-      "attempts": 0,
+      "assessment": {
+        "categories": [
+          {
+            "confidence": 0.99,
+            "id": "agent",
+            "quote": "To address these challenges, we propose KitchenVLM, a multimodal framework for domain-aware evaluation and correction of robot action sequences derived from human instructional videos. At the core of our framework is a feedback-driven replanning module, where VLMs and LLMs act as agents to compare the object states and task progressions in the human video with the robot’s observations after each action.",
+            "reason": "VLM 与 LLM 明确充当评估和规划智能体，利用人类视频与机器人观测比较来修正机器人动作序列。"
+          },
+          {
+            "confidence": 0.98,
+            "id": "icl_vcl",
+            "quote": "Fig. 3: Overview of the KitchenVLM framework and robot tasks. Top: a multimodal LLM processes a human video to generate an initial action sequence, which is grounded into robot-executable actions through object and action mapping. Bottom: the correction stage, where keyframes from the video are compared with robot observations by a VLM evaluator to detect domain mismatches, and an LLM planner produces a corrected action sequence. KitchenVLM thus aligns human demonstrations with the robot’s environment and skills.",
+            "reason": "属于视频条件化：任务视频及关键帧为动作生成和执行修正提供任务特定视觉上下文；不将其称为严格 ICL 或带权重更新的测试时适应。"
+          }
+        ],
+        "code_quote": "",
+        "code_url": null,
+        "decision": "include",
+        "human_data_quote": "Given a human demonstration video, KitchenVLM extracts an initial action sequence, which may fail on the robot due to domain discrepancies (e.g., sliced vs. whole tomato). A VLM Evaluator detects mismatches between robot execution and the human video, and an LLM Planner corrects the sequence, generating a refined plan aligned with the robot’s capabilities and environment while preserving the original task intent.",
+        "project_quote": "Project page: https://kl-research.github.io/kitchenvlm",
+        "project_url": "https://kl-research.github.io/kitchenvlm",
+        "public_code": false,
+        "real_robot_quote": "We further evaluate KitchenVLM on a physical robot to test whether the corrections transfer to real execution.",
+        "reason": "方法实际将人类教学视频及关键帧用于机器人动作序列生成、状态差异评估和反馈式重规划，符合 agent 与视频条件化类别；原文也明确报告了物理机器人实验。",
+        "robot_learning_quote": "In this work, we proposed KitchenVLM, a multimodal framework that bridges human instructional videos and robotic execution through feedback-driven plan correction. By comparing the robot’s observations with keyframes of the human video, KitchenVLM detects mismatches in object state, action feasibility, and sequence logic, and inserts corrective steps into the plan."
+      },
+      "attempts": 1,
       "first_seen": "2026-12-08",
       "paper": {
         "abstract": "In this paper, we present KitchenVLM, a multimodal framework for generating and optimizing executable robot actions from human instructional videos. While recent advances in video understanding and step generation have shown promising results, translating these steps into robot-executable actions remains challenging, particularly for complex, long-horizon tasks such as those in kitchen environments. These challenges arise from domain discrepancies between human videos and robotic settings, as well as mismatches between human actions and robot capabilities. KitchenVLM addresses these issues with an agentic feedback loop, where vision-language models (VLMs) serve as evaluators and planners to detect object or state mismatches, assess action feasibility, and generate corrective steps that refine execution. By incorporating keyframe selection, language-guided segmentation, and robot verification, KitchenVLM refines robotic plans to ensure contextual accuracy and executability. Through perspective evaluation and correction, our framework enhances the adaptability and robustness of robotic task execution in kitchen environments, advancing the integration of VLMs into robot learning and executable plan correction. Project page: https://kl-research.github.io/kitchenvlm",
@@ -10370,10 +10447,33 @@
         "url": "https://arxiv.org/abs/2611.39507",
         "version": 2
       },
-      "status": "pending"
+      "rules": "e66506b30f22bcdecc6908b76c3bcd2fca5464fa5a41550ce260f6cb13e0a0bb",
+      "source_url": "https://arxiv.org/html/2611.39507v2",
+      "status": "accepted",
+      "truncated": false
     },
     "2611.39826": {
-      "attempts": 0,
+      "assessment": {
+        "categories": [
+          {
+            "confidence": 0.97,
+            "id": "wam",
+            "quote": "Our world model instead directly operates on geometric hand representations, autoregressively predicting object motion from the initial object pose and consecutive MANO hand states. We adopt the same cross-subject split as the hand reconstruction benchmark, using 14 subjects for training and two held-out subjects for testing.",
+            "reason": "世界模型使用人类视觉示范重建的手部状态，以手部动作作为条件自回归预测物体运动；robot_learning_quote进一步明确该世界模型实际用于机器人参考轨迹跟踪策略训练，建立了动力学预测与机器人学习的联系。"
+          }
+        ],
+        "code_quote": "",
+        "code_url": null,
+        "decision": "include",
+        "human_data_quote": "To bridge this gap, we introduce DexHOI, a high-speed, multi-view dataset of human HOIs , as shown in . To minimize interference with natural human manipulation, we capture interactions using only eight synchronized RGB cameras operating at 400 Hz, comprising one egocentric and seven exocentric cameras.",
+        "project_quote": "Author comments: Project page: https://dexhoi27.github.io",
+        "project_url": "https://dexhoi27.github.io/",
+        "public_code": false,
+        "real_robot_quote": "",
+        "reason": "人类多视角RGB示范经重建形成手部与物体轨迹，实际用于动作条件世界模型及机器人转笔策略学习，符合WAM类别，并非仅发布数据集。机器人实验仅有仿真证据，不认定为实体机器人实验。",
+        "robot_learning_quote": "Based on the aforementioned world model, we train sequence-specific reference-tracking policies to reproduce human pen-spinning motions on two robotic hands: Wuji Hand 2 and Sharpa Wave W01. Specifically, each policy is trained using an individual pen-spinning sequence from DexHOI as its reference demonstration. Experiment setup. We conduct all experiments in MuJoCo Warp [ 26 ] with a simulation frequency of 2000 Hz."
+      },
+      "attempts": 1,
       "first_seen": "2026-12-08",
       "paper": {
         "abstract": "Capturing fine-grained human hand-object interactions (HOIs) is essential for machines to understand and learn manipulation skills. However, existing datasets offer limited coverage of dexterous manipulation involving intricate hand movements and complex object dynamics, such as pen spinning. To address this gap, we introduce DexHOI, a high-speed, multi-view dataset of HOIs captured by eight synchronized cameras operating at 400Hz. DexHOI comprises 272 sequences across 17 dexterous manipulation tasks, totaling 11 million frames, and provides fine-grained observations of rapid hand movements and object dynamics. To demonstrate its broad utility, we establish three complementary benchmarks spanning perception, prediction, and robot learning: (1) egocentric hand reconstruction, which recovers hand poses from egocentric visual observations; (2) hand-conditioned object dynamics prediction, which forecasts future object states conditioned on the current object state and hand actions; and (3) dexterous robot learning, which leverages human interaction data to learn robotic dexterous manipulation policies. We envision DexHOI as a foundation for advancing high-speed hand-object interaction understanding, object dynamics modeling, and human-inspired dexterous robot learning.",
@@ -10394,10 +10494,18 @@
         "url": "https://arxiv.org/abs/2611.39826",
         "version": 1
       },
-      "status": "pending"
+      "rules": "e66506b30f22bcdecc6908b76c3bcd2fca5464fa5a41550ce260f6cb13e0a0bb",
+      "source_url": "https://arxiv.org/html/2611.39826v1",
+      "status": "accepted",
+      "truncated": true
     },
     "2611.40277": {
-      "attempts": 0,
+      "assessment": {
+        "categories": [],
+        "decision": "review",
+        "reason": "现有证据说明人体轨迹被投影为机器人监督数据，但未明确这些轨迹来自人类视频或视觉演示，无法确认视觉数据使用这一必要条件；也缺乏支持四个指定类别的实际贡献证据，暂不纳入。"
+      },
+      "attempts": 1,
       "first_seen": "2026-12-08",
       "paper": {
         "abstract": "Imitation learning efficiently reproduces expert behavior. However, embodiment-mismatched demonstrations create a gap between human data and a half-body robot. Human full-body trajectories do not transfer to the robot directly. Many recent methods hard-learn from such mismatched data. They force-fit policies and accept brittle performance. This work takes a different route. This paper proposes an end-to-end framework that bridges embodiment mismatch in imitation learning. The projection stage aligns cross-embodiment kinematics and structure and generates pseudo-expert trajectories. The training stage performs adversarial imitation learning and policy optimization on these trajectories. The procedure integrates resampling to refine data quality. It also applies terrain-parameter randomization to improve robustness and generalization. The method is evaluated in MuJoCo under multi-terrain settings. Results show stable walking, consistent foot placement, and a low fall rate.",
@@ -10418,10 +10526,39 @@
         "url": "https://arxiv.org/abs/2611.40277",
         "version": 1
       },
-      "status": "pending"
+      "rules": "e66506b30f22bcdecc6908b76c3bcd2fca5464fa5a41550ce260f6cb13e0a0bb",
+      "source_url": "https://arxiv.org/html/2611.40277v1",
+      "status": "review",
+      "truncated": false
     },
     "2611.40617": {
-      "attempts": 0,
+      "assessment": {
+        "categories": [
+          {
+            "confidence": 0.99,
+            "id": "wam",
+            "quote": "Gravis adopts two-stage embodied-native pretraining: it first learns visual interaction priors from scratch using physically curated real-world videos and embodied demonstrations, then jointly pretrains video–action prediction on aligned heterogeneous human and robot data through native multi-view modeling, geometry conditioning, unified action representations, and explicit embodiment conditioning.",
+            "reason": "人类视觉数据参与视觉先验学习及联合视频—动作预测预训练，且该模型用于机器人控制，并非仅进行通用视频生成。"
+          },
+          {
+            "confidence": 0.93,
+            "id": "vla",
+            "quote": "Gravis-WAM inherits the video and text pathways and time conditioning, replacing audio with a newly initialized action stream.",
+            "reason": "结合上述人类视频及联合预训练证据，模型继承视觉与文本通路并加入动作输出流，构成直接生成机器人动作的视觉—语言—动作策略，而非仅用于感知或高层规划。"
+          }
+        ],
+        "code_quote": "",
+        "code_url": null,
+        "decision": "include",
+        "human_data_quote": "First, we train Gravis-Video from scratch on real-world videos curated for physical continuity and enriched with robot manipulation and egocentric human interactions.",
+        "project_quote": "",
+        "project_url": null,
+        "public_code": false,
+        "real_robot_quote": "Experiments on RoboTwin, EBench, and real robots demonstrate strong simulated manipulation, direct deployment on unseen semantically demanding tasks, and effective real-world multi-task adaptation.",
+        "reason": "本文实际使用第一人称人类交互视频学习视觉先验，并将人类与机器人数据用于联合视频—动作预训练，直接连接机器人行为学习与控制，符合WAM范围；文中亦明确报告真实机器人实验。",
+        "robot_learning_quote": "Gravis adopts two-stage embodied-native pretraining: it first learns visual interaction priors from scratch using physically curated real-world videos and embodied demonstrations, then jointly pretrains video–action prediction on aligned heterogeneous human and robot data through native multi-view modeling, geometry conditioning, unified action representations, and explicit embodiment conditioning."
+      },
+      "attempts": 1,
       "first_seen": "2026-12-08",
       "paper": {
         "abstract": "Building embodied-native foundation models requires learning both physical dynamics and executable behavior. However, general-purpose video pretraining prioritizes content generation over embodied interaction, while heterogeneous embodiments, action spaces, and camera configurations complicate joint embodied learning. To address these challenges, we introduce Gravis, a two-stage embodied-native pretraining framework that learns visual interaction priors from curated real-world videos and grounds them in executable actions through unified learning from aligned heterogeneous embodied experience. First, we train Gravis-Video from scratch on real-world videos curated for physical continuity and enriched with robot manipulation and egocentric human interactions. We then construct Gravis-WAM and align heterogeneous human and robot data through native multi-view modeling, unified action representations, and explicit embodiment conditioning, retaining the spatial and embodiment-specific context needed for embodied understanding and behavior learning. Gravis-Video achieves the highest mean embodiment consistency on our benchmark and outperforms the evaluated open-weight generators in physical and embodiment consistency, supporting the acquisition of strong embodied priors through embodied-native pretraining. Gravis-WAM demonstrates strong simulated control, direct real-world deployment, and effective real-world multi-task adaptation. Together, these results support learning embodied visual priors and aligning heterogeneous experience as complementary foundations for generalizable robot behavior.",
@@ -10451,10 +10588,18 @@
         "url": "https://arxiv.org/abs/2611.40617",
         "version": 1
       },
-      "status": "pending"
+      "rules": "e66506b30f22bcdecc6908b76c3bcd2fca5464fa5a41550ce260f6cb13e0a0bb",
+      "source_url": "https://arxiv.org/html/2611.40617v1",
+      "status": "accepted",
+      "truncated": true
     },
     "2611.40646": {
-      "attempts": 0,
+      "assessment": {
+        "categories": [],
+        "decision": "review",
+        "reason": "现有证据明确将人类触觉示范用于机器人操控学习，但未明确证明使用人类视频或视觉示范，也不足以支持任一指定类别。正文在相关操控方法章节之前截断，需补充该章节核查视觉数据及其用途。"
+      },
+      "attempts": 1,
       "first_seen": "2026-12-08",
       "paper": {
         "abstract": "Humanoid robotics is advancing at an unprecedented pace, raising public expectations that robots may soon operate in human-centered environments and relieve people from dull, dirty, and dangerous tasks. Yet this promise remains limited by a persistent gap between the laboratory demonstrations and the reliability required for real-world deployment. To operate beyond controlled settings, humanoid robots must withstand unexpected disturbances and reason through uncertain contact. These challenges also reveal a central opportunity: robustness to disturbances provides the foundation for deploying humanoid robots at scale, while versatile and autonomous manipulation delivers their practical real-world value. This dissertation advances humanoid robots along these two complementary dimensions: strengthening robust locomotion as a foundation for reliability and enhancing versatile manipulation as a source of practical value. The core strategy of pursuing reliable humanoid autonomy is to unify locomotion and manipulation capabilities, but divide the framework into a planner-controller hierarchy. Guided by this strategy, this dissertation advances humanoid capability along three thrusts: robust locomotion, tactile-based whole-body manipulation, and autonomous loco-manipulation. The first thrust quantifies and enhances locomotion robustness through formal methods. The second thrust extends traditional table-top finger-tip manipulation to force-aware whole-body manipulation through large-area tactile sensing. The third thrust enhances unified loco-manipulation through reinforcement learning fine-tuning. Together, these contributions strengthen locomotion robustness, enable learning of contact-rich manipulation from human demonstrations, and improve autonomous loco-manipulation, advancing humanoid robots that move reliably and interact with the world through rich physical contact.",
@@ -10472,10 +10617,33 @@
         "url": "https://arxiv.org/abs/2611.40646",
         "version": 1
       },
-      "status": "pending"
+      "rules": "e66506b30f22bcdecc6908b76c3bcd2fca5464fa5a41550ce260f6cb13e0a0bb",
+      "source_url": "https://arxiv.org/html/2611.40646v1",
+      "status": "review",
+      "truncated": true
     },
     "2611.40662": {
-      "attempts": 0,
+      "assessment": {
+        "categories": [
+          {
+            "confidence": 0.9,
+            "id": "icl_vcl",
+            "quote": "To overcome this, we propose CATCH, a video-conditioned diffusion prior that refines an off-the-shelf hand track while jointly sampling the 6-DoF object trajectory and per-hand contact from the RGB video, given the same template and camera and the visible object masks ( ).",
+            "reason": "属于视频条件化：输入示范视频决定重建的任务轨迹，再由 robot_learning_quote 所述重定向实验将其用作机器人控制参考。这是经轨迹中介的视频条件化技能迁移，不是严格 ICL，也没有证据支持将其称为测试时策略权重更新适应。"
+          }
+        ],
+        "code_quote": "",
+        "code_url": null,
+        "decision": "include",
+        "human_data_quote": "We train and evaluate on HOT3D [ 3 ] , egocentric Aria recordings of two-handed manipulation with ground-truth hands, object poses and meshes.",
+        "project_quote": "Project page: https://dinnno.github.io/catch",
+        "project_url": "https://dinnno.github.io/catch",
+        "public_code": false,
+        "real_robot_quote": "",
+        "reason": "本文实际从第一人称人类操作视频重建手—物轨迹，并将重建结果作为任务参考优化仿真机器人手的控制，符合视频条件化机器人技能迁移。归入 icl_vcl 的视频条件化，而非严格 ICL；没有实体机器人实验的证据，也不将轨迹重建模型归为 WAM、VLA 或规划智能体。",
+        "robot_learning_quote": "Beyond pose metrics, we test whether the reconstructions can teach a robot hand through physics-based retargeting, using SPIDER [ 39 ] to optimize the controls of a simulated XHAND hand so that the object follows the reference."
+      },
+      "attempts": 1,
       "first_seen": "2026-12-08",
       "paper": {
         "abstract": "Reconstructing how two hands and a manipulated object move together in 3D is central to understanding hand-object interaction (HOI) and to transferring human manipulation to robots. For robots learning from human videos, the object trajectory is particularly important. While hand estimators already perform well, the object is often occluded by the hands and remains hard to track. Single-frame methods lose consistency when chained over a video. Generative trajectory priors keep the interaction plausible over time, but rely on separate object pose estimators or external contact labels to locate the object. These estimators ignore how hands and objects move together and often fail under such occlusion. We propose CATCH, a diffusion prior that locates the object in egocentric video without an object pose estimator, given the object template, camera trajectory and visible masks. Conditioned on frozen 3D geometry and appearance features from visual foundation models, CATCH refines an off-the-shelf hand track while jointly generating the 6-DoF object trajectory and per-hand contact. A short refinement guided by the sampled contact then aligns this initial estimate with the masks, without an external contact model. CATCH achieves state-of-the-art object pose accuracy on HOT3D while improving its input hand track, and transfers to H2O without fine-tuning. We further demonstrate that its object trajectories more than double the success rate of physics-based robot retargeting over a dedicated object pose estimator. Project page: https://dinnno.github.io/catch",
@@ -10497,10 +10665,18 @@
         "url": "https://arxiv.org/abs/2611.40662",
         "version": 1
       },
-      "status": "pending"
+      "rules": "e66506b30f22bcdecc6908b76c3bcd2fca5464fa5a41550ce260f6cb13e0a0bb",
+      "source_url": "https://arxiv.org/html/2611.40662v1",
+      "status": "accepted",
+      "truncated": true
     },
     "2611.40688": {
-      "attempts": 0,
+      "assessment": {
+        "categories": [],
+        "decision": "exclude",
+        "reason": "实际示范采集明确为机器人遥操作，而非人类动作的视觉示范：“Two Franka Panda arms are teleoperated with the force-feedback leader–follower system of FACTR [ 35 ] , and four calibrated RGB-D cameras observe the scene ( Fig. 8 in the appendix).” 未发现本文实际使用人类视频学习或控制机器人的证据；泛称 human demonstrations 不足以满足范围要求，不强行归入任何类别。"
+      },
+      "attempts": 1,
       "first_seen": "2026-12-08",
       "paper": {
         "abstract": "Imitation learning trains a robot policy directly from human demonstrations and has become a common way to teach manipulation skills. However, a learned policy rarely succeeds beyond the scenes that its demonstrations cover, so every new object placement, instructed target, or object state calls for more demonstrations, which are costly to collect. Existing one-shot methods edit a single demonstration into new ones by transforming segmented objects with rigid poses, which suits new placements but does not change which part moves or the shape it starts in. Meanwhile, 3D flow, which records where each point in the scene moves over the next steps, has been used to transfer motion across embodiments or to strengthen the observation features of a policy. Our key insight is that 3D flow can be the medium of one-shot imitation itself. Since a flow records how every point moves without grouping the points into objects, one point-wise edit of the points, their flow, and the robot hands creates a new demonstration, such as a moved scene, another drawer of the same cabinet, or a new rope shape. We present DemoFlow, which edits the 3D flow of a single demonstration and trains a policy that predicts its actions only from the flow. On 12 bimanual RLBench2 tasks, one edited demonstration raises the average success rate from 21.1% to 73.1%, and its average is close to that of 25 unedited demonstrations. On a real bimanual robot, one edited demonstration outperforms 25 unedited demonstrations on all four tasks, with an average success rate of 71% against 35%. Project page: https://gistailab.github.io/demoflow/",
@@ -10522,10 +10698,33 @@
         "url": "https://arxiv.org/abs/2611.40688",
         "version": 1
       },
-      "status": "pending"
+      "rules": "e66506b30f22bcdecc6908b76c3bcd2fca5464fa5a41550ce260f6cb13e0a0bb",
+      "source_url": "https://arxiv.org/html/2611.40688v1",
+      "status": "rejected",
+      "truncated": true
     },
     "2611.40708": {
-      "attempts": 0,
+      "assessment": {
+        "categories": [
+          {
+            "confidence": 0.99,
+            "id": "wam",
+            "quote": "To preserve the complementary roles of different interaction priors, we introduce an asymmetric attention structure. The World and Contact experts do not attend to Action tokens, whereas the Action expert can attend to World, Contact, and Action representations. This allows action prediction to incorporate both anticipated visual changes and structured interaction geometry without making world or contact prediction dependent on the action-generation tokens.",
+            "reason": "人类视频监督的 World 专家与接触、动作专家联合学习，动作预测通过注意力利用未来视觉变化及接触几何，构成服务于机器人控制的世界—动作模型，而非通用视频生成。"
+          }
+        ],
+        "code_quote": "",
+        "code_url": null,
+        "decision": "include",
+        "human_data_quote": "Human videos supervise world representations, while contact and action learning rely exclusively on robot demonstrations.",
+        "project_quote": "",
+        "project_url": null,
+        "public_code": false,
+        "real_robot_quote": "We evaluate EgoMIP on a Galaxea dual-arm robot using two real-world tasks: Bowl Stacking and Bottle Adjustment, as illustrated in Fig. 5 of the main paper.",
+        "reason": "论文实际使用人类第一视角视频监督世界预测，并将未来视觉动态、机器人接触轨迹和可执行动作联合建模，符合人类视觉数据用于机器人学习的范围及 WAM 类别。人类视频不提供机器人接触或动作标签，这些监督来自机器人示范。",
+        "robot_learning_quote": "A compact WCA transformer jointly models three specialized experts: World predicts future visual representations, Contact models bimanual interaction trajectories, and Action generates executable 14-dimensional robot action chunks. Human videos supervise only World, while robot demonstrations supervise all three experts."
+      },
+      "attempts": 1,
       "first_seen": "2026-12-08",
       "paper": {
         "abstract": "Human egocentric videos provide rich observations of object interactions and environmental changes, yet embodiment differences make such experience difficult to transfer directly into robotic control. We introduce EgoMIP, a unified framework that learns multi-level interaction priors by combining transferable visual foresight with embodiment specific contact learning. Leveraging public and in-house egocentric videos, EgoMIP constructs interaction-aware world supervision through task alignment, camera-motion compensation, interaction-region masking, and future visual representation learning. Our compact World-Contact-Action (WCA) transformer integrates three specialized experts: World predicts future visual dynamics, Contact models robot-specific 2.5D interaction trajectories, and Action generates executable robot actions. Human videos supervise world representations, while contact and action learning rely exclusively on robot demonstrations. On 50 RoboTwin 2.0 manipulation tasks, EgoMIP achieves 93.36% success rate in clean scenes and 93.34% in randomized scenes with egocentric world supervision, improving generalization over the robot-only baseline. The benefits are particularly pronounced in task-aligned settings, where egocentric supervision yields an 8.2 percentage-point improvement in randomized success on a targeted 10-task evaluation. Real-world experiments on a dual-arm robot further indicate promising performance in contact-intensive real-world manipulation. These results highlight the value of integrating shared world foresight with embodiment-specific contact priors for robust robotic manipulation.",
@@ -10550,10 +10749,18 @@
         "url": "https://arxiv.org/abs/2611.40708",
         "version": 1
       },
-      "status": "pending"
+      "rules": "e66506b30f22bcdecc6908b76c3bcd2fca5464fa5a41550ce260f6cb13e0a0bb",
+      "source_url": "https://arxiv.org/html/2611.40708v1",
+      "status": "accepted",
+      "truncated": true
     },
     "2611.40737": {
-      "attempts": 0,
+      "assessment": {
+        "categories": [],
+        "decision": "exclude",
+        "reason": "所给正文明确将贡献限定为第一人称视频因果问答及证据恢复：“SPARK-G instead predicts multiple key events, interaction-level participants and event dependencies before answering.” 未提供将人类视觉示范用于机器人技能学习、规划或控制的实际方法证据；引言中的机器人动机不构成贡献，不符合任何指定类别。"
+      },
+      "attempts": 1,
       "first_seen": "2026-12-08",
       "paper": {
         "abstract": "Answering causal questions about egocentric videos requires more than localizing visual evidence: a model must identify which events matter, which objects are manipulated and with which tools, and how earlier events cause or enable later ones. Existing benchmarks evaluate answer correctness, evidence localization or reasoning traces, but do not jointly assess the functional roles (hand, tool or target) and associations of interaction participants, and typed event dependencies. We introduce EgoSPARK, a benchmark for grounded causal question answering comprising 29.8K question-video pairs from 13 egocentric datasets, spanning six causal capabilities. Each question is annotated with key-event intervals, hand-object interactions specifying participant bounding boxes, functional roles and associations, and typed event dependencies. It is divided into a training split of 25.9K questions and an evaluation split of 3.9K questions, including 1.6K with human-verified evidence. We conduct an in-depth analysis of multimodal large language models (MLLMs) and causal video reasoning models on EgoSPARK, revealing incomplete event recovery, functional role confusion despite correct object localization, and incorrect participant association at moments with multiple interactions. Dependency recovery suffers from coarse event predictions and spurious links between adjacent events or events sharing a tool or target. Even for the frontier model GPT-6.1 Sol, only 8.3% of correct answers are supported by correct key events, interactions and dependencies. Motivated by these failures, we explore SPARK-G, which is trained on the EgoSPARK training split and explicitly predicts structured causal evidence before using it to answer. It improves causal evidence recovery over a baseline using the same backbone and training data, achieving the best key-event and dependency-edge recovery among the evaluated models.",
@@ -10577,7 +10784,10 @@
         "url": "https://arxiv.org/abs/2611.40737",
         "version": 1
       },
-      "status": "pending"
+      "rules": "e66506b30f22bcdecc6908b76c3bcd2fca5464fa5a41550ce260f6cb13e0a0bb",
+      "source_url": "https://arxiv.org/html/2611.40737v1",
+      "status": "rejected",
+      "truncated": true
     },
     "2611.40739": {
       "attempts": 0,
