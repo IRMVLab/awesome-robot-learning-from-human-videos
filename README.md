@@ -104,6 +104,11 @@ We sincerely appreciate these blogs for helping _distill_ and _promote_ our work
 
 #### 2026
 
+- 🌟🤖 [[arXiv 2026.12](https://arxiv.org/abs/2612.00657)] Reciprocal World-Action Pretraining for Action-Only Control Across Embodiments [[Code](<https://github.com/lixuan27/JAM-official>)] [Page]
+- 🤖 [[arXiv 2026.11](https://arxiv.org/abs/2612.00125)] SwapBot In The Wild: Learning Complex Robot Manipulation with Sensorized Tool-Centric End-Effectors [Code] [[Page](<https://personalrobotics.github.io/SwapBot-Wild>)]
+- 🤖 [[arXiv 2026.11](https://arxiv.org/abs/2611.41351)] Elucidating the Design Space of End-to-end Latent Representation Learning in World Action Models [Code] [Page]
+- 🤖 [[arXiv 2026.11](https://arxiv.org/abs/2611.41056)] Dexify: Dexterous Hand-Object Retargeting Made Easy with a Differentiable World Model [Code] [[Page](<https://sanbens.github.io/dexify/>)]
+- 🤖 [[arXiv 2026.11](https://arxiv.org/abs/2611.40739)] GigaWorld-Policy-0.6: Learning Dexterous Manipulation from Human Videos [Code] [[Page](<https://open-gigaai.github.io/giga-world-policy/>)]
 - 🤖 [[arXiv 2026.11](https://arxiv.org/abs/2611.40708)] EgoMIP: Learning Multi-Level Interaction Priors for Robot Manipulation [Code] [Page]
 - 🤖 [[arXiv 2026.11](https://arxiv.org/abs/2611.40617)] Gravis: Embodied-Native Pretraining for Generalizable World Action Models [Code] [Page]
 - [[arXiv 2026.11](https://arxiv.org/abs/2611.39826)] DexHOI: A Dataset of High-Speed Hand-Object Interactions for Understanding and Learning Dexterous Manipulation [Code] [[Page](<https://dexhoi27.github.io/>)]
@@ -162,6 +167,7 @@ We sincerely appreciate these blogs for helping _distill_ and _promote_ our work
 #### 2026
 
 
+- 🤖 [[arXiv 2026.11](https://arxiv.org/abs/2611.40739)] GigaWorld-Policy-0.6: Learning Dexterous Manipulation from Human Videos [Code] [[Page](<https://open-gigaai.github.io/giga-world-policy/>)]
 - 🤖 [[arXiv 2026.11](https://arxiv.org/abs/2611.40617)] Gravis: Embodied-Native Pretraining for Generalizable World Action Models [Code] [Page]
 - 🤖 [[arXiv 2026.11](https://arxiv.org/abs/2611.39453)] Demo2Skill: Equipping Robo-Use Agents with Dexterous Skills through Demonstration and Simulation [Code] [[Page](<https://orangerangeangenge.github.io/Demo2Skill/>)]
 - 🤖 [[arXiv 2026.11](https://arxiv.org/abs/2611.36978)] Hand2Robot: An End-user Friendly Demonstration Collection Framework to Facilitate Home Deployment of Imitation Learning [Code] [Page]
@@ -219,6 +225,7 @@ We sincerely appreciate these blogs for helping _distill_ and _promote_ our work
 
 #### 2026
 
+- 🤖 [[arXiv 2026.11](https://arxiv.org/abs/2611.41056)] Dexify: Dexterous Hand-Object Retargeting Made Easy with a Differentiable World Model [Code] [[Page](<https://sanbens.github.io/dexify/>)]
 - [[arXiv 2026.11](https://arxiv.org/abs/2611.40662)] CATCH: Contact-Aware Trajectory Diffusion for Coupled Hand-Object Reconstruction from Egocentric Video [Code] [[Page](<https://dinnno.github.io/catch>)]
 - 🤖 [[arXiv 2026.11](https://arxiv.org/abs/2611.39507)] KitchenVLM: Vision-Language Corrections for Robotic Execution of Human Tasks [Code] [[Page](<https://kl-research.github.io/kitchenvlm>)]
 - 🤖 [[arXiv 2026.11](https://arxiv.org/abs/2611.39453)] Demo2Skill: Equipping Robo-Use Agents with Dexterous Skills through Demonstration and Simulation [Code] [[Page](<https://orangerangeangenge.github.io/Demo2Skill/>)]
