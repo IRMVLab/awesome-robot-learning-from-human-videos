@@ -467,6 +467,7 @@ This section collects open-source human video datasets.
 
 | Dataset | Year | Venue | Website | Viewpoint | Organization (first author) |
 |---|---:|---|---|---|---|
+| [Intelligent Motion SEA Ego Sample](https://huggingface.co/datasets/intelligent-motion/intelligent-motion-sea-ego-sample) | 2026 | - | [[Code](https://github.com/intelligent-motion/ego-dataset-spec)] [[Page](https://intelligentmotion.ai/environments)] | Ego | Intelligent Motion |
 | [Skilled Work Stereo](https://huggingface.co/datasets/augmentdata/skilled-work-stereo) | 2026 | - | [Code] [[Page](https://huggingface.co/datasets/augmentdata/skilled-work-stereo)] | Ego | Augment Data |
 | [Talos Electrician Tactile Glove Sample](https://huggingface.co/datasets/talosdataworks/electrician-conduit-subpanel-two-hand-tactile-glove-sample) | 2026 | - | [Code] [[Page](https://talosdataworks.com/datasets)] | Ego | Talos Dataworks |
 | [EgoSuite-Open100K](https://huggingface.co/collections/LightwheelAI/egosuite-open100k) | 2026 | - | [Code] [[Page](https://huggingface.co/collections/LightwheelAI/egosuite-open100k)] | Ego | Lightwheel AI |
