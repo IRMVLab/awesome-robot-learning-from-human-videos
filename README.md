@@ -58,7 +58,7 @@ We sincerely appreciate these blogs for helping _distill_ and _promote_ our work
 
 ## 🗂️ Table of Contents
 
-- [Human-Robot Skill Transfer](#human-robot-skill-transfer)
+- [Human-Robot Skill Transfer](#-human-robot-skill-transfer)
   - [Learning Paradigms](#learning-paradigms)
     - [Agent+Human Data+Robot](#agenthuman-datarobot)
     - [World Action Model (WAM)](#world-action-model-wam)
@@ -68,7 +68,7 @@ We sincerely appreciate these blogs for helping _distill_ and _promote_ our work
     - [Task-Oriented Transfer](#task-oriented-transfer)
     - [Observation-Oriented Transfer](#observation-oriented-transfer)
     - [Action-Oriented Transfer](#action-oriented-transfer)
-- [Data Foundations](#data-foundations)
+- [Data Foundations](#-data-foundations)
   - [Open-Source Datasets](#open-source-datasets)
   - [Human Video Generation](#human-video-generation)
   - [HOI Analysis Techniques](#hoi-analysis-techniques)
