@@ -90,6 +90,7 @@ We sincerely appreciate these blogs for helping _distill_ and _promote_ our work
 
 #### 2026
 
+- 🌟🤖 [[arXiv 2026.12](https://arxiv.org/abs/2612.39252)] Ego2Dex: Learning Dexterous Manipulation through Shared Human-Robot Hand Latents [[Code](https://github.com/robbyant-research/Ego2Dex)] [[Page](https://robbyant-research.github.io/Ego2Dex/)]
 - 🌟🤖 [[arXiv 2026.09](https://arxiv.org/abs/2609.00188)] ZimaBlue: Evolving Generalizable World Action Models through Scalable Video Pre-training [[Code](https://github.com/ZimaBlue-WAM/ZimaBlue)] [[Page](https://zimablue-wam.github.io/)]
 - 🌟🤖 [[arXiv 2026.08](https://arxiv.org/abs/2608.27406)] CLAP: Cross-Embodiment Video World Models are Zero-Shot Physical Simulators [[Code](https://github.com/omni-CLAP/clap)] [[Page](https://omni-clap.github.io/)]
 - 🌟🤖 [[arXiv 2026.08](https://arxiv.org/abs/2608.26103)] Zero-WAM: In-Context World-Action Modeling from Human Videos for Open-Ended Task Generalization [[Code](https://github.com/robbyant-research/Zero-WAM)] [[Page](https://robbyant-research.github.io/Zero-WAM/)]
@@ -300,6 +301,7 @@ This section includes methods that transfer actionable motion knowledge from hum
 
 #### 2026
 
+- 🤖 [[arXiv 2026.07](https://arxiv.org/abs/2607.26579)] ContactFlow: A video action conditioning that transfers across embodiments [Code] [[Page](https://contactflow.lol)] [`Affordances`]
 - 🌟🤖 [[arXiv 2026.07](https://arxiv.org/abs/2607.19745)] EgoRecovery: Acquiring Failure Recovery Ability Through Human Recovery Demonstration [[Code](https://github.com/EgoRecovery/EgoRecovery)] [Page] [`Latent actions`]
 - 🌟🤖 [[TRO&IROS](https://arxiv.org/abs/2503.06669)] AgiBot World Colosseo: A Large-Scale Manipulation Platform for Scalable and Intelligent Embodied Systems [[Code](https://github.com/OpenDriveLab/AgiBot-World)] [[Page](https://agibot-world.com/)] [`Latent actions`]
 - 🌟🤖 [[ICLR&NeurIPS Workshop](https://arxiv.org/abs/2511.07732)] ViPRA: Video Prediction for Robot Actions [[Code](https://github.com/sroutray/vipra)] [[Page](https://vipra-project.github.io/)] [`Latent actions`]
@@ -466,6 +468,7 @@ This section collects open-source human video datasets.
 | Dataset | Year | Venue | Website | Viewpoint | Organization (first author) |
 |---|---:|---|---|---|---|
 | [Intelligent Motion SEA Ego Sample](https://huggingface.co/datasets/intelligent-motion/intelligent-motion-sea-ego-sample) | 2026 | - | [[Code](https://github.com/intelligent-motion/ego-dataset-spec)] [[Page](https://intelligentmotion.ai/environments)] | Ego | Intelligent Motion |
+| [Skilled Work Stereo](https://huggingface.co/datasets/augmentdata/skilled-work-stereo) | 2026 | - | [Code] [[Page](https://huggingface.co/datasets/augmentdata/skilled-work-stereo)] | Ego | Augment Data |
 | [Talos Electrician Tactile Glove Sample](https://huggingface.co/datasets/talosdataworks/electrician-conduit-subpanel-two-hand-tactile-glove-sample) | 2026 | - | [Code] [[Page](https://talosdataworks.com/datasets)] | Ego | Talos Dataworks |
 | [EgoSuite-Open100K](https://huggingface.co/collections/LightwheelAI/egosuite-open100k) | 2026 | - | [Code] [[Page](https://huggingface.co/collections/LightwheelAI/egosuite-open100k)] | Ego | Lightwheel AI |
 | [HumanTouch](https://xsparkai.com/sparklab/humantouch/) | 2026 | - | [Code] [[Page](https://xsparkai.com/sparklab/humantouch/)] | Ego | Xspark AI |
